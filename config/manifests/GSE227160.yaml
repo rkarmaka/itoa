@@ -1,0 +1,116 @@
+# Dataset manifest (GSE227160). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE227160
+title: Skin fibroblasts and bone-marrow and adipose MSCs in replicative and induced senescence (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE227160
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227160
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: cultured cells (skin fibroblasts, bone marrow-derived and adipose-derived mesenchymal stem cells)
+  cell_type: human diploid skin fibroblasts, bone marrow-derived MSCs or adipose-derived MSCs, two donors each, per the
+    GEO source names and "donor" field
+  preparation: cultured to replicative senescence or induced to premature senescence by ionizing irradiation or doxorubicin
+    (GEO source names)
+  notes: Three cell types, two donors each; analyse each separately. Two replicate samples per senescence condition per
+    donor. Senescence in culture is not in vivo ageing.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE227160_Matrix_signal_intensities_GEO.csv.gz: comma-separated; 145 columns; 866,238 lines after the header;
+      per-sample columns: 48 unmethylated signal, 48 methylated signal, 48 detection p-value; 1 identifier or annotation
+      column (ID_REF); 6 GEO samples matched by title. Submitter processing (GEO data_processing): R version 3.6.3'
+    comparability: Array signal intensities (processed file) and series-matrix values of cultured cells; senescence in culture
+      is not comparable with in vivo ageing.
+design:
+  type: other
+  description: 'For each of six cell donors, one young and one middle-passaged culture, and two samples each of replicative,
+    irradiation-induced and doxorubicin-induced senescence. 48 samples. Source names: Human diploid skin fibroblasts, culture
+    in replicative senescence 4, Human diploid skin fibroblasts, culture in stress-induced premature senescence after exposure
+    to ionizing irradiation 4, Human diploid skin fibroblasts, culture in stress-induced premature senescence after exposure
+    to doxorubicin 4, Human bone marrow-derived mesenchymal stem cells, culture in replicative senescence 4, Human bone
+    marrow-derived mesenchymal stem cells, culture in stress-induced premature senescence after exposure to ionizing irradiation
+    4, Human bone marrow-derived mesenchymal stem cells, culture in stress-induced premature senescence after exposure to
+    doxorubicin 4, Human adipose-derived mesenchymal stem cells, culture in replicative senescence 4, Human adipose-derived
+    mesenchymal stem cells, culture in stress-induced premature senescence after exposure to ionizing irradiation 4, and
+    7 more. Time or stage variable: treatment (Young, Middle-passaged, replicative senescent, irradiation- or doxorubicin-induced
+    senescent).'
+  n_samples: 48
+  n_donors: 6
+  variables:
+  - donor
+  - treatment
+  - Sex
+source:
+  provider: NCBI GEO
+  citation: GEO series "DNA methylation analysis of cellular senescence"; PubMed 36980268 (from the GEO series record);
+    GEO contributors K Kwiatkowska
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE227160
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE227160_series_matrix.txt.gz
+  kind: file
+  bytes: 216044751
+  sha256: a12ed7d4f77ca7c20b5e6ee85140472619b0ed585af8582239a3d37e4e286151
+  checksum_source: data/GSE227160/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227160/matrix/GSE227160_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 48 samples; also a value table of 866,238 rows x 48 sample columns'
+- id: processed_matrix_signal_intensities_geo
+  role: processed
+  root: dataset
+  path: GSE227160_Matrix_signal_intensities_GEO.csv.gz
+  kind: file
+  bytes: 238943864
+  sha256: e572a4870be2d36657d66fdf1a4d0bbdb716caf305f7fa8e207af7165691c03e
+  checksum_source: data/GSE227160/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227160/suppl/GSE227160_Matrix_signal_intensities_GEO.csv.gz
+  description: 'comma-separated; 145 columns; 866,238 lines after the header; per-sample columns: 48 unmethylated signal,
+    48 methylated signal, 48 detection p-value; 1 identifier or annotation column (ID_REF); 6 GEO samples matched by title'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_matrix_signal_intensities_geo: columns matched to 6 GEO samples by title'
+  fields:
+  - donor
+  - treatment
+  - Sex
+  notes: 'treatment: Replicative sensescent 12, Irradiation-induced prematurely senescent 12, Doxorubicin-induced prematurely
+    senescent 12, Young 6, Middle-passaged 6; donor: DSF3 8, DSF2 8, hBM_MSC1 8, hBM_MSC2 8, hAd_MSC1 8, hAd_MSC2 8; Sex:
+    F 40, M 8'
+processing:
+  requirements:
+  - about 455 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.time_variable
+  reason: donor ages are not in the GEO characteristics
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE227160/GSE227160_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE227160/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

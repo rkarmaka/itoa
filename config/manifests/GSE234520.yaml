@@ -1,0 +1,135 @@
+# Dataset manifest (GSE234520). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE234520
+title: FANS-sorted nuclei populations from adult prefrontal cortex, Infinium HumanMethylation850 (EPIC)
+accessions:
+- repository: GEO
+  id: GSE234520
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234520
+- repository: GEO platform
+  id: GPL23976
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem prefrontal cortex
+  cell_type: sorted nuclei populations (NeuN+, SOX10+, IRF8+, SATB2+, SATB2-, Double-, Triple-)
+  preparation: Fluorescence-activated nuclei sorting (FANS), per the GEO design
+  notes: Several populations come from the same donor (title prefix EX<n>), so populations are not independent of each
+    other. Donor EX35 has two Double- and two NeuN+ samples (suffixes S1, S2).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation850 BeadChip (EPIC)
+  platform: GPL23976
+  measurement:
+    feature: CpG probe (Infinium EPIC; 866,895 probe rows in the processed matrix)
+    values: submitter-processed betas (GEO processing note "preprocessed using the R package bigmelon ... normalised by
+      cell type using the dasen function"); matrix columns are Sentrix IDs
+    scale: beta in [0, 1]
+    comparability: Array probe-level methylation of sorted nuclei, normalized within each cell type. Not comparable with
+      bulk cortex, blood, or 450K data processed differently, and not interchangeable with the NeuN+ EM-seq read
+      fractions of GSE309680, without an explicit validated mapping.
+design:
+  type: cross-sectional
+  description: 112 GEO samples from 42 donors; NeuN+ 28 (27 donors), SOX10+ 24, Double- 21, IRF8+ 17, SATB2+ 9,
+    Triple- 7, SATB2- 6; ages 30-95 (108 with a numeric age). The processed matrix has 148 columns; 112 match the GEO
+    samples' Sentrix IDs and 36 have no GEO sample record.
+  n_samples: 112
+  n_donors: 42
+  variables:
+  - age
+  - Sex
+  - tissue
+  - sorted population (source name)
+source:
+  provider: NCBI GEO
+  citation: PubMed 38273288 (from the GEO series record; GEO contributors E Hannon, J Mill)
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE234520
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534), for the probes shared with 450K
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E073 15-state ChromHMM (hg19), candidate match for prefrontal cortex
+    file: roadmap_e073_chromhmm
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE234520_series_matrix.txt.gz
+  kind: file
+  bytes: 7320
+  sha256: 9154a9726c387193a49bae1008e21abbf81d0a8b4877268337512aec4b912171
+  checksum_source: data/GSE234520/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE234nnn/GSE234520/matrix/GSE234520_series_matrix.txt.gz
+  description: GEO series matrix (sample metadata; the second Sample_description row holds each sample's Sentrix ID)
+- id: processed_matrix
+  role: processed
+  root: dataset
+  path: GSE234520_normMeth.csv.gz
+  kind: file
+  bytes: 1049546955
+  sha256: f148b192fe29375bd1b4c98c57eb8be196a722b4c8296d72f3dd8c7603904d50
+  checksum_source: data/GSE234520/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE234nnn/GSE234520/suppl/GSE234520_normMeth.csv.gz
+  description: comma-separated; 866,895 probe rows x 148 Sentrix-ID columns (112 with a GEO sample record)
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: 450K manifest; covers only the EPIC probes that are also on the 450K array (no EPIC manifest downloaded)
+- id: roadmap_e073_chromhmm
+  role: annotation
+  root: data
+  path: E073_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 2054404
+  sha256: 4aaf9cc3ff3fd99a5b7c59036a83c2f250b1cb1b8921406162ae7bca6cdfcbd0
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E073 (dorsolateral prefrontal cortex, bulk) 15-state ChromHMM, hg19; not cell-type
+    specific
+samples:
+  metadata_file: series_matrix
+  key: Sentrix ID in the second Sample_description row = processed-matrix column header; donor = title prefix EX<n>
+  fields:
+  - age
+  - Sex
+  - tissue
+  - source name (sorted population)
+processing:
+  requirements:
+  - about 1.0 GB of disk for the processed matrix
+  steps:
+  - none; the files are stored as downloaded
+studies:
+- id: REP-gse234520-cortex-exploratory
+  use: Layer 1 exploratory PFC NeuN+, SOX10+, and IRF8+ microglia study (51/112 arrays overlap GSE279509; results/studies/gse234520_cortex_exploratory)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (isolated exploratory standing; results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: title, platform, 112 samples, populations and counts, donors from title prefixes, ages, sex, Sentrix IDs,
+    processing note, PubMed id, contributors
+  source: data/GSE234520/GSE234520_series_matrix.txt.gz (series-matrix header, counted 2026-12-14)
+- fact: platform title Illumina Infinium HumanMethylation850 BeadChip
+  source: GEO platform record GPL23976 (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL23976)
+- fact: FANS sorting of nuclei from 42 adult donors
+  source: GEO series design for GSE234520 (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234520)
+- fact: 866,895 probe rows, 148 columns, 112 matched and 36 unmatched Sentrix IDs
+  source: data/GSE234520/GSE234520_normMeth.csv.gz (header and line count, read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE234520/fetch_inventory.csv
+- fact: Roadmap epigenome name for E073
+  source: Roadmap Epigenomics consolidated epigenome list (Roadmap Epigenomics Consortium 2015, Nature 518:317); not
+    cross-checked against a stored record in this repository

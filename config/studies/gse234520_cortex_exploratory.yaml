@@ -1,0 +1,58 @@
+# Study Config: GSE234520 FANS-sorted adult prefrontal cortex NeuN+, SOX10+, and IRF8+ microglial nuclei (EPIC).
+# CRITICAL STANDING: Tagged exploratory because 51/112 GEO Sentrix arrays overlap GSE279509 (14/28 NeuN+,
+# 13/24 Sox10+, 11/17 IRF8+); must NEVER be tallied as an independent replication alongside GSE279509.
+schema: itoa-study-config/1
+id: gse234520_cortex_exploratory
+title: GSE234520 prefrontal cortex NeuN+, SOX10+, and IRF8+ microglia exploratory Tier 1 & Tier 2 study
+standing: exploratory
+standing_notes: Exact Sentrix-ID audit proved 51/112 GEO arrays in GSE234520 share array IDs with GSE279509
+  (14/28 NeuN+, 13/24 Sox10+, 11/17 IRF8+). Therefore explicitly tagged exploratory (not independent replication).
+  Adds IRF8+ sorted cortical microglia (n=16 donors, ages 30-92 y) alongside NeuN+ (n=27) and SOX10+ (n=24) using
+  a tie-free <56 y reference (n=5 per population) and late-life evaluation contrast (60-75 y vs 76-96 y).
+dataset: GSE234520
+populations: [NeuNPos, Sox10Pos, IRF8Pos]
+output: studies/gse234520_cortex_exploratory
+reference:
+  rule: age_below
+  max_age_exclusive: 56
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [Sex]
+    categorical: [Sex]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    late_life_band:
+      young: [60, 75]
+      old: [76, 96]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: late_life_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: late_life_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+notes: Exploratory cortical dataset including IRF8+ sorted microglia (n=16; 5 ref aged 30-50, 11 eval aged 63-92); overlaps GSE279509 on 51/112 Sentrix arrays.

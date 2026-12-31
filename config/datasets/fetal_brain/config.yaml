@@ -1,0 +1,18 @@
+adapter: adapter.py:load
+root: ../../..
+accession: GSE58885
+input:
+  matrix: data/fetal_brain/GSE58885_series_matrix.txt.gz
+  annotation: data/GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  scale: beta
+  assembly: hg19
+reference:
+  baseline: [23, 59]
+  fraction: 0.5
+  assign_binary: false
+  binary_threshold: 0.0
+  sd_max: 0.0
+  seed: 42
+analysis:
+  cohort_by: developmental_group
+  epsilon: 0.000001

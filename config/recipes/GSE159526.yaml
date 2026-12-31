@@ -1,0 +1,107 @@
+# Verified Dataset Recipe for GSE159526 (Yuan et al. 2021: FACS-sorted placental cell populations from 28
+# first-trimester and term placentas, Infinium EPIC). Uses the submitter-processed beta table embedded in
+# GSE159526_series_matrix.txt.gz (737,050 probes x 131 GSMs).
+schema: itoa-dataset-recipe/1
+dataset: GSE159526
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: >-
+    Confirmed 131/131 GSM columns in GSE159526_series_matrix.txt.gz (737,050 QC-filtered EPIC probes, betas in [0, 1]),
+    clean separation of FACS-sorted Stromal (9 First, 19 Third), Endothelial (8 First, 19 Third), and Trophoblasts
+    (5 First, 19 Third) across First vs Third trimester placentas (0 duplicate case_id per cell type), excluding whole
+    chorionic villi (bulk), enzymatically isolated trophoblasts (Third trimester only, n=5), and Hofbauer cells
+    (only n=3 First trimester, below reference_split_mse minimum n=4). EPIC hg19 coordinates + Zhou EPIC mask.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: trimester
+    type: categorical
+    drop_missing_time: false
+  replicate:
+    column: case_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - fetal sex
+    notes: case_id uniquely identifies each placenta within each sorted cell population.
+  assertions:
+  - kind: values_in
+    column: trimester
+    allowed: [First, Third]
+    reason: Confirm clean two-stage gestational contrast (First vs Third trimester).
+  - kind: values_in
+    column: fetal sex
+    allowed: [F, M]
+    reason: Confirm clean binary fetal sex coding.
+  keep_columns:
+  - gsm
+  - title
+  - case_id
+  - cell type
+  - trimester
+  - gestational_age
+  - fetal sex
+  - sentrix_id
+  - sentrix_position
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+populations:
+  Stromal:
+    description: FACS-sorted placental stromal cells (9 First trimester, 19 Third trimester; 28 unique placentas, EPIC).
+    filter:
+      column: cell type
+      equals: Stromal cs
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 (mesenchymal fibroblast) used as mesenchymal proxy for placental stromal cells (Roadmap placenta E091 not local).
+  Endothelial:
+    description: FACS-sorted placental endothelial cells (8 First trimester, 19 Third trimester; 27 unique placentas, EPIC).
+    filter:
+      column: cell type
+      equals: Endothelial cs
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 used as tissue proxy (Roadmap placenta E091 not local); developmental V1 headline metrics evaluate All autosomal probes.
+  Trophoblasts:
+    description: FACS-sorted placental trophoblasts (5 First trimester, 19 Third trimester; 24 unique placentas, EPIC).
+    filter:
+      column: cell type
+      equals: Trophoblasts cs
+    chromatin: roadmap_e003_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E003 (H1 hESC) used as developmental proxy for placental trophoblasts (Roadmap placenta E091 not local); V1 headline metrics evaluate All autosomal probes.
+excluded_populations:
+  Villi_Bulk:
+    filter:
+      column: cell type
+      equals: Villi
+    reason: Whole chorionic villi (n=26) are unsorted bulk tissue excluded from homogeneous cell-type analyses.
+  Trophoblasts_Enz:
+    filter:
+      column: cell type
+      equals: Trophoblasts enz
+    reason: Enzymatically separated trophoblasts (n=5) exist in Third trimester only (no developmental axis).
+  Hofbauer_Small_T1:
+    filter:
+      column: cell type
+      equals: Hofbauer cs
+    reason: FACS-sorted Hofbauer cells have only n=3 First-trimester placentas, below the n>=4 minimum required for held-out reference_split_mse reversal testing.
+notes: Developmental gestational maturation dataset (First vs Third trimester). Strictly isolated from adult-aging tallies by design.

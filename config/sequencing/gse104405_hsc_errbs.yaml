@@ -1,0 +1,27 @@
+schema: itoa-sequencing-study/1
+id: gse104405_hsc_errbs
+title: GSE104405 FACS-sorted human Lin-CD34+CD38- HSC ERRBS (count-preserving Aged vs Young ITOA)
+kind: count_group_errbs
+standing: prespecified_replication
+standing_notes: >
+  Fresh deep-coverage (~80-95x) ERRBS cohort of FACS-sorted human bone marrow HSC-enriched Lin-CD34+CD38- cells
+  (Adelman et al. 2019, PubMed 31085557; 7 Young <30 yr vs 5 Aged 63-71 yr, hg19) never previously analyzed for ITOA.
+  Evaluates count-preserving sequencing ITOA with exact binomial read-variance subtraction, equal-depth entropy/info,
+  C3_compartment (PRC2_Strong - Active_TSS), C4 low-q Polycomb hypermethylation, and D1/D2 free of Illumina array
+  chemistry. Per-CpG methylKit files contain no single-read haplotypes (R1/R3 not estimable).
+dataset: GSE104405
+population: HSC_LinNeg_CD34Pos_CD38Neg
+assembly: hg19
+output: sequencing/gse104405_hsc_errbs
+chromatin_assets:
+  own: roadmap_e062_hg19
+  esc: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+parameters:
+  min_cov: 10
+  eq_depth: 10
+  n_boot: 1000
+  seed: 42
+notes: >
+  All 12 donors have ~3.5M ERRBS CpGs with median coverage 81-94x; analysis uses the exact 12-way autosomal intersection
+  at coverage >= 10x with self-pair-free U-statistic donor bootstrap CIs.

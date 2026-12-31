@@ -1,0 +1,87 @@
+# Study Config: GSE131989 CD14+ monocytes (exploratory parity & Tier 1 extensions).
+# Explicitly marked standing: exploratory because CD14 was previously inspected in EXP-gse131989-cd14-standalone.
+schema: itoa-study-config/1
+id: gse131989_cd14
+title: GSE131989 CD14+ monocytes standalone ITOA (exploratory parity + Tier 1 & Tier 2 contrasts)
+standing: exploratory
+standing_notes: GSE131989 CD14 was previously analyzed in EXP-gse131989-cd14-standalone with protocol choices made
+  after inspection; tagged exploratory and used to verify exact numerical parity against saved outputs.
+dataset: GSE131989
+population: CD14
+output: studies/gse131989_cd14
+reference:
+  rule: age_below
+  filter:
+    column: disease
+    equals: control
+  max_age_exclusive: 45
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+derived_covariates:
+  plate_batch:
+    op: merge
+    from: sample_plate
+    mapping:
+      SICCA_RA2041_Plate01: SICCA_RA2041
+      SICCA_RA2041_Plate02: SICCA_RA2041
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  sensitivity_all_ra_covariate:
+    role: primary
+    evaluate:
+      column: disease
+      in: [control, RA]
+    covariates: [disease, sample_plate, smokerever]
+    categorical: [disease, sample_plate]
+  primary_controls:
+    role: sensitivity
+    evaluate:
+      column: disease
+      equals: control
+    covariates: [sample_plate, smokerever]
+    categorical: [sample_plate]
+  ra_only:
+    role: sensitivity
+    evaluate:
+      column: disease
+      equals: RA
+    covariates: [plate_batch, smokerever]
+    categorical: [plate_batch]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    mesa_band:
+      young: [45, 54]
+      old: [65, 74]
+    oldest_band:
+      young: [45, 54]
+      old: [75, 120]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: sensitivity_all_ra_covariate
+  regression_model: sensitivity_all_ra_covariate
+  band_contrast: mesa_band
+tier2:
+  enabled: true
+  model: sensitivity_all_ra_covariate
+  band_contrast: mesa_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panel:
+    asset: loyfer_monocyte_identity_320
+    lineage: Monocyte

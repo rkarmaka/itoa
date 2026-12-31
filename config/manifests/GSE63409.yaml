@@ -1,0 +1,113 @@
+# Dataset manifest (GSE63409). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE63409
+title: AML leukemia stem and blast fractions and six normal bone-marrow stem and progenitor populations (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE63409
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63409
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: normal bone marrow; AML patient samples (source tissue not given in the GEO characteristics)
+  cell_type: AML CD34+CD38-, CD34+CD38+ or CD34- fractions labelled LSC or BLAST; normal HSC, MPP, L-MPP, CMP, GMP or MEP,
+    per the GEO source names and "phenotype" field
+  preparation: sorted populations per the GEO source names
+  notes: Eight populations; analyse each separately; each subject contributes several. LSC and BLAST labels do not map one-to-one
+    to the CD34/CD38 fractions (for example, CD34+38+ fractions are LSC in 7 patients and BLAST in 8). The GEO processing
+    note says the betas are not normalized.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'raw per-sample files only (tar archive of 152 per-sample files from GEO (148 .idat.gz, 1 .xlsx.gz, 1 .1.1.bpm.txt.gz,
+      1 .1.1.csv.gz); member list in GEO filelist.txt; not extracted). Submitter processing (GEO data_processing): Minfi
+      v1.8.9; beta values not normalized'
+    comparability: Unnormalized array betas (series matrix) and raw IDATs; not comparable with normalized betas from other
+      series without reprocessing.
+design:
+  type: other
+  description: '15 AML patients and 5 normal bone marrows (series summary); 20 leukemia stem-cell, 24 blast and 30 normal
+    stem and progenitor samples. 74 samples. Source names: CD34- of AML patient 15, CD34+38+ of AML patient 15, CD34+38-
+    of AML patient 14, HSC of normal bone marrow 5, MPP of normal bone marrow 5, L-MPP of normal bone marrow 5, CMP of normal
+    bone marrow 5, GMP of normal bone marrow 5, and 1 more. Time or stage variable: none recorded (population and disease
+    status).'
+  n_samples: 74
+  n_donors: 20
+  variables:
+  - subject id
+  - subject status
+  - gender
+  - phenotype
+source:
+  provider: NCBI GEO
+  citation: GEO series "Epigenome analysis of leukemia stem, blast and normal hematopoietic stem/progenitor cells"; PubMed
+    26444494 (from the GEO series record); GEO contributors N Jung
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE63409
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE63409_series_matrix.txt.gz
+  kind: file
+  bytes: 294646854
+  sha256: 3cc36d32893ea7fbfd724653281142ad2d72128d7ce036ee1821ba8c760de1e7
+  checksum_source: data/GSE63409/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63409/matrix/GSE63409_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 74 samples; also a value table of 485,512 rows x 74 sample columns'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE63409_RAW.tar
+  kind: file
+  bytes: 829624320
+  sha256: 32caa83c23c78b1fa93df589ee3b44163b31110d0f7ac485e490fbcced291b70
+  checksum_source: data/GSE63409/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63409/suppl/GSE63409_RAW.tar
+  description: tar archive of 152 per-sample files from GEO (148 .idat.gz, 1 .xlsx.gz, 1 .1.1.bpm.txt.gz, 1 .1.1.csv.gz);
+    member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - subject id
+  - subject status
+  - gender
+  - phenotype
+  notes: 'subject id: BM2748 6, BM2710 6, BM2712 6, BM2753 6, BM2627 6, SU001 3, and 14 more; subject status: AML 44, normal
+    30; gender: male 45, female 29; phenotype: BLAST (blast cells) 24, LSC (leukemia stem cells) 20, HSC (Hematopoietic
+    stem cells) 5, MPP (Multipotent progenitor cells) 5, L-MPP (Late-Multipotent progenitor cells) 5, CMP (Common myeloid
+    progenitor) 5, and 2 more'
+processing:
+  requirements:
+  - about 1.12 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.time_variable
+  reason: donor age is not in the GEO characteristics
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE63409/GSE63409_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE63409/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE63409 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

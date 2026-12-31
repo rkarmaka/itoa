@@ -1,0 +1,130 @@
+# Verified Dataset Recipe for GSE222595 (Isolated subcutaneous and visceral adipocytes, obesity vs control,
+# discovery 450K [n=96: 48 SubQ + 48 Visc] and replication EPIC [n=96: 48 SubQ + 48 Visc], ages 20.2-70.3 y).
+# Uses both GEO series matrices (GPL13534 + GPL21145) indexing GSE222595_processed_beta_comb.txt.gz (HA1..HA192).
+schema: itoa-dataset-recipe/1
+dataset: GSE222595
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: >-
+    Confirmed 192/192 sample key matches (description HA1..HA192) across GPL13534 (450K discovery, n=96) and
+    GPL21145 (EPIC replication, n=96) against GSE222595_processed_beta_comb.txt.gz (878,545 total rows; 473,493 on
+    450K, 842,255 on EPIC), clean obesity_group (control/obese) extracted from title, 0 missing ages (20.2-70.3 y)
+    and Sex (F/M), per-platform hg19 probe manifests + Zhou probe masks, and Roadmap E055 mesenchymal fibroblast
+    chromatin proxy (noting Roadmap adipose E063 is not local and all C3/C4 Polycomb/bivalent claims use H1-hESC E003).
+unresolved: []
+metadata:
+  source:
+  - series_matrix_gpl13534
+  - series_matrix_gpl21145
+  format: geo_series_matrix
+  sample_key:
+    column: description
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: gsm
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - Sex
+    exclude_sample_keys:
+    - key: HA74
+      reason: "Submitter processed matrix has 86.4% missing probes for GSM6927519 (HA74, adipocyte-obese-rep26: only 64,598/473,586 450K probes present vs >=472,040 in every other 450K sample)."
+    notes: Each GSM within a depot-by-platform arm represents an independent isolated adipocyte sample.
+  derived_fields:
+    obesity_group:
+      op: regex_extract
+      from: title
+      pattern: ^adipocyte-([a-z]+)-
+  assertions:
+  - kind: values_in
+    column: obesity_group
+    allowed: [control, obese]
+    reason: Confirm clean two-level obesity vs control status extracted from GEO sample titles.
+  - kind: values_in
+    column: Sex
+    allowed: [F, M]
+    reason: Confirm clean binary Sex coding.
+  keep_columns:
+  - gsm
+  - title
+  - description
+  - source_name
+  - cohort
+  - obesity_group
+  - age
+  - Sex
+  - __metadata_source__
+matrix:
+  file: processed_processed_beta_comb
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  detection_suffix: Detection Pval
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+populations:
+  SubQ_450K:
+    description: Isolated subcutaneous adipocytes, discovery cohort (450K, n=48; 24 control, 24 obese; ages 20.2-68.2 y).
+    filter:
+      all:
+      - column: __metadata_source__
+        equals: series_matrix_gpl13534
+      - column: source_name
+        equals: subcutaneous
+    probe_manifest: illumina_450k_hg19
+    probe_mask: zhou_hm450_mask_hg38
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 (mesenchymal foreskin fibroblast) used as tissue proxy for isolated adipocytes (adipose E063 not local); C3/C4 Polycomb/bivalent claims use H1-hESC E003.
+  Visc_450K:
+    description: Isolated visceral adipocytes, discovery cohort (450K, n=48; 24 control, 24 obese; ages 20.2-68.2 y).
+    filter:
+      all:
+      - column: __metadata_source__
+        equals: series_matrix_gpl13534
+      - column: source_name
+        equals: visceral
+    probe_manifest: illumina_450k_hg19
+    probe_mask: zhou_hm450_mask_hg38
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 (mesenchymal foreskin fibroblast) used as tissue proxy for isolated adipocytes (adipose E063 not local); C3/C4 Polycomb/bivalent claims use H1-hESC E003.
+  SubQ_EPIC:
+    description: Isolated subcutaneous adipocytes, replication cohort (EPIC, n=48; 24 control, 24 obese; ages 25.8-70.3 y).
+    filter:
+      all:
+      - column: __metadata_source__
+        equals: series_matrix_gpl21145
+      - column: source_name
+        equals: subcutaneous
+    probe_manifest: zhou_epic_hg19
+    probe_mask: zhou_epic_mask_hg38
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 (mesenchymal foreskin fibroblast) used as tissue proxy for isolated adipocytes (adipose E063 not local); C3/C4 Polycomb/bivalent claims use H1-hESC E003.
+  Visc_EPIC:
+    description: Isolated visceral adipocytes, replication cohort (EPIC, n=48; 24 control, 24 obese; ages 25.8-69.4 y).
+    filter:
+      all:
+      - column: __metadata_source__
+        equals: series_matrix_gpl21145
+      - column: source_name
+        equals: visceral
+    probe_manifest: zhou_epic_hg19
+    probe_mask: zhou_epic_mask_hg38
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 (mesenchymal foreskin fibroblast) used as tissue proxy for isolated adipocytes (adipose E063 not local); C3/C4 Polycomb/bivalent claims use H1-hESC E003.
+excluded_populations: {}
+notes: Multi-platform isolated adipocyte cohort spanning two adipose depots (subcutaneous, visceral) and two Infinium arrays (450K discovery, EPIC replication) across ages 20.2-70.3 y.

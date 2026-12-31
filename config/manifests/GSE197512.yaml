@@ -1,0 +1,134 @@
+# Dataset manifest (GSE197512). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE197512
+title: Serially passaged primary fibroblasts, keratinocytes, endothelial and smooth-muscle cells, with low-oxygen, growth-arrest
+  and TERT arms (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE197512
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197512
+- repository: GEO platform
+  id: GPL23976
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: cultured primary cells from skin (sacrum, arm), foreskin and iliac vein (GEO source names)
+  cell_type: one Coriell cell line per sample (GEO "cell_line"); fetal, neonatal and adult skin fibroblasts, neonatal foreskin
+    keratinocytes, adult vascular endothelial and smooth-muscle cells
+  preparation: lines passaged in parallel triplicate cultures through replicative senescence (GEO growth protocol)
+  notes: Seven cell lines of five cell types; analyse each line or cell type separately. Parallel cultures of one line are
+    not independent donors. Population doublings measure replicative history in culture, not donor age.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL23976
+  measurement:
+    feature: CpG probe
+    values: 'raw per-sample files only (tar archive of 744 per-sample files from GEO (744 .idat.gz); member list in GEO
+      filelist.txt; not extracted). Submitter processing (GEO data_processing): Raw IDATs were processed with R (v4.1.1)
+      package ‘SeSAMe’ with noob background correction, non-linear dye bias correction, and non-detection masking. P-value
+      threshold was set at 0.1. Probe masking was performed using the standard mask list in SeSAMe, including probes that
+      overlap with SNPs and repeat elements.'
+    comparability: SeSAMe-processed array betas (series matrix) and raw IDATs of cultured cells; in vitro passaging is not
+      in vivo ageing.
+design:
+  type: time-course
+  description: 'Population doublings recorded for every sample. Sub-experiments are baseline profiling, reduced oxygen (3%
+    O2), growth arrest by mitomycin C or serum withdrawal, and TERT immortalization, each with its own controls. 372 samples.
+    Source names: Foreskin 134, Skin, sacrum 133, Iliac vein 76, Skin, arm 29. Time or stage variable: population_doublings
+    (also days_in_culture). Donors counted from: one Coriell line per id; whether two lines share a donor is not on record.'
+  n_samples: 372
+  n_donors: 7
+  variables:
+  - coriell_id
+  - cell_line
+  - donor_age
+  - donor_sex
+  - subexperiment
+  - culture_oxygen
+  - culture_agent
+  - culture_pctfbs
+  - expression_vector
+  - subculture
+  - population_doublings
+  - days_in_culture
+  - batch_date
+source:
+  provider: NCBI GEO
+  citation: GEO series "Cell division drives DNA methylation loss in late-replicating domains in primary human cells [methylation
+    array]"; PubMed 36347867 (from the GEO series record); GEO contributors J Endicott, P Laird, H Shen
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE197512
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE197512_series_matrix.txt.gz
+  kind: file
+  bytes: 2088511345
+  sha256: 8a88d04d14d6f0fdc5cb1c4228be0aba51a26cbfdf5e2a6632e220acea8d36c9
+  checksum_source: data/GSE197512/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE197nnn/GSE197512/matrix/GSE197512_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 372 samples; also a value table of 865,918 rows x 372 sample columns'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE197512_RAW.tar
+  kind: file
+  bytes: 5492459520
+  sha256: b677d3932e31db8e118635e8bac10a54b133163dfdc514104f94173039fe7043
+  checksum_source: data/GSE197512/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE197nnn/GSE197512/suppl/GSE197512_RAW.tar
+  description: tar archive of 744 per-sample files from GEO (744 .idat.gz); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - coriell_id
+  - cell_line
+  - donor_age
+  - donor_sex
+  - subexperiment
+  - culture_oxygen
+  - culture_agent
+  - culture_pctfbs
+  - expression_vector
+  - subculture
+  - population_doublings
+  - days_in_culture
+  - batch_date
+  notes: 'subexperiment: Baseline profiling 182, TERT immortalization 74, Reduced oxygen 48, Growth arrest: MMC 39, Growth
+    arrest: Serum withdrawal 29; coriell_id: AG06561 133, AG21859 88, AG11182 44, AG11546 32, AG16146 29, AG21839 27, and
+    1 more; cell_line: Fetal_skin_fibroblast_1 133, Neonatal_foreskin_fibroblast_2 88, Adult_vascular_endothelial_cell_1
+    44, Adult_vascular_smooth_muscle_cell_1 32, Adult_skin_fibroblast_1 29, Neonatal_foreskin_fibroblast_1 27, and 1 more;
+    donor_age: 0 years 134, 16 fetal weeks 133, 15 years 44, 19 years 32, 31 years 29; donor_sex: male 239, female 133;
+    culture_oxygen: Ambient 339, Low 3% O2 33; culture_agent: NA 336, control 18, MMC 18; culture_pctfbs: Full 343, 15%
+    13, 5% 8, 0.50% 4, 1% 4; expression_vector: NA 298, TERT 65, Hygromycin B resistance 9; subculture: b 107, a 78, c 60,
+    2a 37, 2b 35, NA 17, and 6 more; population_doublings: 4.59134 to 154.52 (372 values); days_in_culture: 4 to 272 (372
+    values); batch_date: 02.20.20 87, 10.04.19 78, 12.26.18 67, 09.24.21 55, 08.31.18 30, 05.08.19 26, and 2 more'
+processing:
+  requirements:
+  - about 7.58 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE197512/GSE197512_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE197512/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE197512 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

@@ -1,0 +1,176 @@
+{
+  "written_utc": "2026-12-07 23:37 UTC",
+  "constants": {
+    "LOYFER_GROUPS": {
+      "Monocyte": "Blood-Monocytes",
+      "CD4_total": "Blood-T-CD4",
+      "CD4_naive": "Blood-T-Naive-CD4",
+      "CD4_central_memory": "Blood-T-CenMem-CD4",
+      "CD4_effector_memory": "Blood-T-EffMem-CD4"
+    },
+    "CD4_SUBTYPES": [
+      "CD4_naive",
+      "CD4_central_memory",
+      "CD4_effector_memory"
+    ],
+    "POOLED_CD4_WEIGHTS": {
+      "CD4_naive": 0.3333333333333333,
+      "CD4_central_memory": 0.3333333333333333,
+      "CD4_effector_memory": 0.3333333333333333
+    },
+    "PRIMARY_CD4_REFERENCE": "CD4_total",
+    "AUTOSOMES": [
+      "chr1",
+      "chr2",
+      "chr3",
+      "chr4",
+      "chr5",
+      "chr6",
+      "chr7",
+      "chr8",
+      "chr9",
+      "chr10",
+      "chr11",
+      "chr12",
+      "chr13",
+      "chr14",
+      "chr15",
+      "chr16",
+      "chr17",
+      "chr18",
+      "chr19",
+      "chr20",
+      "chr21",
+      "chr22"
+    ],
+    "MASK_RULE": "exclude any probe listed with a non-empty Zhou maskUniq (non-unique, mapping and all SNP masks, any population)",
+    "MIN_COV": 10,
+    "MAX_DET_FAIL_FRAC": 0.01,
+    "TAU": 0.3,
+    "TAU_SUBTYPE": 0.3,
+    "SUBTYPE_RANGE_MAX": 0.2,
+    "PANEL_SIZES": [
+      100,
+      500,
+      1000,
+      5000,
+      "all"
+    ],
+    "LODO_RETENTION_MIN": 0.95,
+    "LODO_HALF_MARGIN": 0.5,
+    "INVARIANT_MAX": 0.05,
+    "N_RANDOM_PANELS": 20,
+    "PANEL_SEED": 20261208,
+    "MIN_AGE": 45,
+    "AGE_BANDS_PROVISIONAL": [
+      [
+        45,
+        54
+      ],
+      [
+        55,
+        64
+      ],
+      [
+        65,
+        74
+      ],
+      [
+        75,
+        120
+      ]
+    ],
+    "MIN_DONORS_PER_BAND": 20,
+    "REF_AGE": 50.0,
+    "REF_BAND": [
+      45,
+      54
+    ],
+    "ALT_REF_AGES": [
+      47.5,
+      55.0
+    ],
+    "OLD_AGE": 75.0,
+    "GRID_QUANTILES": [
+      0.025,
+      0.975
+    ],
+    "DECADE": 10.0,
+    "CLIP_EPS": 1e-06,
+    "CLIP_SENSITIVITY": [
+      0.001,
+      0.0001,
+      1e-06,
+      1e-09
+    ],
+    "N_BOOT": 2000,
+    "BOOT_SEED": 11,
+    "N_PERM": 1000,
+    "PERM_SEED": 12,
+    "N_BALANCED": 200,
+    "BALANCED_SEED": 13,
+    "DECODER_FOLDS": 10,
+    "DECODER_SEED": 14,
+    "DECODER_LAMBDAS": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "YOUNG_TRAIN_MAX_AGE": 59,
+    "CONTAM_MONO": [
+      "bcell",
+      "tcell",
+      "nkcell",
+      "neutro"
+    ],
+    "CONTAM_CD4": [
+      "bcell",
+      "mono",
+      "nkcell",
+      "neutro"
+    ],
+    "N_BACKGROUND": 20000,
+    "BACKGROUND_SEED": 15
+  },
+  "constants_sha256": "fa8cb271082fe3c456d7801ae10fd42d6def8d61d9ac483b8d6804f197d447e8",
+  "files_sha256": {
+    "results/locked_mesa_identity_cpgs.csv": "d4603187e03e8fbf98734e8002bf935a99ef666447ba325f5af357899ec4bf43",
+    "reference/panels.json": "d9022c0b4afac893b36457e7c7ea17d52803d50c0ccf15c7929dcdc53151aa04",
+    "reference/panel_definitions.csv": "764e212f74b3fe867c7153b9119a57e0505eab5a27b7589327203f0851355e87",
+    "metadata/matched_donors_with_ids.csv": "248f84789e53e1f867fd7fdf297c9d06370341a15acf15e5a0f91bc1ca3b67df",
+    "metadata/sample_metadata_harmonized_with_ids.csv": "37cd978013e78d83b266ad02807b7d19531519816093cbbb154e5b9687fb78ee"
+  },
+  "primary_panel": {
+    "label": "all",
+    "n": 8577,
+    "sha256": "41b929b93b477acb3e6f242d638c6ed06c38d50dc7b9020982bf9311fc55abb5"
+  },
+  "cohorts": {
+    "matched": 211,
+    "monocyte": 1200,
+    "bands": [
+      "45-54",
+      "55-64",
+      "65-120"
+    ],
+    "grid": [
+      45.0,
+      75.0
+    ]
+  },
+  "benchmark_loyfer_between_donor_mi": {
+    "per_donor": [
+      0.40751262933085414,
+      0.43066641636328784,
+      0.4218471414388654
+    ],
+    "min": 0.40751262933085414,
+    "max": 0.43066641636328784
+  },
+  "primary_model": "per-CpG OLS beta ~ 1 + (age-50)/10 + sex_inferred (centred) within cell type, matched cohort",
+  "primary_contrast": "I(75) - I(50); per decade = /2.5",
+  "equivalence_margin": null
+}

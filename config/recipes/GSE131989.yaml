@@ -1,0 +1,108 @@
+# Verified Dataset Recipe for GSE131989 (four sorted leukocyte subsets from women with RA and controls, 450K).
+# Each subset is stored in its own submitter-normalized file; no participant ID is on record across subsets,
+# so GSM is the Biological Replicate within a single Population only (never pool subsets as independent donors).
+schema: itoa-dataset-recipe/1
+dataset: GSE131989
+review:
+  status: verified
+  reviewed_by: phase1-grill-with-docs
+  reviewed_at: '2026-12-15'
+  notes: Confirmed Sentrix ID join, subjecttype 1=RA / 2=control title-prefix assertion, 18 submitter-excluded GEO
+    samples matching "(excluded from processed data)", GSM replicate semantics per subset, and matched Roadmap
+    E029/E032/E037/E038 hg19 ChromHMM maps.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: array_id
+  time:
+    column: ageatblooddraw
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: gsm
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - gender
+    notes: No participant ID is on record; GSM identifies one woman within a single Population only. Do not pool
+      populations as independent donors.
+  derived_fields:
+    array_id:
+      op: template
+      template: '{sentrix_id}_{sentrix_position}'
+    disease:
+      op: map
+      from: subjecttype
+      mapping:
+        '1': RA
+        '2': control
+  assertions:
+  - kind: prefix_matches_map
+    column: title
+    key_column: subjecttype
+    mapping:
+      '1': 'RA '
+      '2': 'control '
+    reason: Confirm GEO subjecttype codes (1=RA, 2=control) agree with every sample title prefix.
+  keep_columns:
+  - gsm
+  - title
+  - array_id
+  - sample_type
+  - disease
+  - subjecttype
+  - ageatblooddraw
+  - smokerever
+  - sample_plate
+  - run_date
+  - gender
+  - ethnicity
+matrix:
+  delimiter: ' '
+  quotechar: '"'
+  probe_column: ID
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+  expected_absent_title_pattern: \(excluded from processed data\)
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD14
+populations:
+  CD14:
+    description: Sorted peripheral CD14+ monocytes (women with RA and controls; submitter-normalized 450K betas).
+    matrix_file: processed_cd14
+    filter:
+      column: sample_type
+      equals: CD14
+    chromatin: roadmap_e029_hg19
+    chromatin_match: exact
+  CD19:
+    description: Sorted peripheral CD19+ B cells (women with RA and controls; submitter-normalized 450K betas).
+    matrix_file: processed_cd19
+    filter:
+      column: sample_type
+      equals: CD19
+    chromatin: roadmap_e032_hg19
+    chromatin_match: exact
+  CD4Mem:
+    description: Sorted peripheral memory CD4+ T cells (women with RA and controls; submitter-normalized 450K betas).
+    matrix_file: processed_cd4mem
+    filter:
+      column: sample_type
+      equals: CD4Mem
+    chromatin: roadmap_e037_hg19
+    chromatin_match: exact
+  CD4Nv:
+    description: Sorted peripheral naive CD4+ T cells (women with RA and controls; submitter-normalized 450K betas).
+    matrix_file: processed_cd4nv
+    filter:
+      column: sample_type
+      equals: CD4Nv
+    chromatin: roadmap_e038_hg19
+    chromatin_match: exact

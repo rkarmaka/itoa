@@ -1,0 +1,121 @@
+# Dataset manifest (GSE167998). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE167998
+title: FlowSorted.BloodExtended.EPIC reference, 12 purified leukocyte types and artificial mixtures (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE167998
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167998
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: purified leukocyte types (neutrophils, eosinophils, basophils, monocytes, naive and memory B, CD4 and CD8 T,
+    Treg, NK) and 12 artificial mixtures
+  preparation: magnetic or flow purification per the source names; purity recorded per sample
+  notes: The 12 artificial mixtures are not homogeneous and must be excluded. Samples flagged in the "flag"/"flag_reason"
+    fields may carry contamination.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE167998_matrix_processed.txt.gz: tab-separated; 137 columns; 865,859 lines after the header; per-sample columns:
+      68 sample-named, 68 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named
+      columns shown range 0.697 to 0.762; 68 GEO samples matched by Sentrix ID (array_position). Submitter processing (GEO
+      data_processing): R studio SeSAMe Processed Average Beta Unmethylated and methylated signal intensities'
+    comparability: SeSAMe-processed betas of purified cells; one to six samples per type; not comparable with whole blood
+      or across cell types.
+design:
+  type: atlas
+  description: 'Deconvolution reference library; purity and methylation-estimated purity are recorded per sample. 68 samples.
+    Source names: artificial mixture of purified leukocytes 12, Human peripheral blood IgE+ CD123+ Basophils, Frozen 6,
+    Human Peripheral blood, CD19+ CD27+ B cells, Frozen 6, Human Peripheral blood negatively selected neutrophils, Frozen
+    6, Human Peripheral Blood CD4+ CD45RA+ T Cells, Frozen 5, Human Peripheral Blood CD8+ CD45RA+ T Cells, Frozen 5, Human
+    Peripheral blood CD14+ Monocytes, Frozen 5, Human Peripheral Blood CD4+ CD45RO+ T Cells, Frozen 4, and 5 more. Time
+    or stage variable: age.'
+  n_samples: 68
+  n_donors: unknown
+  variables:
+  - age
+  - purity
+  - meth_purity
+  - ethnicity
+  - smoker
+  - bmi
+  - include
+  - flag
+source:
+  provider: NCBI GEO
+  citation: 'GEO series "FlowSorted.BloodExtended.EPIC: An Enhanced DNA Methylation Library for Deconvoluting Peripheral
+    Blood"; PubMed 35140201 (from the GEO series record); GEO contributors L Salas, Z Zhang, D Koestler'
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE167998
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE167998_series_matrix.txt.gz
+  kind: file
+  bytes: 9359
+  sha256: a35a78fb1b7283e8af66c75e489a36d5919d4266c79127b095a91c5770692360
+  checksum_source: data/GSE167998/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167998/matrix/GSE167998_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 68 samples'
+- id: processed_matrix_processed
+  role: processed
+  root: dataset
+  path: GSE167998_matrix_processed.txt.gz
+  kind: file
+  bytes: 819745924
+  sha256: 81c82370c30883783dff0c5fbf052a316826552a2318bf92b2c22053ff7a1d07
+  checksum_source: data/GSE167998/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167998/suppl/GSE167998_matrix_processed.txt.gz
+  description: 'tab-separated; 137 columns; 865,859 lines after the header; per-sample columns: 68 sample-named, 68 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.697
+    to 0.762; 68 GEO samples matched by Sentrix ID (array_position)'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_matrix_processed: columns matched to 68 GEO samples by Sentrix ID (array_position)'
+  fields:
+  - age
+  - purity
+  - meth_purity
+  - ethnicity
+  - smoker
+  - bmi
+  - include
+  - flag
+  notes: 'age: 19 to 58 (68 values); purity: 85 to 99 (68 values); meth_purity: 85.7 to 100 (68 values); smoker: No 41,
+    Yes 14, NA 13; bmi: 16.1 to 50.2 (68 values); flag: 0 66, 1 2; include: Yes 42, Maybe 14, NA 12'
+processing:
+  requirements:
+  - about 820 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: no donor identifier on record
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE167998/GSE167998_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE167998/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

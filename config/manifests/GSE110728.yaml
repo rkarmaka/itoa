@@ -1,0 +1,121 @@
+# Dataset manifest (GSE110728). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE110728
+title: NeuN+ neuronal nuclei from prefrontal cortex across Alzheimer's Braak stages (bisulfite padlock probe sequencing)
+accessions:
+- repository: GEO
+  id: GSE110728
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110728
+- repository: GEO platform
+  id: GPL16791
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem prefrontal cortex
+  cell_type: neurons (NeuN+), per the GEO source name
+  preparation: NeuN-based nuclei sorting per the source name "Brain prefrontal cortex neurons(NeuN+)"
+  notes: Replicate samples (technical, sample, sequencing) are not independent donors.
+modality:
+  type: dna_methylation
+  assay: bisulfite padlock probe sequencing (targeted)
+  platform: GPL16791
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 129 per-sample files from GEO (129 .txt.gz); member list in GEO filelist.txt;
+      not extracted). Submitter processing (GEO data_processing, 2 variants): Supplementary_files_format_and_content: Each
+      txt file contain the following information in order: chromosome #, genomic coordinate, strand, unmethylation count,
+      methylation count, CHH/CHG/CG context of cytosine, exact sequence of the previous context | The libraries were sequenced
+      on the HiSeq 2500 platform (Illumina) using custom sequencing primers. The FASTQ reads were quality trimmed using
+      Trimmomatic for trailing base with phred score < 30 and all reads with post-trimming length < 50 bp. The trimmed reads
+      were then aligned using Bismark version 0.14 and Bowtie 2 version 2.2.2 . The aligned reads were further filtered
+      to only include reads that have start and ... (truncated; full text in the series matrix)'
+    comparability: Targeted read-level CpG methylation of sorted neuronal nuclei; covers only the probed regions; not comparable
+      with array betas or genome-wide data without a validated mapping.
+design:
+  type: cross-sectional
+  description: 'Neurons from donors across Braak stages 1-6 from three brain banks; includes technical, sample and sequencing
+    replicates (GEO "replicate" field). 129 samples. Source names: Brain prefrontal cortex neurons(NeuN+) 129. Time or stage
+    variable: age.'
+  n_samples: 129
+  n_donors: unknown
+  variables:
+  - age
+  - Sex
+  - pmi
+  - braak stage
+  - brain bank
+  - replicate
+source:
+  provider: NCBI GEO
+  citation: GEO series "Epigenetic dysregulation of enhancers in neurons is associated with Alzheimer’s disease pathology
+    and cognitive symptoms (Bisulfite-Seq)"; PubMed 31113950 (from the GEO series record); GEO contributors P Li, L Marshall,
+    G Oh
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE110728
+reference:
+  genome_build: hg19 (GEO processing note)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE110728_series_matrix.txt.gz
+  kind: file
+  bytes: 11829
+  sha256: 890fe51f7d1edbc1430facc7d8671bb02666606eeb52661cf2f9f0c8885e35e9
+  checksum_source: data/GSE110728/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE110nnn/GSE110728/matrix/GSE110728_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 129 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE110728_RAW.tar
+  kind: file
+  bytes: 3335782400
+  sha256: 5798fec7151255272bd8c829bc22490d805ced693801598dbabfb28d5e31915b
+  checksum_source: data/GSE110728/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE110nnn/GSE110728/suppl/GSE110728_RAW.tar
+  description: tar archive of 129 per-sample files from GEO (129 .txt.gz); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - age
+  - Sex
+  - pmi
+  - braak stage
+  - brain bank
+  - replicate
+  notes: 'Sex: M 69, F 60; age: 54 to 105 (129 values); pmi: 11 to 93 (129 values); braak stage: 1 to 6 (129 values); brain
+    bank: King''s College 115, Manchester 10, Newcastle 4; replicate: Biological sample 94, Technical replicate 21, Sample
+    replicate 10, Sequencing replicate 4'
+processing:
+  requirements:
+  - about 3.34 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: SEQ-gse110728-neun
+  use: NeuN+ padlock sequencing ITOA, replicate audit, autosomal mCA & CG-CA coupling (config/sequencing/gse110728_neun_padlock.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns:
+- field: design.n_donors
+  reason: no donor identifier on record; the "replicate" field marks 94 samples as "Biological sample" and the rest as replicates,
+    but replicates are not linked to their source sample in the characteristics
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE110728/GSE110728_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE110728/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE110728 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

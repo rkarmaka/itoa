@@ -1,0 +1,102 @@
+# Dataset manifest (GSE54848). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE54848
+title: Dermal fibroblasts through TRA-1-60+ reprogramming intermediates to iPSC, with hESC (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE54848
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE54848
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (cell culture)
+  cell_type: human dermal fibroblasts, sorted TRA-1-60+ intermediates (days 3-28), iPSC, hESC
+  preparation: sorting of TRA-1-60+ (and SOX2-EGFP+ day 3) cells per the cell-type field
+  notes: The GPL14550 part of this series is gene expression and was not downloaded.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE54848_signal_intensities.txt.gz: tab-separated; 94 columns; 485,577 lines after the header; 4 preamble lines
+      (submitter comments or a GenomeStudio [Header] block) precede the column header; per-sample columns: 30 unmethylated
+      signal, 30 methylated signal, 30 detection p-value; 1 identifier or annotation column (ID_REF); 3 empty header fields.
+      Submitter processing (GEO data_processing): Illumina GenomeStudio software  Unmethylated(Signal_A) and methylated(Signal_B)
+      signal intensities'
+    comparability: GenomeStudio signal intensities (Signal_A unmethylated, Signal_B methylated); the series-matrix value
+      table holds per-sample values from the submitters; not comparable with other series without common processing.
+design:
+  type: time-course
+  description: 'Triplicates at each stage from fibroblasts (day 0) to established iPSC; hESC as reference. 30 samples. Source
+    names: Intermediate reprogrammed cells 24, Human dermal fibroblast 3, human Embryonic stem cells 2, induced pluripotent
+    stem cells 1. Time or stage variable: reprogramming day (cell type field).'
+  n_samples: 30
+  n_donors: 'not applicable: one fibroblast source reprogrammed in culture'
+  variables:
+  - cell type
+source:
+  provider: NCBI GEO
+  citation: GEO series "Critical role of transient activation of human endogenous retroviruses during reprogramming toward
+    pluripotency"; PubMed 25097266 (from the GEO series record); GEO contributors M Ohnuki, S Yamanaka, K Takahashi
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE54848
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix_gpl13534
+  role: metadata
+  root: dataset
+  path: GSE54848-GPL13534_series_matrix.txt.gz
+  kind: file
+  bytes: 44116301
+  sha256: 355120134dbcb545a7c75e13e268efe4579374e0aafbdfb06e9c035a24bc29c3
+  checksum_source: data/GSE54848/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE54nnn/GSE54848/matrix/GSE54848-GPL13534_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 30 samples; also a value table of 485,577 rows x 30 sample columns'
+- id: processed_signal_intensities
+  role: processed
+  root: dataset
+  path: GSE54848_signal_intensities.txt.gz
+  kind: file
+  bytes: 71622380
+  sha256: 922ec498cb73e50d1c0ec1501075d7a8c165988cac0f8605c291e29c9e087dbb
+  checksum_source: data/GSE54848/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE54nnn/GSE54848/suppl/GSE54848_signal_intensities.txt.gz
+  description: 'tab-separated; 94 columns; 485,577 lines after the header; 4 preamble lines (submitter comments or a GenomeStudio
+    [Header] block) precede the column header; per-sample columns: 30 unmethylated signal, 30 methylated signal, 30 detection
+    p-value; 1 identifier or annotation column (ID_REF); 3 empty header fields'
+samples:
+  metadata_file: series_matrix_gpl13534
+  key: see the file descriptions
+  fields:
+  - cell type
+  notes: 'cell type: Human dermal fibroblast 3, TRA-1-60(+) cells on day 7 3, TRA-1-60(+) cells on day 11 3, TRA-1-60(+)
+    cells on day 28 3, induced pluripotent stem cells 7 days after TRA-1-60(+) cell sorting on day 28 3, induced pluripotent
+    stem cells 7 days after 2nd passage 3, and 6 more'
+processing:
+  requirements:
+  - about 116 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE54848/GSE54848-GPL13534_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE54848/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

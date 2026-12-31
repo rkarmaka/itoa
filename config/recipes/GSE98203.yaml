@@ -1,0 +1,78 @@
+# Verified Dataset Recipe for GSE98203 (Kozlenkov & Dracheva: FACS-sorted PFC NeuN+ neuronal nuclei, 450K, ages 15-65).
+# Sample OF13 (GSM2589168, gender='M?') was explicitly excluded by submitters for ambiguous sex and is absent from the beta matrix.
+schema: itoa-dataset-recipe/1
+dataset: GSE98203
+review:
+  status: verified
+  reviewed_by: wave2-onboarding
+  reviewed_at: '2026-12-15'
+  notes: Confirmed 87/88 OF<n> matches in GSE98203_normalized_average_beta.txt.gz (minfi stratified-quantile-normalized
+    450K betas); sole missing GEO sample OF13 (GSM2589168, gender=M?) matches submitter exclusion note; clean cohort
+    (CONTROL/HEROIN/SUICIDE), gender (M/F), and numeric tissue_ph across all 87 retained neurons; Roadmap E073 DLPFC
+    used as explicit bulk-cortex tissue proxy.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: donor_id
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - gender
+    - cohort
+    exclude_ids:
+    - id: OF13
+      reason: Excluded by GEO submitters due to ambiguous sex assignment (gender='M?'); absent from normalized average beta matrix.
+    notes: Title prefix OF<n> uniquely identifies each post-mortem brain donor.
+  derived_fields:
+    donor_id:
+      op: regex_extract
+      from: title
+      pattern: ^(OF\d+)
+  assertions:
+  - kind: values_in
+    column: cohort
+    allowed: [CONTROL, HEROIN, SUICIDE]
+    reason: Confirm clean three-group cohort coding across all 88 GEO records.
+  - kind: values_in
+    column: race
+    allowed: [W]
+    reason: Confirm single ancestry code (W) as documented in GEO series matrix.
+  keep_columns:
+  - gsm
+  - title
+  - donor_id
+  - cohort
+  - gender
+  - age
+  - tissue_ph
+  - race
+matrix:
+  file: processed_normalized_average_beta
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  detection_suffix: _Detection_PVal
+  expected_absent_title_pattern: ^OF13_
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: NeuN
+populations:
+  NeuN:
+    description: FACS-isolated prefrontal cortex NeuN+ neuronal nuclei (28 CONTROL, 37 HEROIN, 22 SUICIDE; ages 15-65).
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted PFC NeuN+ neurons.

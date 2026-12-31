@@ -1,0 +1,22 @@
+schema: itoa-sequencing-study/1
+id: gse222340_sperm_longitudinal
+title: "GSE222340 longitudinal within-person human sperm WGBS (10 men x 10-18 yr follow-up; Guardrail #6)"
+kind: longitudinal_wgbs
+standing: prespecified_replication
+standing_notes: >
+  Fresh longitudinal human sperm WGBS cohort (Jenkins et al. 2023, PubMed 37550724; 10 men sampled twice 10-18 years
+  apart, ages 23-67, T2T-CHM13v2.0) never previously analyzed for ITOA. Directly evaluates true within-person
+  longitudinal departure with exact binomial sampling-variance subtraction, cross-donor decomposition into shared drift
+  vs donor-specific divergence, equal-depth E4 entropy change, and direct Guardrail #6 comparison against baseline
+  cross-sectional age slopes. Per-CpG .meth.gz files contain no single-read haplotypes (R1/R3 not estimable).
+dataset: GSE222340
+population: Sperm_Longitudinal
+assembly: T2T-CHM13v2.0
+output: sequencing/gse222340_sperm_longitudinal
+parameters:
+  min_cov: 10
+  n_boot: 1000
+  seed: 42
+notes: >
+  No hg19 Roadmap chromatin BED intervals are mapped onto T2T-CHM13v2.0 coordinates (strict build fidelity per
+  Guardrail #15). All estimates use common autosomal CpGs with cov >= 10 across all 20 libraries.

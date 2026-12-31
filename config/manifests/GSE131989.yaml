@@ -1,0 +1,179 @@
+# Dataset manifest (GSE131989). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE131989
+title: Four sorted leukocyte subsets (CD14, CD19, memory and naive CD4) from women with rheumatoid arthritis and controls
+  (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE131989
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131989
+- repository: GEO platform
+  id: GPL16304
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CD14+ monocytes, CD19+ B cells, memory CD4+ T cells, naive CD4+ T cells (GEO "sample_type")
+  preparation: sorted subsets per the GEO sample_type field; sorting method is in the cited papers
+  notes: The meaning of subjecttype codes 1 and 2 is taken from the GEO characteristics as listed; check the cited paper.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL16304
+  measurement:
+    feature: CpG probe
+    values: 'GSE131989_CD14.processed.txt.gz: space-separated; 91 columns; 407,452 lines after the header; per-sample columns:
+      90 sample-named; 1 identifier or annotation column (ID); first-row values in the sample-named columns shown range
+      0.148 to 0.216; 90 GEO samples matched by Sentrix ID (array_position); GSE131989_CD19.processed.txt.gz: space-separated;
+      87 columns; 407,451 lines after the header; per-sample columns: 86 sample-named; 1 identifier or annotation column
+      (ID); first-row values in the sample-named columns shown range 0.166 to 0.276; 86 GEO samples matched by Sentrix ID
+      (array_position); GSE131989_CD4Mem.processed.txt.gz: space-separated; 90 columns; 407,430 lines after the header;
+      per-sample columns: 89 sample-named; 1 identifier or annotation column (ID); first-row values in the sample-named
+      columns shown range 0.216 to 0.308; 89 GEO samples matched by Sentrix ID (array_position); GSE131989_CD4Nv.processed.txt.gz:
+      space-separated; 89 columns; 407,420 lines after the header; per-sample columns: 88 sample-named; 1 identifier or
+      annotation column (ID); first-row values in the sample-named columns shown range 0.187 to 0.25; 88 GEO samples matched
+      by Sentrix ID (array_position). Submitter processing (GEO data_processing): We processed the raw IDAT files (for each
+      of the four cell sub-types separately) according to a normalization pipeline by Lenhe et al. (2015) using the “minfi”
+      R package as follows. We removed 65 SNP markers and applied the Illumina background correction to all intensity values,
+      while analyzing probes coming from autosomal and non-autosomal chromosomes separately. We set the threshold for detection
+      p-value of ... (truncated; full text in the series matrix)'
+    comparability: Array betas normalized within each cell type; not comparable across subsets without joint normalization.
+design:
+  type: case-control
+  description: 'Women of European ancestry ("Caucasian"), rheumatoid arthritis (subjecttype 1) and controls (subjecttype
+    2) as coded in GEO; each subset was normalized separately. 371 samples. Source names: genomic DNA from peripheral blood
+    371. Time or stage variable: ageatblooddraw.'
+  n_samples: 371
+  n_donors: unknown
+  variables:
+  - ageatblooddraw
+  - subjecttype
+  - sample_type
+  - smokerever
+  - sample_plate
+  - run_date
+source:
+  provider: NCBI GEO
+  citation: GEO series "Cell-type-specific differential methylation in rheumatoid arthritis peripheral blood samples"; PubMed
+    27723282, 31366909 (from the GEO series record); GEO contributors L Barcellos, L Criswell
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE131989
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE131989_series_matrix.txt.gz
+  kind: file
+  bytes: 24787
+  sha256: 194f9a94bd0cc3d53bd817d9e238260a8d727ea5ce3736c07ab9920961b42258
+  checksum_source: data/GSE131989/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131989/matrix/GSE131989_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 371 samples'
+- id: processed_cd14
+  role: processed
+  root: dataset
+  path: GSE131989_CD14.processed.txt.gz
+  kind: file
+  bytes: 301485268
+  sha256: e39cc4f80c6690ef2664e50c5b99486a8209523c424d0174af91c519b8d43218
+  checksum_source: data/GSE131989/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131989/suppl/GSE131989_CD14.processed.txt.gz
+  description: 'space-separated; 91 columns; 407,452 lines after the header; per-sample columns: 90 sample-named; 1 identifier
+    or annotation column (ID); first-row values in the sample-named columns shown range 0.148 to 0.216; 90 GEO samples matched
+    by Sentrix ID (array_position)'
+- id: processed_cd19
+  role: processed
+  root: dataset
+  path: GSE131989_CD19.processed.txt.gz
+  kind: file
+  bytes: 288360801
+  sha256: 739e3ea2a5b050f3a03872e215ddf336978fe57bdc11af124611f4a1a00d7483
+  checksum_source: data/GSE131989/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131989/suppl/GSE131989_CD19.processed.txt.gz
+  description: 'space-separated; 87 columns; 407,451 lines after the header; per-sample columns: 86 sample-named; 1 identifier
+    or annotation column (ID); first-row values in the sample-named columns shown range 0.166 to 0.276; 86 GEO samples matched
+    by Sentrix ID (array_position)'
+- id: processed_cd4mem
+  role: processed
+  root: dataset
+  path: GSE131989_CD4Mem.processed.txt.gz
+  kind: file
+  bytes: 298013839
+  sha256: 208674f0507b05697bf6317c7aa9bc744fca410013865bafaf1012ca794ab5ea
+  checksum_source: data/GSE131989/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131989/suppl/GSE131989_CD4Mem.processed.txt.gz
+  description: 'space-separated; 90 columns; 407,430 lines after the header; per-sample columns: 89 sample-named; 1 identifier
+    or annotation column (ID); first-row values in the sample-named columns shown range 0.216 to 0.308; 89 GEO samples matched
+    by Sentrix ID (array_position)'
+- id: processed_cd4nv
+  role: processed
+  root: dataset
+  path: GSE131989_CD4Nv.processed.txt.gz
+  kind: file
+  bytes: 294264824
+  sha256: dba016ea946b5ea53f6fd08fcac9761225dbc958a75e650024eab3089db7889b
+  checksum_source: data/GSE131989/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131989/suppl/GSE131989_CD4Nv.processed.txt.gz
+  description: 'space-separated; 89 columns; 407,420 lines after the header; per-sample columns: 88 sample-named; 1 identifier
+    or annotation column (ID); first-row values in the sample-named columns shown range 0.187 to 0.25; 88 GEO samples matched
+    by Sentrix ID (array_position)'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_cd14: columns matched to 90 GEO samples by Sentrix ID (array_position); processed_cd19: columns matched
+    to 86 GEO samples by Sentrix ID (array_position); processed_cd4mem: columns matched to 89 GEO samples by Sentrix ID
+    (array_position); processed_cd4nv: columns matched to 88 GEO samples by Sentrix ID (array_position)'
+  fields:
+  - ageatblooddraw
+  - subjecttype
+  - sample_type
+  - smokerever
+  - sample_plate
+  - run_date
+  notes: 'subjecttype: 1 248, 2 123; sample_plate: RA2065_Plate01 91, RA2065_Plate02 91, SICCA_RA2041_Plate01 91, RA2065_Plate03
+    63, SICCA_RA2041_Plate02 19, UCSF_RA2041_Plate01 16; sample_type: CD14 94, CD4Mem 94, CD4Nv 92, CD19 91; run_date: 4.21.14
+    182, 3.18.13 110, 5.9.14 63, 8.22.11 16; ageatblooddraw: 18 to 82 (371 values); smokerever: 0 190, 1 181'
+processing:
+  requirements:
+  - about 1.18 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: EXP-gse131989-cd14-standalone
+  use: CD14 standalone ITOA (experiments/gse131989_cd14_standalone)
+- id: EXP-gse131989-mesa-cd14-comparison
+  use: comparison with MESA women (experiments/gse131989_mesa_cd14_comparison)
+- id: REP-gse131989-cd14
+  use: CD14+ monocytes declarative parity & Tier 1-2 replication (exploratory; config/studies/gse131989_cd14.yaml; tallied
+    primary model is sensitivity_all_ra_covariate because controls-only 45-54 has n=1 < 5 so primary_controls/band_contrasts.csv
+    is empty)
+- id: REP-gse131989-leukocytes
+  use: CD19, CD4Mem, CD4Nv prespecified replication (config/studies/gse131989_leukocyte_replication.yaml; tallied primary
+    model is sensitivity_all_ra_covariate because controls-only 45-54 has n=1 < 5 so primary_controls/band_contrasts.csv
+    is empty)
+- id: XC-concordance
+  use: Cross-cohort reference-free matched-slope concordance vs MESA women aged 55-80 (results/xc/XC_REPORT.md)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns:
+- field: design.n_donors
+  reason: no participant identifier on record. Titles such as "RA CD14 1" and "RA CD19 1" share a running number across
+    subsets, which may be the participant, but the record does not say so
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE131989/GSE131989_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE131989/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

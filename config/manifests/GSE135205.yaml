@@ -1,0 +1,135 @@
+# Dataset manifest (GSE135205). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE135205
+title: AML cell lines MV4-11, NOMO-1 and THP-1 treated with DNMT1 inhibitors over dose and time (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE135205
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135205
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (cell lines)
+  cell_type: AML cell lines MV4-11, NOMO-1, THP-1
+  preparation: cell culture
+  notes: Cell lines have no donors; replicate dispersion is between cultures, not between people.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE135205_DNMT1_MV411_Epic_methylation_betas.txt.gz: tab-separated; 17 columns; 866,091 lines after the header;
+      per-sample columns: 17 sample-named; the header has one field fewer than the data rows (the leading row-label column
+      is unnamed); first-row values in the sample-named columns shown range 0.18 to 0.469; 1 GEO samples matched by characteristic
+      "treatment"; GSE135205_DNMT1_NOMO1_Epic_methylation_betas.txt.gz: tab-separated; 17 columns; 866,091 lines after the
+      header; per-sample columns: 17 sample-named; the header has one field fewer than the data rows (the leading row-label
+      column is unnamed); first-row values in the sample-named columns shown range 0.171 to 0.319; 1 GEO samples matched
+      by characteristic "treatment"; GSE135205_DNMT1_THP1_Epic_methylation_betas.txt.gz: tab-separated; 17 columns; 866,091
+      lines after the header; per-sample columns: 17 sample-named; the header has one field fewer than the data rows (the
+      leading row-label column is unnamed); first-row values in the sample-named columns shown range 0.138 to 0.26; 1 GEO
+      samples matched by characteristic "treatment". Submitter processing (GEO data_processing): Arrays were swan normalized
+      using minfi R package and normalized beta values reported for each sample.'
+    comparability: SWAN-normalized array betas of clonal cancer lines; not comparable with primary cells.
+design:
+  type: time-course
+  description: 'DMSO controls and DNMT1 inhibitors (GSK032, GSK862, GSK477) at several doses, sampled on days 1, 2, 4 and
+    6. 51 samples. Source names: MV411 17, THP1 17, NOMO1 17. Time or stage variable: day (and dose).'
+  n_samples: 51
+  n_donors: 'not applicable: 3 cell lines'
+  variables:
+  - dose
+  - treatment
+  - day
+source:
+  provider: NCBI GEO
+  citation: GEO series "Epic methylation arrays of DNMT1 inhibitor treated AML cell lines"; PubMed 34790902 (from the GEO
+    series record); GEO contributors M Pappalardi, M McCabe, W Kellner
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE135205
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE135205_series_matrix.txt.gz
+  kind: file
+  bytes: 3650
+  sha256: 34c6125a5753ae25424b20e1b4ec33c25ebbc9d95feb92cecac13fa1736f72ae
+  checksum_source: data/GSE135205/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135205/matrix/GSE135205_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 51 samples'
+- id: processed_dnmt1_mv411_epic_methylation_betas
+  role: processed
+  root: dataset
+  path: GSE135205_DNMT1_MV411_Epic_methylation_betas.txt.gz
+  kind: file
+  bytes: 123999851
+  sha256: 9ad1ba7c292e086479fde46b3c4921aa55c46e8c353acee0eb9131a58d19ce99
+  checksum_source: data/GSE135205/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135205/suppl/GSE135205_DNMT1_MV411_Epic_methylation_betas.txt.gz
+  description: 'tab-separated; 17 columns; 866,091 lines after the header; per-sample columns: 17 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.18 to 0.469; 1 GEO samples matched by characteristic "treatment"'
+- id: processed_dnmt1_nomo1_epic_methylation_betas
+  role: processed
+  root: dataset
+  path: GSE135205_DNMT1_NOMO1_Epic_methylation_betas.txt.gz
+  kind: file
+  bytes: 123930825
+  sha256: 66588cfcf0efd171e3549bad1e8dcb3767fa2e58aa640a33df3863c4e56197ed
+  checksum_source: data/GSE135205/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135205/suppl/GSE135205_DNMT1_NOMO1_Epic_methylation_betas.txt.gz
+  description: 'tab-separated; 17 columns; 866,091 lines after the header; per-sample columns: 17 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.171 to 0.319; 1 GEO samples matched by characteristic "treatment"'
+- id: processed_dnmt1_thp1_epic_methylation_betas
+  role: processed
+  root: dataset
+  path: GSE135205_DNMT1_THP1_Epic_methylation_betas.txt.gz
+  kind: file
+  bytes: 123734728
+  sha256: f2472bd900e9709067bf9fe34acc92d2ae6a86fe00b4a878dc447924420d9b27
+  checksum_source: data/GSE135205/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135205/suppl/GSE135205_DNMT1_THP1_Epic_methylation_betas.txt.gz
+  description: 'tab-separated; 17 columns; 866,091 lines after the header; per-sample columns: 17 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.138 to 0.26; 1 GEO samples matched by characteristic "treatment"'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_dnmt1_mv411_epic_methylation_betas: columns matched to 1 GEO samples by characteristic "treatment"; processed_dnmt1_nomo1_epic_methylation_betas:
+    columns matched to 1 GEO samples by characteristic "treatment"; processed_dnmt1_thp1_epic_methylation_betas: columns
+    matched to 1 GEO samples by characteristic "treatment"'
+  fields:
+  - dose
+  - treatment
+  - day
+  notes: 'dose: 0nM 12, 400nM 12, 10000nM 9, 1000nM 6, 3.2nM 3, 16nM 3, and 2 more; treatment: GSK032 27, DMSO 12, GSK862
+    6, GSK477 6; day: d4 27, d2 12, d1 6, d6 6'
+processing:
+  requirements:
+  - about 372 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE135205/GSE135205_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE135205/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

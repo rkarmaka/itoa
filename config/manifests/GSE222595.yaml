@@ -1,0 +1,128 @@
+# Dataset manifest (GSE222595). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE222595
+title: Isolated subcutaneous and visceral adipocytes, obesity vs control, discovery (450K) and replication (EPIC)
+accessions:
+- repository: GEO
+  id: GSE222595
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222595
+- repository: GEO platform
+  id: GPL13534
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: subcutaneous and visceral adipose tissue
+  cell_type: isolated adipocytes
+  preparation: adipocytes isolated from adipose tissue per the series title; method in the cited paper
+  notes: Two array types in one processed matrix ("comb"); check which probes are kept.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 (discovery) and MethylationEPIC (replication) BeadChips
+  platform: GPL13534, GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE222595_processed_beta_comb.txt.gz: tab-separated; 385 columns; 878,545 lines after the header; per-sample
+      columns: 192 sample-named, 192 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in
+      the sample-named columns shown range 0.164 to 0.221; 192 GEO samples matched by description. Submitter processing
+      (GEO data_processing): Custom R scripts. Quantile normalisation of signal intensities. Supplementary files format
+      and content: meth_obese_visceral_pval.bedgraph: Association between DNA methylation and obesity in visceral adipocytes
+      (combined discovery and replication datasets); score is -log10 pvalue (negative = lower in obesity). Supplementary
+      files format and content: meth_obese_subcut_pval.bedgraph: Association between DNA methylation ... (truncated; full
+      text in the series matrix)'
+    comparability: Quantile-normalized betas of isolated adipocytes; not comparable with whole adipose tissue or other cell
+      types.
+design:
+  type: case-control
+  description: 'Two cohorts of 96 samples each (48 subcutaneous, 48 visceral); titles mark control or obese. 192 samples.
+    Source names: subcutaneous 96, visceral 96. Time or stage variable: age.'
+  n_samples: 192
+  n_donors: unknown
+  variables:
+  - age
+  - Sex
+  - cohort
+  - depot (source name)
+source:
+  provider: NCBI GEO
+  citation: GEO series "Integrative genomic analyses in adipocytes implicate DNA methylation in human obesity and diabetes";
+    PubMed 37188674 (from the GEO series record); GEO contributors L McAllan, D Baranašić, S Villicaña
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE222595
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix_gpl13534
+  role: metadata
+  root: dataset
+  path: GSE222595-GPL13534_series_matrix.txt.gz
+  kind: file
+  bytes: 7492
+  sha256: d45128da5b86e12a851562c17e3ac409eeeea4b4d3a46cb0b468c8db5225ddb0
+  checksum_source: data/GSE222595/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222595/matrix/GSE222595-GPL13534_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 96 samples'
+- id: series_matrix_gpl21145
+  role: metadata
+  root: dataset
+  path: GSE222595-GPL21145_series_matrix.txt.gz
+  kind: file
+  bytes: 7469
+  sha256: 1f80e47fe7cfcacae7eed6af558ccb97646b12a056b3995b3284eb28266b7b5b
+  checksum_source: data/GSE222595/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222595/matrix/GSE222595-GPL21145_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 96 samples'
+- id: processed_processed_beta_comb
+  role: processed
+  root: dataset
+  path: GSE222595_processed_beta_comb.txt.gz
+  kind: file
+  bytes: 1011346905
+  sha256: 654634d1d53d49f1e242fd119c2c63c733e3cfe0b873e78a4839089526885e5c
+  checksum_source: data/GSE222595/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222595/suppl/GSE222595_processed_beta_comb.txt.gz
+  description: 'tab-separated; 385 columns; 878,545 lines after the header; per-sample columns: 192 sample-named, 192 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.164
+    to 0.221; 192 GEO samples matched by description'
+samples:
+  metadata_file: series_matrix_gpl13534
+  key: 'processed_processed_beta_comb: columns matched to 192 GEO samples by description'
+  fields:
+  - age
+  - Sex
+  - cohort
+  - depot (source name)
+  notes: 'age: 20.2 to 70.3 (192 values); Sex: F 152, M 40; cohort: discovery 96, replication 96'
+processing:
+  requirements:
+  - about 1.01 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse222595-adipocyte
+  use: Layer 1 isolated subcutaneous & visceral adipocyte replication across 450K and EPIC (results/studies/gse222595_adipocyte_replication)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns:
+- field: design.n_donors
+  reason: no donor identifier on record; the two depots per cohort may come from the same people but the record does not
+    link them
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE222595/GSE222595-GPL13534_series_matrix.txt.gz, data/GSE222595/GSE222595-GPL21145_series_matrix.txt.gz
+    (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE222595/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

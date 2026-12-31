@@ -1,0 +1,100 @@
+# Dataset manifest (GSE268145). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE268145
+title: BJ foreskin fibroblasts with and without hTERT across serial passaging (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE268145
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268145
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (cell line)
+  cell_type: BJ fibroblasts (CRL-2522)
+  preparation: cell culture
+  notes: One cell line; the axis is time in culture. No PubMed id on record.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE268145_PCN_BetaMatrix2_DNAm.csv.gz: comma-separated; 348237 columns; 66 lines after the header; transposed:
+      one row per sample and 348,236 probe columns. Submitter processing (GEO data_processing): SESAME Beta Values'
+    comparability: SeSAMe betas of a cultured line; a cultured line is not a donor population.
+design:
+  type: time-course
+  description: 'Serial passaging trajectories; titles give the trajectory and population-doubling level (PDL). 66 samples.
+    Source names: BJ-CRL-2522 66. Time or stage variable: population-doubling level (from titles).'
+  n_samples: 66
+  n_donors: 'not applicable: one cell line'
+  variables:
+  - Sex
+  - cell line
+  - cell type
+  - trajectory and PDL (titles)
+source:
+  provider: NCBI GEO
+  citation: GEO series "Longitudinal DNA methylation in serially passaged BJ Fibroblasts to investigate the latent aging
+    of cells"; no PubMed id in the GEO series record; GEO contributors P Niimi, V Gould, K Thrush-Evensen
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE268145
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE268145_series_matrix.txt.gz
+  kind: file
+  bytes: 4513
+  sha256: ebb87066c5a17b98e564103c67fa399c019333e78a3665a0382397ace4c93205
+  checksum_source: data/GSE268145/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268145/matrix/GSE268145_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 66 samples'
+- id: processed_pcn_betamatrix2_dnam
+  role: processed
+  root: dataset
+  path: GSE268145_PCN_BetaMatrix2_DNAm.csv.gz
+  kind: file
+  bytes: 183437669
+  sha256: 5f25ddc13e501456ae68ea35ef48d0c638527eb28d983dd5a7e5ab6cdc813b9e
+  checksum_source: data/GSE268145/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268145/suppl/GSE268145_PCN_BetaMatrix2_DNAm.csv.gz
+  description: 'comma-separated; 348237 columns; 66 lines after the header; transposed: one row per sample and 348,236 probe
+    columns'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - Sex
+  - cell line
+  - cell type
+  - trajectory and PDL (titles)
+  notes: 'Sex: Male 66; cell line: BJ-CRL-2522 66; cell type: Fibroblast 66'
+processing:
+  requirements:
+  - about 183 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE268145/GSE268145_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE268145/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

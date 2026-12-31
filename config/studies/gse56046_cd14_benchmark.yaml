@@ -1,0 +1,97 @@
+# Study Config: GSE56046 MESA purified CD14+ monocytes (standardized Layer 1 benchmark run).
+# Explicitly marked standing: exploratory because GSE56046 is the Part I discovery benchmark cohort (A1/A2/FW/R),
+# NOT an independent replication. Provides standardized Layer 1 tables, reports, and 4 figures on identical terms
+# with all independent replication cohorts while preserving locked historical studies verbatim.
+schema: itoa-study-config/1
+id: gse56046_cd14_benchmark
+title: GSE56046 MESA purified CD14+ monocytes standardized Layer 1 benchmark (discovery anchor)
+standing: exploratory
+standing_notes: GSE56046 (MESA Exam 5 purified CD14+ monocytes, n=1,202, 450K) is the Part I discovery cohort from
+  which MESA benchmark estimands were originally derived (A1/A2/FW/R). Tagged exploratory so it is never counted
+  as an independent replication; executed through the standardized Layer 1 pipeline with a deterministic 50/50
+  45-54 y reference split (age>=45 y, matching A2/FW) and exact-match Roadmap E029 monocyte chromatin segmentation.
+dataset: GSE56046
+population: CD14
+output: studies/gse56046_cd14_benchmark
+reference:
+  rule: age_band_split
+  filter:
+    column: time
+    ge: 45
+  baseline: [45, 54]
+  fraction: 0.5
+  seed: 42
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+reference_sensitivities:
+  age_45_49_ref:
+    rule: age_below
+    filter:
+      column: time
+      ge: 45
+    max_age_exclusive: 50
+    binary_threshold: 0.05
+    sd_max: 0.05
+    assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+derived_covariates:
+  racegendersite_grouped:
+    op: merge
+    from: racegendersite
+    mapping:
+      '9': rare_stratum
+      '12': rare_stratum
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    evaluate:
+      column: time
+      ge: 45
+    covariates: [racegendersite_grouped, well, bcell, tcell, nkcell, neutro]
+    categorical: [racegendersite_grouped, well]
+  demographics_and_well_only:
+    role: sensitivity
+    evaluate:
+      column: time
+      ge: 45
+    covariates: [racegendersite_grouped, well]
+    categorical: [racegendersite_grouped, well]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    mesa_band:
+      young: [45, 54]
+      old: [65, 74]
+    oldest_band:
+      young: [45, 54]
+      old: [75, 120]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: mesa_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: mesa_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panel:
+    asset: loyfer_monocyte_identity_320
+    lineage: Monocyte
+notes: Standardized Layer 1 benchmark execution on GSE56046 (n=1,200 donors aged 45-83 after excluding the 2 donors aged 44; 198 held-out 45-54 reference donors + 1,002 evaluation donors). All historical locked outputs (A1/A2/A4/A5/A6/FW/R) remain untouched.

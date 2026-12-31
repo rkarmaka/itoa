@@ -1,0 +1,154 @@
+# Dataset manifest (GSE158067). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE158067
+title: CD34+ haematopoietic progenitors with and without DNMT3A R882 clonal haematopoiesis, single-cell methylation and
+  RNA
+accessions:
+- repository: GEO
+  id: GSE158067
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158067
+- repository: GEO platform
+  id: GPL11154
+- repository: GEO platform
+  id: GPL24676
+- repository: GEO platform
+  id: GPL24247
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: G-CSF-mobilized blood and bone marrow (human); bone marrow (mouse)
+  cell_type: CD34+ HSPC (single cells)
+  preparation: CD34+ cells per the GEO cell-type field; single-cell multi-omics
+  notes: 'Six mouse samples (GPL24247) are in the same series. The methylation readout is targeted to amplicons, not genome-wide.
+    Samples by organism: Homo sapiens 20, Mus musculus 6.'
+modality:
+  type: dna_methylation
+  assay: single-cell targeted methylation amplicon sequencing with genotyping, plus 10x RNA
+  platform: GPL11154, GPL24676, GPL24247
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'GSE158067_all_CpG_meth.csv.gz: comma-separated; 564 columns; 15,558,229 lines after the header; per-sample
+      columns: 563 sample-named; 1 identifier or annotation column (site); "-" fills the first-row values shown (no call
+      at that site). Submitter processing (GEO data_processing, 6 variants): 10x data was processed using Cell Ranger 3.0.1
+      using default parameters. RNA reads were aligned to the human or mouse referece genome, or human and mouse reference
+      concatenation for species mixing experiment. Amplicon reads was processed following steps: 1) Identification of reads
+      with proper priming, 2) Identification of cell barcodes (CB) that match with the whitelisted CB, 3) Replacement of
+      CB that are not ... (truncated; full text in the series matrix) | scRNA data was aligned with STAR (v2.5.2) using
+      twopassMode, gene level counts were generated using featureCounts (subread v1.5.2) with default parameters. The number
+      of mutant and WT reads per cell was counted using a pileup at the mutation site (pySAM v0.8.2.1). Only reads with
+      MAPQ > 40 and a specified minimum base quality at the mutation site were considered. For scDNAme, each pool of 96
+      cells was first ... (truncated; full text in the series matrix) | ...'
+    comparability: Single-cell targeted methylation calls; not comparable with array or bulk bisulfite data.
+design:
+  type: other
+  description: 'Single-cell targeted methylation ("Amplicon" samples) with genotyping and RNA (10x) from individuals with
+    clonal haematopoiesis; mouse samples belong to a species-mixing and mouse-model part. 26 samples. Source names: GCSF
+    mobilized stem cells from patient 16, Bone marrow from mouse 6, Bone marrow aspirate from patient 4. Time or stage variable:
+    none (mutant vs wild-type cells within individuals).'
+  n_samples: 26
+  n_donors: unknown
+  variables:
+  - cell type
+  - tissue
+  - disease state
+source:
+  provider: NCBI GEO
+  citation: GEO series "Single-cell multi-omics in human clonal hematopoiesis reveals that DNMT3A R882 mutations perturb
+    early progenitor states through selective hypomethylation."; PubMed 36138229 (from the GEO series record); GEO contributors
+    N Dusaj, A Nam, F Izzo
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE158067
+reference:
+  genome_build: hg19 (GEO processing note); mouse parts mm10
+  annotations: []
+files:
+- id: series_matrix_gpl11154
+  role: metadata
+  root: dataset
+  path: GSE158067-GPL11154_series_matrix.txt.gz
+  kind: file
+  bytes: 3444
+  sha256: e23fae05da1b13b20a13f48b7b0796d9f7196c042cce9bc8ca002c1fece81644
+  checksum_source: data/GSE158067/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158067/matrix/GSE158067-GPL11154_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 2 samples'
+- id: series_matrix_gpl24247
+  role: metadata
+  root: dataset
+  path: GSE158067-GPL24247_series_matrix.txt.gz
+  kind: file
+  bytes: 5950
+  sha256: ee60ff70ab69236c33055b9aad85a4a4b8a0880ad82d335390ba3de1a16da56c
+  checksum_source: data/GSE158067/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158067/matrix/GSE158067-GPL24247_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 6 samples'
+- id: series_matrix_gpl24676
+  role: metadata
+  root: dataset
+  path: GSE158067-GPL24676_series_matrix.txt.gz
+  kind: file
+  bytes: 11526
+  sha256: e968418f57d1c2843fbbaa931e7f9dee798cd856443939907f23bee36bf9666d
+  checksum_source: data/GSE158067/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158067/matrix/GSE158067-GPL24676_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 18 samples'
+- id: processed_all_cpg_meth
+  role: processed
+  root: dataset
+  path: GSE158067_all_CpG_meth.csv.gz
+  kind: file
+  bytes: 296158230
+  sha256: 67124a41e959e55568f7cb765f079b849246dca82e9865a9fbfef7c2fab12ef9
+  checksum_source: data/GSE158067/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158067/suppl/GSE158067_all_CpG_meth.csv.gz
+  description: 'comma-separated; 564 columns; 15,558,229 lines after the header; per-sample columns: 563 sample-named; 1
+    identifier or annotation column (site); "-" fills the first-row values shown (no call at that site)'
+- id: scdname_cell_metadata
+  role: metadata
+  root: dataset
+  path: GSE158067_scDNAme_cell_metadata.xlsx
+  kind: file
+  bytes: 42329
+  sha256: 43e8b3e9f08e004c10417c42c7c0576e31e5aac94b9753778030fc96d12d3b50
+  checksum_source: data/GSE158067/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158067/suppl/GSE158067_scDNAme_cell_metadata.xlsx
+  description: submitter metadata file
+samples:
+  metadata_file: series_matrix_gpl11154
+  key: see the file descriptions
+  fields:
+  - cell type
+  - tissue
+  - disease state
+  notes: 'cell type: CD34+ 26; tissue: Blood 16, Bone marrow 10; disease state: Clonal hematopoiesis 8'
+processing:
+  requirements:
+  - about 296 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: SEQ-gse158067-scrrbs
+  use: Single-cell RRBS CD34+ HSPC 5-CpG joint organization R1/R2 (config/sequencing/gse158067_scrrbs_r1.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns:
+- field: design.n_donors
+  reason: titles carry codes CH01-CH04 for human individuals, but the processed methylation matrix is per cell and its link
+    to individuals must be read from the cell metadata
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE158067/GSE158067-GPL24676_series_matrix.txt.gz, data/GSE158067/GSE158067-GPL24247_series_matrix.txt.gz,
+    data/GSE158067/GSE158067-GPL11154_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE158067/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

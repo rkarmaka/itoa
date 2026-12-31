@@ -1,0 +1,33 @@
+# Paired Cross-Lineage Study: GSE59065 CD8+ vs. CD4+ T cells (Tserel et al. 2015, healthy young vs. old, 450K).
+# Marked exploratory because the CD4 arm of GSE59065 was previously analyzed in study A2.
+schema: itoa-paired-study/1
+id: gse59065_cd8_vs_cd4
+title: GSE59065 same-donor healthy CD8+ vs. CD4+ T cells (C3b & I1; exploratory)
+standing: exploratory
+standing_notes: Pairs 98 healthy donors (12 held-out <27 y reference; 36 young 27-34 y and 50 old 73-84 y evaluation
+  pairs) across CD8 and CD4 T cells from GSE59065. Tagged exploratory per ADR-0004 because GSE59065 CD4 was previously
+  inspected in A2. Evaluates C3b across ~47 years and I1 lineage-identity MI from age 30 to 76 y.
+dataset_a: GSE59065
+population_a: CD8
+dataset_b: GSE59065
+population_b: CD4
+output: paired/gse59065_cd8_vs_cd4
+reference:
+  rule: age_below
+  max_age_exclusive: 27
+band_contrast:
+  young: [27, 34]
+  old: [73, 84]
+age_grid: [30.0, 76.0]
+covariates: [gender]
+categorical: [gender]
+consistency_columns: [gender]
+esc_chromatin: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+clocks:
+  CLK_Hannum: biolearn_hannum_clock
+  CLK_Horvath1: biolearn_horvath1_clock
+  CLK_PhenoAge: biolearn_phenoage_clock
+panel_thresholds: [0.20, 0.30]
+n_boot: 500
+seed: 42

@@ -1,0 +1,347 @@
+# Reference Asset catalog (schema: itoa-reference-assets/1).
+# Shared genomic annotations referenced by Dataset Recipes by canonical ID.
+# Existing files at data/ root stay in-place for frozen/locked study compatibility (docs/PATHS.md, ADR-0003).
+# Validate with: python -m itoa.cli references check
+schema: itoa-reference-assets/1
+
+compartment_presets:
+  roadmap_15state_standard:
+    description: Standard five-compartment grouping of Roadmap Epigenomics 15-state core-marks ChromHMM (remaining states map to Other).
+    regions:
+      Active_TSS: [1, 2]
+      Transcribed: [3, 4, 5]
+      Het_Quies: [9, 15]
+      Bivalent: [10, 11, 12]
+      PRC2_Strong: [13]
+
+assets:
+  # --- Probe manifests (hg19) ---
+  illumina_450k_hg19:
+    kind: probe_manifest
+    format: illumina_csv
+    genome_build: hg19
+    platform: 450K
+    position_base: 1
+    root: data
+    path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+    description: Illumina HumanMethylation450 manifest v1.1 (GPL13534, build 37 / hg19; MESA parity baseline).
+    source_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL13nnn/GPL13534/suppl/GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+    bytes: 63979757
+    sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  zhou_epic_hg19:
+    kind: probe_manifest
+    format: zhou_manifest_tsv
+    genome_build: hg19
+    platform: EPIC
+    position_base: 0
+    root: data
+    path: annotations/infinium_hg19/EPIC.hg19.manifest.tsv.gz
+    description: Zhou lab InfiniumAnnotationV1 MethylationEPIC probe coordinates (hg19, 0-based CpG_beg).
+    source_url: https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/EPIC/EPIC.hg19.manifest.tsv.gz
+    bytes: 38484061
+    sha256: d9052cc92af04f558b34212cbbb5af3b3bbc5b1be7931e68e50817628c104c02
+    checksum_source: itoa references fetch (2026-12-15)
+
+  # --- Probe masks (probe-ID keyed; Zhou InfiniumAnnotationV1 publishes masks on hg38 only; non-destructive feature flags) ---
+  zhou_hm450_mask_hg38:
+    kind: probe_mask
+    format: zhou_mask_tsv
+    genome_build: hg38
+    platform: 450K
+    root: data
+    path: annotations/infinium/HM450.hg38.mask.tsv.gz
+    description: Zhou lab InfiniumAnnotationV1 HM450 probe mask table (keyed by probe ID; attached as non-destructive feature flags).
+    notes: Zhou InfiniumAnnotationV1 publishes mask tables on hg38 only; joined strictly by probe ID, never by genomic coordinates.
+    source_url: https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/HM450/HM450.hg38.mask.tsv.gz
+    bytes: 1592024
+    sha256: 5de40616d0f6b400204663583bdadfc2cdbe8c57b9c619195f385f258e48c416
+    checksum_source: data/annotations/infinium/fetch_inventory.csv
+
+  zhou_epic_mask_hg38:
+    kind: probe_mask
+    format: zhou_mask_tsv
+    genome_build: hg38
+    platform: EPIC
+    root: data
+    path: annotations/infinium/EPIC.hg38.mask.tsv.gz
+    description: Zhou lab InfiniumAnnotationV1 EPIC probe mask table (keyed by probe ID; attached as non-destructive feature flags).
+    notes: Zhou InfiniumAnnotationV1 publishes mask tables on hg38 only; joined strictly by probe ID, never by genomic coordinates.
+    source_url: https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/EPIC/EPIC.hg38.mask.tsv.gz
+    bytes: 2824393
+    sha256: 4095b0a64f6dcb1795278792244ba572280a0639248423f616121876bd372f56
+    checksum_source: data/annotations/infinium/fetch_inventory.csv
+
+  # --- Roadmap Epigenomics 15-state core-marks ChromHMM (hg19; existing at data/ root) ---
+  roadmap_e029_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E029
+    cell_type: primary monocytes from peripheral blood
+    root: data
+    path: E029_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E029 (primary monocytes) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E029_15_coreMarks_mnemonics.bed.gz
+    bytes: 2858789
+    sha256: f00443cee8276ae7ebb853effdc470f8d655123c1ebc3976a2cc18516c932fb4
+    checksum_source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+
+  roadmap_e034_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E034
+    cell_type: primary T cells from peripheral blood
+    root: data
+    path: E034_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E034 (primary T cells) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E034_15_coreMarks_mnemonics.bed.gz
+    bytes: 2506390
+    sha256: d0fda988cdd3ce0fdec15693f443d14d368d0f537368ecabbfb958fc70c3b30f
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  roadmap_e055_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E055
+    cell_type: foreskin fibroblast primary cells
+    root: data
+    path: E055_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E055 (foreskin fibroblast) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E055_15_coreMarks_mnemonics.bed.gz
+    bytes: 3817211
+    sha256: f6da629d43a233670d8fdaf0059baebd6c79706a2308384b3fd3f683112d4d5c
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  roadmap_e057_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E057
+    cell_type: foreskin keratinocyte primary cells
+    root: data
+    path: E057_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E057 (foreskin keratinocyte) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E057_15_coreMarks_mnemonics.bed.gz
+    bytes: 3003814
+    sha256: 1a2d42881e48c7588ee0e377b3e8252ce40ae7ca112fd6db97b7450979786e81
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  roadmap_e062_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E062
+    cell_type: primary mononuclear cells from peripheral blood
+    root: data
+    path: E062_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E062 (primary mononuclear cells) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E062_15_coreMarks_mnemonics.bed.gz
+    bytes: 1913676
+    sha256: 1a0a99d97fc41f73a8acb46e1ec56d59f28ddda6bfad3375155fd2ad148ccbb7
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  roadmap_e073_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E073
+    cell_type: brain dorsolateral prefrontal cortex
+    root: data
+    path: E073_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E073 (dorsolateral prefrontal cortex) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E073_15_coreMarks_mnemonics.bed.gz
+    bytes: 2054404
+    sha256: 4aaf9cc3ff3fd99a5b7c59036a83c2f250b1cb1b8921406162ae7bca6cdfcbd0
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  roadmap_e107_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E107
+    cell_type: skeletal muscle male
+    root: data
+    path: E107_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E107 (skeletal muscle) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E107_15_coreMarks_mnemonics.bed.gz
+    bytes: 2765301
+    sha256: c0e6009a4c9c39fa2664fa5455635aa37b1c101b537552053cdd784f51bad717
+    checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+
+  # --- New Phase 0 Roadmap Epigenomics 15-state ChromHMM (hg19; GSE131989 subsets) ---
+  roadmap_e032_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E032
+    cell_type: primary B cells from peripheral blood
+    root: data
+    path: annotations/roadmap_hg19/E032_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E032 (primary B cells) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E032_15_coreMarks_mnemonics.bed.gz
+    bytes: 2218628
+    sha256: 0634fec792a4c6f236f9147a1e96f8843d269fbf558a39cf80708d78a334788d
+    checksum_source: itoa references fetch (2026-12-15)
+
+  roadmap_e037_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E037
+    cell_type: primary T helper memory cells from peripheral blood 2
+    root: data
+    path: annotations/roadmap_hg19/E037_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E037 (primary T helper memory cells) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E037_15_coreMarks_mnemonics.bed.gz
+    bytes: 1572659
+    sha256: b41fa6eedb18feb457abcbead2c3fdede053f417c5c3f7c37cb5f42858a6323f
+    checksum_source: itoa references fetch (2026-12-15)
+
+  roadmap_e038_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E038
+    cell_type: primary T helper naive cells from peripheral blood
+    root: data
+    path: annotations/roadmap_hg19/E038_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E038 (primary T helper naive cells) 15-state core-marks ChromHMM segmentation (hg19).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E038_15_coreMarks_mnemonics.bed.gz
+    bytes: 1573335
+    sha256: 09a95fcd0989552f2fecce5145d0b1d300d6ac3560613620ec38eccb1bbe6f97
+    checksum_source: itoa references fetch (2026-12-15)
+
+  # --- Phase 3 portable Tier 2 Reference Assets (ESC chromatin, UCSC hg19 CpG islands, biolearn clocks) ---
+  roadmap_e003_hg19:
+    kind: chromatin_segmentation
+    format: chromhmm_bed15
+    genome_build: hg19
+    epigenome: E003
+    cell_type: H1 embryonic stem cells
+    root: data
+    path: annotations/roadmap_hg19/E003_15_coreMarks_mnemonics.bed.gz
+    description: Roadmap Epigenomics E003 (H1 hESC) 15-state core-marks ChromHMM segmentation (hg19; portable ESC Polycomb/bivalent reference).
+    source_url: https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/coreMarks/jointModel/final/E003_15_coreMarks_mnemonics.bed.gz
+    bytes: 2549222
+    sha256: d2265ffd98a31729a06d65aa34be533392690e4d193d606d6b920adee994fa86
+    checksum_source: itoa references fetch (2026-12-15)
+
+  ucsc_cpg_islands_hg19:
+    kind: cpg_islands
+    format: ucsc_cpg_islands_tsv
+    genome_build: hg19
+    root: data
+    path: annotations/ucsc_hg19/cpgIslandExt.txt.gz
+    description: UCSC Genome Browser hg19 cpgIslandExt intervals (0-based half-open; derives Island/Shore/Shelf/OpenSea identically across 450K and EPIC).
+    source_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/cpgIslandExt.txt.gz
+    bytes: 680141
+    sha256: 9e45cc00e3014f8601fe93343bd43334a904e7bb06be5ac8466ed8be432cfa80
+    checksum_source: itoa references fetch (2026-12-15)
+
+  biolearn_hannum_clock:
+    kind: clock_panel
+    format: biolearn_clock_csv
+    genome_build: probe_id
+    root: data
+    path: annotations/clocks/Hannum.csv
+    description: Hannum 2013 epigenetic clock CpG list and coefficients (biolearn, probe-ID keyed; C2 positive control).
+    source_url: https://raw.githubusercontent.com/bio-learn/biolearn/master/biolearn/data/Hannum.csv
+    bytes: 1203
+    sha256: f37744fa9ea9a18ad419b7dcf02085f1a3ba7e97b6ea3caaf0c4337c7bd37a88
+    checksum_source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+
+  biolearn_horvath1_clock:
+    kind: clock_panel
+    format: biolearn_clock_csv
+    genome_build: probe_id
+    root: data
+    path: annotations/clocks/Horvath1.csv
+    description: Horvath 2013 pan-tissue epigenetic clock CpG list and coefficients (biolearn, probe-ID keyed; C2 positive control).
+    source_url: https://raw.githubusercontent.com/bio-learn/biolearn/master/biolearn/data/Horvath1.csv
+    bytes: 8336
+    sha256: c35043ada7c3daec3ed604cbd18aa5098e9ab4e63a6f585608c4fcc70bbad861
+    checksum_source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+
+  biolearn_phenoage_clock:
+    kind: clock_panel
+    format: biolearn_clock_csv
+    genome_build: probe_id
+    root: data
+    path: annotations/clocks/PhenoAge.csv
+    description: Levine 2018 PhenoAge epigenetic clock CpG list and coefficients (biolearn, probe-ID keyed; C2 positive control).
+    source_url: https://raw.githubusercontent.com/bio-learn/biolearn/master/biolearn/data/PhenoAge.csv
+    bytes: 12015
+    sha256: a5a6b4e4f0f2e078c071e0234bc1db85734e1a6a0520ec97203b17229e96dcd9
+    checksum_source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+
+  # --- Loyfer et al. (2023) WGBS blood lineage-identity panels (probe-ID keyed; C5, I4, I5) ---
+  loyfer_monocyte_identity_320:
+    kind: lineage_panel
+    format: csv
+    genome_build: probe_id
+    cell_type: primary monocytes from peripheral blood
+    root: repo
+    path: data/annotations/lineage_panels/loyfer_monocyte_identity_320.csv
+    description: Locked 320-CpG Loyfer WGBS monocyte-identity panel (margin >= 0.30 vs. 5 other core blood lineages in donors 49, 51, 54).
+    bytes: 96365
+    sha256: 2bbe7cd73655c53be14e384560f328d69fb22c8f47d9b19f502f5dcdb0379c33
+    checksum_source: results/identity_fidelity/02_panel/panel_manifest.json
+
+  loyfer_blood_lineage_panel:
+    kind: lineage_panel
+    format: csv
+    genome_build: probe_id
+    cell_type: core blood lineages (Monocyte, Granulocyte, B, NK, CD4_T, CD8_T)
+    root: repo
+    path: data/annotations/lineage_panels/loyfer_blood_lineage_panel_2352.csv
+    description: Locked 2,352-CpG Loyfer WGBS 6-lineage blood panel with per-lineage atlas means and specificity flags (B=987, Granulocyte=841, NK=365, CD4_T=96, CD8_T=63).
+    bytes: 637023
+    sha256: 70de5b76d6c6d8886aeb417a40340242c757ab16712809bc93d8cdf3f06b372f
+    checksum_source: results/identity_fidelity/07_composition_lock/deconvolution_panel.csv (verified 2026-12-16)
+
+  loyfer_published_blood_markers:
+    kind: lineage_panel
+    format: csv
+    genome_build: probe_id
+    cell_type: Loyfer Table S12 published blood markers (Mono+Macro, T, B, NK, Granul)
+    root: repo
+    path: data/annotations/lineage_panels/loyfer_published_blood_markers_125.csv
+    description: 125 verified Loyfer et al. (2023) Table S12 published blood-lineage markers (25 per lineage; 42 primary Mono/T markers for C5, I4, I5).
+    bytes: 101559
+    sha256: 82dc55f3fcb0372856ab258b79294ae057de5cd4471c761f60172b14da17c68f
+    checksum_source: analyses/aging/mesa_loyfer_published_markers/reference/published_markers_verified.csv (verified 2026-12-16)
+
+  # --- Optional hg38 Infinium annotations (recorded from data/annotations/infinium/fetch_inventory.csv; not fetched in Phase 0) ---
+  zhou_hm450_hg38:
+    kind: probe_manifest
+    format: zhou_manifest_tsv
+    genome_build: hg38
+    platform: 450K
+    position_base: 0
+    optional: true
+    root: data
+    path: annotations/infinium/HM450.hg38.manifest.tsv.gz
+    description: Zhou lab InfiniumAnnotationV1 HM450 probe coordinates (hg38, 0-based CpG_beg).
+    source_url: https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/HM450/HM450.hg38.manifest.tsv.gz
+    bytes: 22611851
+    sha256: b14f51ee6a80fb98d2d8485807ffcb2af1f7471d156c99c192211dc98b29817b
+    checksum_source: data/annotations/infinium/fetch_inventory.csv
+
+  zhou_epic_hg38:
+    kind: probe_manifest
+    format: zhou_manifest_tsv
+    genome_build: hg38
+    platform: EPIC
+    position_base: 0
+    optional: true
+    root: data
+    path: annotations/infinium/EPIC.hg38.manifest.tsv.gz
+    description: Zhou lab InfiniumAnnotationV1 EPIC probe coordinates (hg38, 0-based CpG_beg).
+    source_url: https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/EPIC/EPIC.hg38.manifest.tsv.gz
+    bytes: 38478317
+    sha256: 93fc4de126c9ad8bcfba3d16f2fddb8a2e2a6695a49c7cd1ce1de7198ac7ee56
+    checksum_source: data/annotations/infinium/fetch_inventory.csv

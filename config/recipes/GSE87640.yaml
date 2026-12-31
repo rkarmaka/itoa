@@ -1,0 +1,113 @@
+# Verified Dataset Recipe for GSE87640 (Ventham et al. 2016: sorted CD14+ monocytes, CD4+ and CD8+ T cells,
+# and whole blood in newly diagnosed IBD and controls, Infinium 450K).
+# Uses the submitter-normalized lumi/methylumi/minfi beta table embedded in GSE87640_series_matrix.txt.gz.
+# Excludes whole blood (mixed) and the 7 exact arrays excluded by the submitters in !Series_overall_design
+# (sex mismatches / mislabelled samples).
+schema: itoa-dataset-recipe/1
+dataset: GSE87640
+review:
+  status: verified
+  reviewed_by: wave3b-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 240/240 GSM column matches in GSE87640_series_matrix.txt.gz normalized beta table, explicit
+    exclusion of 65 whole-blood arrays and the 7 submitter-excluded sorted arrays documented in !Series_overall_design
+    (P009034 TD8/TDM/TD4, P008985 TDM, P007821 TDM/TD8, P008946 TDM), 0 remaining duplicate donors per sorted
+    population (CD14 n=56, CD4 n=58, CD8 n=54; 55 paired CD14+CD4 donors), clean age (18.3-63.7 yr), Sex (M/F),
+    and simplified_diagnosis (HC/UC/CD), and hg19 Roadmap chromatin maps (E029 exact for CD14, E034 subtype for CD4/CD8).
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age at sample
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: patient_number
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - Sex
+    - simplified_diagnosis
+    exclude_sample_keys:
+    - key: GSM2336820
+      reason: Submitter-excluded in !Series_overall_design (P009034-16122013-TD8-01; sex mismatch / mislabelled QC exclusion).
+    - key: GSM2336860
+      reason: Submitter-excluded in !Series_overall_design (P009034-16122013-TDM-01; sex mismatch / mislabelled QC exclusion).
+    - key: GSM2336898
+      reason: Submitter-excluded in !Series_overall_design (P009034-16122013-TD4-01; sex mismatch / mislabelled QC exclusion).
+    - key: GSM2336906
+      reason: Submitter-excluded in !Series_overall_design (P008985-09102013-TDM-01; sex mismatch / mislabelled QC exclusion).
+    - key: GSM2336950
+      reason: Submitter-excluded in !Series_overall_design (P007821-10102013-TDM-01; sex mismatch / mislabelled QC exclusion).
+    - key: GSM2336967
+      reason: Submitter-excluded in !Series_overall_design (P007821-10102013-TD8-01; sex mismatch / mislabelled QC exclusion).
+    - key: GSM2337037
+      reason: Submitter-excluded in !Series_overall_design (P008946-28082013-TDM-01; sex mismatch / mislabelled QC exclusion).
+    notes: patient_number pairs CD14, CD4, and CD8 sorted populations within each donor (55 shared CD14+CD4 donors after submitter QC exclusions).
+  assertions:
+  - kind: values_in
+    column: Sex
+    allowed: [F, M]
+    reason: Confirm clean binary Sex coding across all sorted arrays.
+  - kind: values_in
+    column: simplified_diagnosis
+    allowed: [HC, UC, CD]
+    reason: Confirm clean three-level diagnosis coding (HC, UC, CD).
+  keep_columns:
+  - gsm
+  - title
+  - patient_number
+  - age at sample
+  - Sex
+  - simplified_diagnosis
+  - full_diagnosis
+  - cell type
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD14
+populations:
+  CD14:
+    description: Sorted peripheral CD14+ monocytes from newly diagnosed IBD patients and controls (n=56 after submitter QC exclusions).
+    filter:
+      column: cell type
+      equals: monocytes
+    chromatin: roadmap_e029_hg19
+    chromatin_match: exact
+    chromatin_notes: Roadmap E029 (primary monocytes from peripheral blood) matches sorted CD14+ monocytes directly.
+  CD4:
+    description: Sorted peripheral CD4+ T cells from newly diagnosed IBD patients and controls (n=58 after submitter QC exclusions).
+    filter:
+      column: cell type
+      equals: CD4
+    chromatin: roadmap_e034_hg19
+    chromatin_match: subtype
+    chromatin_notes: Roadmap E034 (primary T cells from peripheral blood) is a pan-T-cell subtype map for total CD4+ T cells.
+  CD8:
+    description: Sorted peripheral CD8+ T cells from newly diagnosed IBD patients and controls (n=54 after submitter QC exclusions).
+    filter:
+      column: cell type
+      equals: CD8
+    chromatin: roadmap_e034_hg19
+    chromatin_match: subtype
+    chromatin_notes: Roadmap E034 (primary T cells from peripheral blood) is a pan-T-cell subtype map for total CD8+ T cells.
+excluded_populations:
+  whole_blood:
+    filter:
+      column: cell type
+      equals: wh blood
+    reason: Unsorted whole blood (n=65, including _R1.._R4 technical replicates); excluded to preserve homogeneous sorted cell populations.

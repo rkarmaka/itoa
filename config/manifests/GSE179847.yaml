@@ -1,0 +1,122 @@
+# Dataset manifest (GSE179847). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE179847
+title: Primary human fibroblasts across replicative lifespan with metabolic and endocrine perturbations (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE179847
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179847
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (primary fibroblast culture)
+  cell_type: primary dermal fibroblasts (breast, forearm, upper arm, foreskin)
+  preparation: cell culture; sampled at serial passages
+  notes: Time in culture, not donor age, is the main axis.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE179847_Cell_lifespan_DNAm_processed_matrix.csv.gz: comma-separated; 959 columns; 865,817 lines after the
+      header; per-sample columns: 479 beta, 479 detection p-value; 1 empty header field; first-row values in the beta columns
+      shown range 0.876 to 0.916; 479 GEO samples matched by Sentrix ID (array_position). Submitter processing (GEO data_processing):
+      RStudio (v1.3.1056) using R (v4.0.2). Preprocessing was performed using the ''minfi'' (v1.36.0) library and batch
+      corrections using the ''sva'' (v3.12.0) library. Quality control excluded 22 samples for a final total of 479 samples.
+      processed data file contains: ormalized Beta (Functional normalization)'
+    comparability: Batch-corrected (sva) betas of cultured fibroblasts; in vitro lifespan is not in vivo ageing.
+design:
+  type: time-course
+  description: 'Fibroblast lines grown for up to about 265 days with treatments (dexamethasone, oligomycin, mitochondrial
+    nuclear-encoded inhibitors and others), 21% or 3% oxygen, and SURF1 mutant lines. 479 samples. Source names: Primary
+    Human Fibroblast (breast) 283, Primary Human Fibroblast (forearm) 121, Primary Human Fibroblast (upper arm) 45, Primary
+    Human Fibroblast (foreskin) 30. Time or stage variable: days_grown_udays (also passage and population doublings). Donors
+    counted from: fibroblast line code; whether two lines share a donor is not on record.'
+  n_samples: 479
+  n_donors: 9
+  variables:
+  - cell_line
+  - donor_age
+  - Sex
+  - clinical_condition
+  - treatments
+  - percent_oxygen
+  - passage
+  - days_grown_udays
+  - population_doublings_utotal_divisions
+source:
+  provider: NCBI GEO
+  citation: GEO series "A longitudinal DNA methylation dataset in primary human fibroblasts with mitochondrial genetic,
+    metabolic, and endocrine perturbations"; PubMed 36635485 (from the GEO series record); GEO contributors G Sturm, M Picard
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE179847
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE179847_series_matrix.txt.gz
+  kind: file
+  bytes: 63907
+  sha256: 1924b223327ec41702cd4cff6ac07ab9b08977ea8113054eed0dcd4347796b44
+  checksum_source: data/GSE179847/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179847/matrix/GSE179847_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 479 samples'
+- id: processed_cell_lifespan_dnam_processed_matrix
+  role: processed
+  root: dataset
+  path: GSE179847_Cell_lifespan_DNAm_processed_matrix.csv.gz
+  kind: file
+  bytes: 2157881029
+  sha256: cd150b3107ab0e4809f07ef6578d5c42f0606516d91d95df7f1fa9626c3890b3
+  checksum_source: data/GSE179847/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179847/suppl/GSE179847_Cell_lifespan_DNAm_processed_matrix.csv.gz
+  description: 'comma-separated; 959 columns; 865,817 lines after the header; per-sample columns: 479 beta, 479 detection
+    p-value; 1 empty header field; first-row values in the beta columns shown range 0.876 to 0.916; 479 GEO samples matched
+    by Sentrix ID (array_position)'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_cell_lifespan_dnam_processed_matrix: columns matched to 479 GEO samples by Sentrix ID (array_position)'
+  fields:
+  - cell_line
+  - donor_age
+  - Sex
+  - clinical_condition
+  - treatments
+  - percent_oxygen
+  - passage
+  - days_grown_udays
+  - population_doublings_utotal_divisions
+  notes: 'cell_line: HC1 143, HC2 140, HC5 61, HC4 45, HC3 30, HC6 19, and 3 more; Sex: male 307, female 172; clinical_condition:
+    Normal 438, SURF1_Mutation 41; donor_age: 18 283, 29 61, 3 45, 0 30, 36 19, 11 15, and 2 more; treatments: Control 140,
+    DEX 97, Contact_Inhibition 48, mitoNUITs+DEX 26, mitoNUITs 20, Oligomycin 20, and 13 more; percent_oxygen: 21 410, 3
+    69; passage: 1 to 42 (479 values); days_grown_udays: 0 to 265.333 (479 values); population_doublings_utotal_divisions:
+    0 to 78.6568 (479 values)'
+processing:
+  requirements:
+  - about 2.16 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE179847/GSE179847_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE179847/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

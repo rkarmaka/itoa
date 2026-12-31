@@ -1,0 +1,138 @@
+# Dataset manifest (GSE159526). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE159526
+title: Sorted placental cell populations from first-trimester and term placentas (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE159526
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159526
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: placenta
+  cell_type: trophoblasts, Hofbauer cells, endothelial cells or stromal cells (FACS-sorted, "cs"), enzymatically separated
+    trophoblasts ("enz"), or whole villi, per the GEO "cell type" field
+  preparation: fluorescence-activated cell sorting ("cs") or enzymatic separation ("enz"), per the series design
+  notes: The 26 "Villi" samples are whole chorionic-villus tissue, a cell mixture; leave them out of homogeneous-cell analyses.
+    Several populations come from each placenta; analyse each population separately. First-trimester versus term differences
+    are developmental, not ageing or deterioration. The unprocessed methylated and unmethylated signal files cover all array
+    probes; the series-matrix value table holds 737,050 BMIQ-normalized, filtered probes.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE159526_unprocessed_meth.csv.gz: comma-separated; 132 columns; 866,091 lines after the header; per-sample
+      columns: 131 sample-named; 1 identifier or annotation column (ID); first-row values in the sample-named columns shown
+      range 135 to 262; 131 GEO samples matched by source; GSE159526_unprocessed_unmeth.csv.gz: comma-separated; 132 columns;
+      866,091 lines after the header; per-sample columns: 131 sample-named; 1 identifier or annotation column (ID); first-row
+      values in the sample-named columns shown range 1.09e+04 to 1.4e+04; 131 GEO samples matched by source. Submitter processing
+      (GEO data_processing): Beta value normalized with BMIQ and filtered for quality probes. See original publication for
+      complete details.'
+    comparability: Array methylation of sorted placental cell populations; not comparable with somatic tissues, where methylation
+      differs widely.
+design:
+  type: other
+  description: 'Nine first-trimester and 19 term placentas (series design), each contributing several cell populations;
+    gestational age is recorded for first-trimester samples. 131 samples. Source names are per-sample identifiers. Time
+    or stage variable: trimester (First, Third); gestational_age in weeks for first-trimester samples. Donors counted from:
+    one placenta (pregnancy) per case_id.'
+  n_samples: 131
+  n_donors: 28
+  variables:
+  - case_id
+  - fetal sex
+  - trimester
+  - gestational_age
+  - cell type
+source:
+  provider: NCBI GEO
+  citation: GEO series "Cell-specific Characterization of the Placental Methylome"; PubMed 33407091, 39989957, 40287577
+    (from the GEO series record); GEO contributors V Yuan, D Hui, Y Yin
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE159526
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE159526_series_matrix.txt.gz
+  kind: file
+  bytes: 851691098
+  sha256: 51c7cb4df3a859d00c90138ff65650eb79ca135ae4bf1e504835c96b4a355d61
+  checksum_source: data/GSE159526/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159526/matrix/GSE159526_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 131 samples; also a value table of 737,050 rows x 131 sample columns'
+- id: processed_unprocessed_meth
+  role: processed
+  root: dataset
+  path: GSE159526_unprocessed_meth.csv.gz
+  kind: file
+  bytes: 253796705
+  sha256: e8e6557484e528a0d1382eb0fd9256b5bf774dcfdca1d826825f1db9efa0fe8e
+  checksum_source: data/GSE159526/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159526/suppl/GSE159526_unprocessed_meth.csv.gz
+  description: 'comma-separated; 132 columns; 866,091 lines after the header; per-sample columns: 131 sample-named; 1 identifier
+    or annotation column (ID); first-row values in the sample-named columns shown range 135 to 262; 131 GEO samples matched
+    by source'
+- id: processed_unprocessed_unmeth
+  role: processed
+  root: dataset
+  path: GSE159526_unprocessed_unmeth.csv.gz
+  kind: file
+  bytes: 264204484
+  sha256: 5a2c69ea859d0bcb300d27dac958cc4e6325a3cff224a58520e027bf42774dc6
+  checksum_source: data/GSE159526/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159526/suppl/GSE159526_unprocessed_unmeth.csv.gz
+  description: 'comma-separated; 132 columns; 866,091 lines after the header; per-sample columns: 131 sample-named; 1 identifier
+    or annotation column (ID); first-row values in the sample-named columns shown range 1.09e+04 to 1.4e+04; 131 GEO samples
+    matched by source'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_unprocessed_meth: columns matched to 131 GEO samples by source; processed_unprocessed_unmeth: columns
+    matched to 131 GEO samples by source'
+  fields:
+  - case_id
+  - fetal sex
+  - trimester
+  - gestational_age
+  - cell type
+  notes: 'case_id: PM372 6, PM374 6, PM366 6, PM375 6, PM373 6, PM365 5, and 22 more; fetal sex: F 71, M 60; gestational_age:
+    NA 99, 11.6 9, 9.6 4, 10.5 4, 7.1 3, 11.5 3, and 3 more; trimester: Third 99, First 32; cell type: Stromal cs 28, Endothelial
+    cs 27, Villi 26, Trophoblasts cs 24, Hofbauer cs 21, Trophoblasts enz 5'
+processing:
+  requirements:
+  - about 1.37 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: DEV-gse159526-stromal
+  use: Layer 1 developmental V1 maturation benchmark in FACS-sorted placental stromal cells (results/developmental/gse159526_stromal_v1)
+- id: DEV-gse159526-endothelial
+  use: Layer 1 developmental V1 maturation benchmark in FACS-sorted placental endothelial cells (results/developmental/gse159526_endothelial_v1)
+- id: DEV-gse159526-trophoblast
+  use: Layer 1 developmental V1 maturation benchmark in FACS-sorted placental trophoblasts (results/developmental/gse159526_trophoblast_v1)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (isolated developmental V1 benchmark; results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE159526/GSE159526_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE159526/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

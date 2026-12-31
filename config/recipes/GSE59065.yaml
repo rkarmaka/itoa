@@ -1,0 +1,91 @@
+# Verified Dataset Recipe for GSE59065 (Tserel et al. 2015: sorted CD8+ and CD4+ T cells, healthy young vs. old, 450K).
+# Excludes unsorted Peripheral blood arrays to keep homogeneous sorted T-cell populations.
+# Donor IDs (SAMPLE_<n>) pair 98 donors across CD8 and CD4 with zero age/gender inconsistencies.
+schema: itoa-dataset-recipe/1
+dataset: GSE59065
+review:
+  status: verified
+  reviewed_by: wave2-onboarding
+  reviewed_at: '2026-12-15'
+  notes: Confirmed 296/296 sample-title matches in GSE59065_MatrixProcessed.csv.gz, paired donor IDs SAMPLE_<n> with
+    0 age/gender contradictions, two-group age structure (Young 22-34 y, Old 73-84 y), exclusion of unsorted
+    Peripheral blood, and Roadmap E034 primary peripheral T-cell chromatin segmentation (subtype match for CD8/CD4).
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: title
+  time:
+    column: age (yr)
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - gender
+    notes: SAMPLE_<n> extracted from title identifies the donor uniquely within each sorted T-cell population.
+  derived_fields:
+    donor_id:
+      op: regex_extract
+      from: title
+      pattern: ^(SAMPLE_\d+)
+  assertions:
+  - kind: values_in
+    column: agegroup
+    allowed: [Young, Old]
+    reason: Confirm binary Young/Old cohort labels with zero missing or unexpected values.
+  - kind: values_in
+    column: gender
+    allowed: [female, male]
+    reason: Confirm clean sex coding across all 296 arrays.
+  keep_columns:
+  - gsm
+  - title
+  - donor_id
+  - gender
+  - age (yr)
+  - agegroup
+  - cell/tissue type
+  - slide_id
+  - array_id
+matrix:
+  file: processed_matrix
+  delimiter: ','
+  quotechar: '"'
+  probe_column: ID_REF
+  detection_suffix: _DetectionPval
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD8
+populations:
+  CD8:
+    description: Sorted peripheral CD8+ T cells from healthy young (22-34 y, n=50) and old (73-84 y, n=50) donors.
+    filter:
+      column: cell/tissue type
+      equals: CD8
+    chromatin: roadmap_e034_hg19
+    chromatin_match: subtype
+    chromatin_notes: Roadmap E034 (primary T cells from peripheral blood) is a pan-T-cell subtype map for total CD8+ T cells.
+  CD4:
+    description: Sorted peripheral CD4+ T cells from healthy young (22-34 y, n=49) and old (73-84 y, n=50) donors (previously inspected in A2).
+    filter:
+      column: cell/tissue type
+      equals: CD4
+    chromatin: roadmap_e034_hg19
+    chromatin_match: subtype
+    chromatin_notes: Roadmap E034 (primary T cells from peripheral blood) is a pan-T-cell subtype map for total CD4+ T cells (matches A2).
+excluded_populations:
+  Peripheral_blood:
+    filter:
+      column: cell/tissue type
+      equals: Peripheral blood
+    reason: Unsorted whole peripheral blood; excluded to preserve homogeneous sorted T-cell populations.

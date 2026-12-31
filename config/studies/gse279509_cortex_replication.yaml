@@ -1,0 +1,80 @@
+# Study Config: GSE279509 FANS-sorted cortical nuclei (NeuN+ neurons and SOX10+ oligodendrocyte lineage).
+# Fresh pre-specified Tier 1 non-blood replication (G1, G2, G3, E1/E3, E4, C3_compartment) plus 140-donor
+# Paired Population Contrast (NeuNPos vs. Sox10Pos), youngest-15% reference sensitivity, and Probe Mask sensitivity.
+schema: itoa-study-config/1
+id: gse279509_cortex_replication
+title: GSE279509 NeuN+ cortical neurons and SOX10+ oligodendrocyte lineage pre-specified Tier 1 & Tier 2 replication
+standing: prespecified_replication
+standing_notes: Fresh post-mortem cortical cohort never previously analyzed for ITOA; fixed <45 young-adult reference
+  (n=33 per population) leaves evaluation donors aged 45-108 aligned to MESA's age bands. Roadmap E073 DLPFC is a
+  documented bulk-cortex tissue proxy.
+dataset: GSE279509
+populations: [NeuNPos, Sox10Pos]
+output: studies/gse279509_cortex_replication
+reference:
+  rule: age_below
+  max_age_exclusive: 45
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+reference_sensitivities:
+  youngest_15pct:
+    rule: youngest_fraction
+    fraction: 0.15
+    min_n: 8
+    max_age_guard: 55
+    binary_threshold: 0.05
+    sd_max: 0.05
+    assign_binary: true
+derived_covariates:
+  array_position:
+    op: regex_extract
+    from: basename
+    pattern: _(R\d+C\d+)$
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [Sex, array_position]
+    categorical: [Sex, array_position]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    mesa_band:
+      young: [45, 54]
+      old: [65, 74]
+    oldest_band:
+      young: [45, 54]
+      old: [75, 120]
+paired_contrast:
+  population_a: NeuNPos
+  population_b: Sox10Pos
+  covariates: [Sex]
+  categorical: [Sex]
+  n_boot: 500
+  seed: 42
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: mesa_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: mesa_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock

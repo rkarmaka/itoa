@@ -1,0 +1,106 @@
+# Dataset manifest (GSE274997). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE274997
+title: Bone-marrow CD34+ HSPC of MDS, CMML and AML patients before and during azacitidine (RRBS)
+accessions:
+- repository: GEO
+  id: GSE274997
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274997
+- repository: GEO platform
+  id: GPL24676
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: bone marrow
+  cell_type: CD34+ HSPC
+  preparation: CD34+ selection per the cell-type field
+  notes: Disease is recorded in two fields ("disease" for MDS, a second "cell type" field for AML and CMML).
+modality:
+  type: dna_methylation
+  assay: reduced-representation bisulfite sequencing (RRBS)
+  platform: GPL24676
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 52 per-sample files from GEO (52 .bismark.cov.gz); member list in
+      GEO filelist.txt; not extracted). Submitter processing (GEO data_processing): Raw RRBS data in fastq format were quality
+      and adapter trimmed according to the manufacturer’s guide using trim_galore (0.6.4) and a custom trimming script.
+      The trimmed fastq files were then aligned to a bisulfite converted genome (hg38) using Bismark (0.22.3) and methylation
+      status at each CpG locus were extracted. Bigwig files were generated using ucsc bedGraphToBigWig. Assembly: hg38 Supplementary
+      files format ... (truncated; full text in the series matrix)'
+    comparability: Read-level CpG methylation of selected progenitors from patients; not comparable with array betas without
+      a validated mapping.
+design:
+  type: longitudinal
+  description: 'Diagnosis compared with after injected or oral azacitidine; responders and non-responders. 52 samples. Source
+    names: Bone Marrow 52. Time or stage variable: treatment (diagnosis, cycle and day in titles). Donors counted from:
+    title prefix P<n> identifies the patient.'
+  n_samples: 52
+  n_donors: 18
+  variables:
+  - group
+  - treatment
+  - disease
+  - cell type
+source:
+  provider: NCBI GEO
+  citation: GEO series "Clinical response to azacitidine in MDS is associated with distinct DNA methylation changes in HSPCs
+    [Bisulfite-Seq]"; PubMed 40360497 (from the GEO series record); GEO contributors T Julie, S Jesslyn, Y Feng
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE274997
+reference:
+  genome_build: hg38 (GEO processing note, Bismark)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE274997_series_matrix.txt.gz
+  kind: file
+  bytes: 4716
+  sha256: a30b7375deb93025df068e0edff8bf5bb1bf2abe742e8351c0f6dd9a4f3c0608
+  checksum_source: data/GSE274997/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274997/matrix/GSE274997_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 52 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE274997_RAW.tar
+  kind: file
+  bytes: 1921751040
+  sha256: 17730f7e3148742a861177e1c33f8fb1623861c1560c550a412a2cf61e415f78
+  checksum_source: data/GSE274997/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274997/suppl/GSE274997_RAW.tar
+  description: tar archive of 52 per-sample files from GEO (52 .bismark.cov.gz); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - group
+  - treatment
+  - disease
+  - cell type
+  notes: 'cell type: CD34+ HSPC 52; group: responder 30, non-responder 22; treatment: Diagnosis 18, injected azacitidine
+    x 7 days 18, injected azacitidine x 6 cycles plus with no drug 8, oral azacitidine x 21 days 8; disease: MDS 34'
+processing:
+  requirements:
+  - about 1.92 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE274997/GSE274997_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE274997/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE274997 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

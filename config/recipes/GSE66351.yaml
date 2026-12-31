@@ -1,0 +1,90 @@
+# Verified Dataset Recipe for GSE66351 (Gasparoni et al. 2018: FANS-sorted occipital cortex neuronal and glial
+# nuclei from 31 post-mortem donors, ages 18-94, 16 CTRL / 15 AD, Infinium 450K).
+# Uses the submitter-processed beta matrix embedded in GSE66351_series_matrix.txt.gz (481,868 probes x 190 GSMs).
+schema: itoa-dataset-recipe/1
+dataset: GSE66351
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 190/190 GSM columns in GSE66351_series_matrix.txt.gz (481,868 probes, betas in [0, 1]),
+    clean separation of 31 paired Neuron and 31 paired Glia occipital cortex sorted nuclei from 128 excluded bulk
+    cortex samples via cell type field, 0 missing ages/diagnosis/Sex across all 31 paired donors (ages 18-94,
+    predominantly late-life 63-94 y), 450K hg19 manifest + Zhou HM450 probe mask, and Roadmap E073 DLPFC tissue proxy.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - Sex
+    - diagnosis
+    notes: donor_id uniquely identifies the 31 paired post-mortem occipital cortex donors (1 Neuron and 1 Glia array each).
+  assertions:
+  - kind: values_in
+    column: diagnosis
+    allowed: [CTRL, AD]
+    reason: Confirm clean two-level Alzheimer's disease vs control diagnosis coding.
+  - kind: values_in
+    column: Sex
+    allowed: [M, F]
+    reason: Confirm clean binary Sex coding.
+  keep_columns:
+  - gsm
+  - title
+  - donor_id
+  - cell type
+  - diagnosis
+  - braak_stage
+  - brain_region
+  - age
+  - Sex
+  - sentrix_id
+  - sentrix_position
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+populations:
+  Neuron:
+    description: FANS-sorted occipital cortex neuronal nuclei (31 donors aged 18-94; 16 CTRL, 15 AD; 450K).
+    filter:
+      column: cell type
+      equals: Neuron
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted occipital cortex neuronal nuclei.
+  Glia:
+    description: FANS-sorted occipital cortex glial nuclei (31 paired donors aged 18-94; 16 CTRL, 15 AD; 450K).
+    filter:
+      column: cell type
+      equals: Glia
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted occipital cortex glial nuclei.
+excluded_populations:
+  Bulk_Cortex:
+    filter:
+      column: cell type
+      equals: bulk
+    reason: Bulk frontal and temporal cortex samples (n=128) are unsorted heterogeneous tissue excluded from homogeneous cell-type analyses.
+notes: Predominantly late-life cohort (2 young donors aged 18-19 y; 29 elderly donors aged 63-94 y). Late-life reference implications are explicitly flagged in Study Configs.

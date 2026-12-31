@@ -1,0 +1,105 @@
+# Dataset manifest (GSE288076). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE288076
+title: FACS-sorted naive CD4+ T cells from preterm neonates to older adults (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE288076
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288076
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: cord blood or peripheral blood (series summary)
+  cell_type: naive CD4+ T cells (CD45+ CD3+ CD4+ CD25- CD45RA+ CCR7+), per the series design
+  preparation: FACS from thawed density-gradient mononuclear cells (series design)
+  notes: Age is given only as six groups of five to seven people. Sex is not in the GEO characteristics. Changes across
+    the neonatal, infant and child groups are developmental, not deterioration.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE288076_DNAm_beta.txt.gz: tab-separated; 65 columns; 851,061 lines after the header; per-sample columns:
+      32 sample-named, 32 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named
+      columns shown range 0.00731 to 0.0106; 32 GEO samples matched by Sentrix ID (array_position). Submitter processing
+      (GEO data_processing): GenomeStudio software v1.9.0'
+    comparability: GenomeStudio array betas with detection p-values of one sorted cell type; not comparable with total CD4+
+      T cells or whole blood.
+design:
+  type: cross-sectional
+  description: '32 healthy individuals in six age groups (preterm neonates, term neonates, infants, children, younger adults,
+    older adults). 32 samples. Source names: naïve CD4+ T cells 32. Time or stage variable: age group (developmental stage/age);
+    exact ages are not on record. Donors counted from: the series design says 32 individuals, one sample each.'
+  n_samples: 32
+  n_donors: 32
+  variables:
+  - developmental stage/age
+source:
+  provider: NCBI GEO
+  citation: GEO series "Genome wide DNA methylation of naive CD4+ T cells from various ages"; PubMed 42413959 (from the
+    GEO series record); GEO contributors H Mutoh, T Kawai, H Kamura
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE288076
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE288076_series_matrix.txt.gz
+  kind: file
+  bytes: 136801225
+  sha256: 89dedba29599c1f912b01f7f82d42f7c0cf26087b74eb4186bbdb782e0a1c322
+  checksum_source: data/GSE288076/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288076/matrix/GSE288076_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 32 samples; also a value table of 851,062 rows x 32 sample columns'
+- id: processed_dnam_beta
+  role: processed
+  root: dataset
+  path: GSE288076_DNAm_beta.txt.gz
+  kind: file
+  bytes: 140875535
+  sha256: 19750e6f09ffd73632e6e0750ac8ccd62501546c88d662bfa3f7342da34b863f
+  checksum_source: data/GSE288076/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288076/suppl/GSE288076_DNAm_beta.txt.gz
+  description: 'tab-separated; 65 columns; 851,061 lines after the header; per-sample columns: 32 sample-named, 32 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.00731
+    to 0.0106; 32 GEO samples matched by Sentrix ID (array_position)'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_dnam_beta: columns matched to 32 GEO samples by Sentrix ID (array_position)'
+  fields:
+  - developmental stage/age
+  notes: 'developmental stage/age: Preterm neonates 7, Term neonates 5, Infants 5, Children 5, Younger adults 5, Older adults
+    5'
+processing:
+  requirements:
+  - about 278 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: DEV-gse288076-cd4nv
+  use: Naive CD4+ T-cell developmental remodeling benchmark V1 & embedded adult contrast (config/developmental/gse288076_cd4nv_v1.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE288076/GSE288076_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE288076/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

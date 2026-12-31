@@ -1,0 +1,18 @@
+# Newly selected portable compatible Python package requirements (Python >= 3.10, recommended 3.12).
+# For exact recovered versions from the original macOS arm64 host, see:
+#   config/environment/constraints-py3.12-macos-arm64.txt
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+statsmodels>=0.14
+PyYAML>=6.0
+pytest>=8.0
+pyarrow>=15.0
+pillow>=10.0
+polars>=1.0
+py2bit>=1.0
+requests>=2.31
+rdata>=0.11
+bioframe>=0.6

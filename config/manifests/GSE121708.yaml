@@ -1,0 +1,114 @@
+# Dataset manifest (GSE121708). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE121708
+title: Mouse gastrulation single-cell nucleosome, methylation and transcription (scNMT-seq)
+accessions:
+- repository: GEO
+  id: GSE121708
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121708
+organism:
+  name: Mus musculus
+  taxon_id: 10090
+biosample:
+  tissue: embryo (E4.5-E7.5) and embryoid bodies
+  cell_type: single cells, epiblast and other lineages
+modality:
+  type: dna_methylation
+  assay: scNMT-seq (Bismark NOMe extraction of endogenous ACG/TCG cytosines)
+  platform: unknown
+  measurement:
+    feature: cytosine (chr, pos) per cell
+    values: methylated and unmethylated read counts per cytosine; author rate is rounded binary
+    scale: counts
+    comparability: Single-cell count data (72% of observed cytosines at depth 1); analysed only as count-preserving pseudobulk.
+      Not comparable with array betas.
+design:
+  type: time-course
+  description: stages E4.5, E5.5, E6.5, E7.5; 1,140 cells, 192 embryoid-body libraries excluded
+  n_samples: 1140
+  n_donors: unknown
+  variables:
+  - stage
+  - lineage
+  - embryo
+  - plate
+source:
+  provider: NCBI GEO
+  citation: unknown
+  retrieved: unknown
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: .
+reference:
+  genome_build: GRCm38 (mm10)
+  annotations: []
+files:
+- id: raw_archive
+  role: raw
+  root: data
+  path: GSE121708_RAW.tar
+  kind: file
+  bytes: 32965908480
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+  description: 1,332 methylation and 1,332 accessibility files
+- id: family_soft
+  role: metadata
+  root: data
+  path: gse121708_metadata/GSE121708_family.soft.gz
+  kind: file
+  bytes: 261445
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: sample_metadata
+  role: metadata
+  root: data
+  path: gse121708_metadata/sample_metadata.txt.gz
+  kind: file
+  bytes: 38736
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: mm10_2bit
+  role: annotation
+  root: data
+  path: gse121708_metadata/mm10.2bit
+  kind: file
+  bytes: 714784109
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: mm10_chrom_sizes
+  role: annotation
+  root: data
+  path: gse121708_metadata/mm10.chrom.sizes
+  kind: file
+  bytes: 1405
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+samples:
+  notes: see the study records listed under provenance
+processing: {}
+studies:
+- id: DEV-GSE121708
+  use: developmental pseudobulk (deferred)
+- id: A9
+  use: development figure (reuse)
+unknowns:
+- field: source.citation
+  reason: no publication is recorded in the repository
+- field: design.n_donors
+  reason: not recorded as a dataset fact
+- field: source.retrieved
+  reason: download date not recorded
+- field: modality.platform
+  reason: the sequencing instrument is not recorded
+provenance:
+- fact: assay, stages, cell counts, coverage, GRCm38, exclusions
+  source: archive/deferred/results/gse121708_audit/AUDIT.md
+- fact: file locations and assembly
+  source: config/datasets/mouse_embryo/config.yaml
+- fact: file sizes
+  source: research checkout (Step 0 stat inventory, 2026-12-13)

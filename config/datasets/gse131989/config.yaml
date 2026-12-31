@@ -1,0 +1,24 @@
+# GSE131989 sorted leukocyte subsets (450K, submitters' processed betas), one subset per configuration.
+# Load and check only:  python -m itoa.cli validate-data --config config/datasets/gse131989/config.yaml
+# The analysis is run by experiments/gse131989_cd14_standalone/run_itoa.py, which sets the reference donors and models.
+# `itoa run` is blocked on purpose: the control strategy below needs explicit reference sample IDs.
+adapter: adapter.py:load
+root: ../../..
+accession: GSE131989
+input:
+  matrix: data/GSE131989/GSE131989_CD14.processed.txt.gz
+  metadata: data/GSE131989/GSE131989_series_matrix.txt.gz
+  annotation: data/GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  intervals: data/E029_15_coreMarks_mnemonics.bed.gz     # Roadmap E029 (monocytes) 15-state ChromHMM; GSE56046 manifest
+  sample_type: CD14
+  scale: beta
+  assembly: hg19
+  interval_assembly: hg19
+regions:                                                 # E029 state numbers, as in config/datasets/mesa
+  Active_TSS: [1, 2]
+  Bivalent: [10, 11, 12]
+  PRC2_Strong: [13]
+  Transcribed: [3, 4, 5]
+  Het_Quies: [9, 15]
+reference:
+  strategy: control

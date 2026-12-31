@@ -1,0 +1,32 @@
+schema: itoa-sequencing-study/1
+id: gse110728_neun_padlock
+title: GSE110728 FACS-sorted NeuN+ prefrontal cortex padlock sequencing (106 unique donors ages 54-105 + replicate audit + CA)
+kind: count_continuous_padlock
+standing: prespecified_replication
+standing_notes: >
+  Fresh targeted bisulfite padlock sequencing cohort of FACS-sorted NeuN+ prefrontal cortex neuronal nuclei (Li et al.
+  2019, PubMed 31113950; 106 unique biological donors ages 54-105 — 94 labeled 'Biological sample' plus 12 unique donors
+  from standalone replicate strata — across 129 total libraries yielding 30 within-donor technical/sample/sequencing
+  replicate pairs, hg19) never previously analyzed for ITOA. Evaluates count-preserving sequencing ITOA (adjusting for
+  Sex, PMI, Braak stage, and brain bank), empirical replicate variance vs binomial sampling variance, C3_compartment,
+  C4, and non-CG (CA) neuronal methylation aging. Empirical polarity audit confirmed col4=methylated and
+  col5=unmethylated (CG ~61%, CHH ~2.8%), correcting the transposed GEO prose note. Per-cytosine CX_report files
+  contain no single-read haplotypes.
+dataset: GSE110728
+population: NeuNPos_PadlockSeq
+assembly: hg19
+output: sequencing/gse110728_neun_padlock
+chromatin_assets:
+  own: roadmap_e073_hg19
+  esc: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+parameters:
+  min_cov: 10
+  eq_depth: 10
+  ref_youngest_n: 14
+  n_boot: 500
+  seed: 42
+notes: >
+  All 129 files share an identical 5,725,177-cytosine (478,502 CG) target grid. Deduplicating across all 129 libraries
+  yields 106 unique biological donors (94 labeled 'Biological sample' + 12 additional unique donors from standalone
+  replicate groups) and 30 within-donor replicate pairs used for the empirical technical-variance audit.

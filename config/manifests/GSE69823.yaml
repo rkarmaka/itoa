@@ -1,0 +1,135 @@
+# Dataset manifest (GSE69823). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE69823
+title: Human fibroblasts through OSKM reprogramming sorted SSEA4+ vs CD13+, with iPSC; mouse MEF reprogramming (PBAT and
+  WGBS)
+accessions:
+- repository: GEO
+  id: GSE69823
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69823
+- repository: GEO platform
+  id: GPL20301
+- repository: GEO platform
+  id: GPL13112
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (cell culture)
+  cell_type: fibroblasts, sorted reprogramming (SSEA4+) and failing (CD13+) intermediates, iPSC (human); MEF, Thy1/SSEA1
+    sorted intermediates, iPSC, ESC (mouse)
+  preparation: sorting per cell-type field and titles
+  notes: '63 mouse samples (GPL13112) share the RAW archive. The genome assembly of the human files must be read from the
+    files. Samples by organism: Homo sapiens 140, Mus musculus 63.'
+modality:
+  type: dna_methylation
+  assay: post-bisulfite adaptor tagging (PBAT) and whole-genome bisulfite sequencing
+  platform: GPL20301, GPL13112
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 176 per-sample files from GEO (140 .cov.gz, 36 .cov.txt.gz); member
+      list in GEO filelist.txt; not extracted). Submitter processing (GEO data_processing, 3 variants): Raw FastQ data were
+      trimmed with Trim Galore (v0.3.5, default parameters) Trimmed sequences were mapped to the mouse NCBIM37 genome using
+      Bismark (Krueger and Andrews, 2011) (v0.12.3, parameters --bowtie2) Assembly: NCBIM37 Supplementary files format and
+      content: The Bismark CpG coverage report is tab-delimited, uses 1-based genomic coordinates for every covered cytosine
+      position in the experiment and is in the ... (truncated; full text in the series matrix) | Raw FastQ data were trimmed
+      with Trim Galore (v0.3.5, default parameters) and mapped to the mouse NCBIM37 genome assembly using TopHat v2.0.11,
+      guided by gene models from Ensembl v61. Data were quantitated at mRNA level using the RNA-seq quantitation pipeline
+      in SeqMonk software (www.bioinformatics.babraham.ac.uk/projects/seqmonk/) Trimmed sequences were mapped to the mouse
+      NCBIM37 genome using Bismark (Krueger and ... (truncated; full text in the series matrix) | ...'
+    comparability: Read-level CpG methylation; identity change during reprogramming is not ageing by itself.
+design:
+  type: time-course
+  description: 'Human fibroblasts from donors of recorded ages 0, 29, 35 and 53 followed to day 54 and iPSC; a mouse arm
+    with wild-type and AID-knockout reprogramming. 203 samples. Source names: Reprogramming fibroblast 75, Failing to reprogram
+    fibroblast 47, Fibroblast 9, iPSC 9, BS seq MEF 1 1, BS seq MEF 2 1, BS seq MEF 3 1, BS seq ESC 1 1, and 59 more. Time
+    or stage variable: days of_reprogramming. Donors counted from: title code (e.g. Y2, N3, O2) identifies the human fibroblast
+    donor (63 samples without an identifier).'
+  n_samples: 203
+  n_donors: 6
+  variables:
+  - cell type
+  - donor age
+  - days of_reprogramming
+  - time-point in reprogramming
+  - genotype
+source:
+  provider: NCBI GEO
+  citation: GEO series "Gender Differences in Global but not Targeted Demethylation in iPSC Reprogramming"; PubMed 28147265
+    (from the GEO series record); GEO contributors I Milagre, T Stubbs, M King
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE69823
+reference:
+  genome_build: not confirmed; the GEO processing note for the human samples names the mouse NCBIM37 assembly, which is
+    probably a copy error
+  annotations: []
+files:
+- id: series_matrix_gpl13112
+  role: metadata
+  root: dataset
+  path: GSE69823-GPL13112_series_matrix.txt.gz
+  kind: file
+  bytes: 6751
+  sha256: 60a95e6c3b2cf76a309016266af2b9a9853a43e568ae65e7242129086c28ef57
+  checksum_source: data/GSE69823/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69823/matrix/GSE69823-GPL13112_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 63 samples'
+- id: series_matrix_gpl20301
+  role: metadata
+  root: dataset
+  path: GSE69823-GPL20301_series_matrix.txt.gz
+  kind: file
+  bytes: 8046
+  sha256: 48e45d425d0905c412fcbf4624ea514ded92ee484970427ca9f79940dcb1eb08
+  checksum_source: data/GSE69823/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69823/matrix/GSE69823-GPL20301_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 140 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE69823_RAW.tar
+  kind: file
+  bytes: 8397547520
+  sha256: 129d64c0defc50b97fcbf1bf6800b1b9f81b5c192a6aa39e0f778bfb7ff58257
+  checksum_source: data/GSE69823/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69823/suppl/GSE69823_RAW.tar
+  description: tar archive of 176 per-sample files from GEO (140 .cov.gz, 36 .cov.txt.gz); member list in GEO filelist.txt;
+    not extracted
+samples:
+  metadata_file: series_matrix_gpl13112
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - cell type
+  - donor age
+  - days of_reprogramming
+  - time-point in reprogramming
+  - genotype
+  notes: 'cell type: Reprogramming fibroblast 75, Failing to reprogram fibroblast 47, Fibroblast 9, iPSC 9; donor age: 53
+    53, 0 42, 35 26, 29 19; days of_reprogramming: 0 to 54 (140 values); time-point in reprogramming: early passage iPSC
+    23, MEF 13, late passage iPSC 13, d6 Thy1-/SSEA1+ 6, d6 Thy1+/SSEA1- 6, ESC 2; genotype: Wild-type 42, AIDKO 12, Wild-type
+    Male 9'
+processing:
+  requirements:
+  - about 8.40 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: reference.genome_build
+  reason: GEO names the mouse NCBIM37 assembly for the human PBAT samples, which cannot be right; to be read from the files
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE69823/GSE69823-GPL20301_series_matrix.txt.gz, data/GSE69823/GSE69823-GPL13112_series_matrix.txt.gz (read
+    2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE69823/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE69823 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

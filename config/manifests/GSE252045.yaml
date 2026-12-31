@@ -1,0 +1,130 @@
+# Dataset manifest (GSE252045). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE252045
+title: Eleven sorted immune subsets and PBMC from 16 adults aged 29-77, repeat collections (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE252045
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252045
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CD4 and CD8 T-cell subsets, B cells, NK cells, monocytes; PBMC (bulk)
+  preparation: sorted subsets per the cell_subset field; PBMC unsorted
+  notes: The 25 PBMC samples are not homogeneous and must be excluded. Titles carry additional codes (e.g. R45690) besides
+    donor_id; donor_id is used here.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE252045_Tomusiak2023_beta_values_normalized.tsv.gz: comma-separated; 131 columns; 865,859 lines after the
+      header; per-sample columns: 130 sample-named; 1 identifier or annotation column (ID_REF); first-row values in the
+      sample-named columns shown range 0.378 to 0.814. Submitter processing (GEO data_processing): PreprocessFunNorm from
+      the minfi package was used to pre-process the Illumina data. FunNorm pre-processed Average Beta Unmethylated and methylated
+      signal intensities'
+    comparability: Functional-normalized betas of sorted immune subsets; not comparable across the sorted subsets or with
+      whole blood.
+design:
+  type: cross-sectional
+  description: 'Several subsets per donor, collected in 2021 (7 donors) and 2022 (9 donors). 130 samples. Source names
+    are per-sample identifiers. Time or stage variable: age. Age-chip-batch confounding warning: within CD8_CM (n=16)
+    and CD8_Naive (n=15), samples span 13 EPIC Sentrix slides with 10/13 (CD8_CM) and 11/13 (CD8_Naive) singleton slides
+    (cannot be adjusted by slide fixed effects); in the 2022 sub-cohort (n=9, one donor per slide), Sentrix slide serial
+    number correlates strongly with age (Spearman rho=+0.828, p=0.0058); in 2021, slide 205828600145 holds only young
+    donors (29, 34 y) while 205828600147 (70, 77 y) and 205828600092 (73 y) hold only old donors; and adult_band 47-60 y
+    is 4/5 from 2022 vs 66-77 y 3/5 (CD8_CM) and 2/4 (CD8_Naive) from 2021.'
+  n_samples: 130
+  n_donors: 16
+  variables:
+  - donor_id
+  - age
+  - Sex
+  - year_collected
+  - cell_type
+  - cell_subset
+source:
+  provider: NCBI GEO
+  citation: GEO series "Development of an Epigenetic Clock Resistant to Changes in Immune Composition"; PubMed 39095531
+    (from the GEO series record); GEO contributors A Tomusiak, A Floro, R Tiwari
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE252045
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE252045_series_matrix.txt.gz
+  kind: file
+  bytes: 9862
+  sha256: 9427502adda719206d1bdd1b2a58a6f59a0ad2a822f666db3fac612cae1986d5
+  checksum_source: data/GSE252045/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252045/matrix/GSE252045_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 130 samples'
+- id: processed_tomusiak2023_beta_values_normalized
+  role: processed
+  root: dataset
+  path: GSE252045_Tomusiak2023_beta_values_normalized.tsv.gz
+  kind: file
+  bytes: 493046729
+  sha256: 29cb6e039c558d3a747581374f0dbc0aaba3caea63c7b9fc61c152d0d5254e33
+  checksum_source: data/GSE252045/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252045/suppl/GSE252045_Tomusiak2023_beta_values_normalized.tsv.gz
+  description: 'comma-separated; 131 columns; 865,859 lines after the header; per-sample columns: 130 sample-named; 1 identifier
+    or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.378 to 0.814'
+- id: tomusiak2023_metadata
+  role: metadata
+  root: dataset
+  path: GSE252045_Tomusiak2023_metadata.csv.gz
+  kind: file
+  bytes: 2670
+  sha256: 75b3819af6124c59de970bd80d8240cdbdaf3f9cf402fb77d8f506fce43426b8
+  checksum_source: data/GSE252045/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252045/suppl/GSE252045_Tomusiak2023_metadata.csv.gz
+  description: submitter metadata file
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - donor_id
+  - age
+  - Sex
+  - year_collected
+  - cell_type
+  - cell_subset
+  notes: 'age: 29 to 77 (130 values); donor_id: BAT005 13, BAT002 12, BAT006 12, BAT010 12, BAT011 12, BAT013 12, and 10
+    more; Sex: Female 73, Male 57; year_collected: 2022 104, 2021 26; cell_type: cd8 52, pbmc 25, cd4 19, b_cell 17, nk_cell
+    9, monocyte 8; cell_subset: pbmc 25, cd8_cm 16, cd8_naive 15, cd4_cm 9, cd56_bright 9, naive 9, and 7 more'
+processing:
+  requirements:
+  - about 493 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse252045-cd8
+  use: Layer 1 FACS-sorted healthy adult CD8_CM & CD8_Naive study (results/studies/gse252045_cd8_replication)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE252045/GSE252045_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE252045/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

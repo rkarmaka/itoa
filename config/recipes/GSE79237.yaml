@@ -1,0 +1,72 @@
+# Verified Dataset Recipe for GSE79237 (Coit et al. 2015: FACS/MACS-isolated naive CD4+ T cells from
+# 66 healthy African-American and European-American women, ages 20-66, Infinium 450K).
+# Uses the beta matrix embedded in GSE79237_series_matrix.txt.gz (485,512 probes x 66 GSM columns).
+schema: itoa-dataset-recipe/1
+dataset: GSE79237
+review:
+  status: verified
+  reviewed_by: wave3b-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 66/66 GSM matches in GSE79237_series_matrix.txt.gz beta table, 66 unique healthy female donors
+    spanning ages 20-66 (45 European-American, 21 African-American; 0 missing ages), 450K hg19 coordinates via
+    Illumina manifest + Zhou HM450 probe mask, and exact-match Roadmap E038 naive T helper chromatin segmentation.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: gsm
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - race
+    notes: Series design documents 66 independent healthy female individuals (one array per donor).
+  assertions:
+  - kind: values_in
+    column: gender
+    allowed: [Female]
+    reason: Confirm female-only healthy cohort as documented in series design.
+  - kind: values_in
+    column: disease state
+    allowed: [Healthy Control]
+    reason: Confirm all 66 donors are healthy controls.
+  - kind: values_in
+    column: race
+    allowed: [European-American, African-American]
+    reason: Confirm clean two-level self-reported ancestry covariate.
+  keep_columns:
+  - gsm
+  - title
+  - age
+  - race
+  - gender
+  - disease state
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD4Nv
+populations:
+  CD4Nv:
+    description: Isolated naive CD4+ T cells from 66 healthy African-American and European-American women (ages 20-66, 450K).
+    chromatin: roadmap_e038_hg19
+    chromatin_match: exact
+    chromatin_notes: Roadmap E038 (primary T helper naive cells from peripheral blood) matches naive CD4+ T cells directly.
+excluded_populations: {}
+notes: Healthy-only women cohort; non-normalized betas (M/(M+U+100)) per submitter processing record.

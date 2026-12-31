@@ -1,0 +1,110 @@
+# Dataset manifest (GSE218511). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE218511
+title: Naive human pluripotent stem cells during capacitation to formative pluripotency (PBAT)
+accessions:
+- repository: GEO
+  id: GSE218511
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218511
+- repository: GEO platform
+  id: GPL16791
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (cell lines)
+  cell_type: chemically reset cR-H9-EOS, embryo-derived HNES1 naive hPSC and conventional H9-EOS
+  preparation: cell culture
+  notes: Cell lines; replicates are cultures, not donors.
+modality:
+  type: dna_methylation
+  assay: post-bisulfite adaptor tagging (PBAT) whole-genome bisulfite sequencing
+  platform: GPL16791
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 24 per-sample files from GEO (24 .deduplicated.bismark.cov.gz); member
+      list in GEO filelist.txt; not extracted). Submitter processing (GEO data_processing): nf-core/methylseq v1.4 pipeline
+      used to process the data Bismark genomePrep v0.22.2 used for bisulfite genome preparation FastQC v0.11.8 used for
+      quality control TrimGalore v0.6.4 used for trimming low quality bases + adapter sequences Bismark v0.22.2 with HISAT2
+      v2.1.0 used for read mapping Bismark Deduplication v0.22.2 used to remove alignments with identical mapping position
+      Bismark methXtract v0.22.2 used to ... (truncated; full text in the series matrix)'
+    comparability: Read-level CpG methylation; developmental-state change in culture, not ageing.
+design:
+  type: time-course
+  description: 'Naive hPSC sampled at day 0, 10 and later days of the formative transition, with conventional hPSC. 24 samples.
+    Source names: chemically reset cR-H9-EOS 12, embryo-derived HNES1 8, H9-EOS (parental line for cR-H9-EOS) 4. Time or
+    stage variable: day of_formative_transition.'
+  n_samples: 24
+  n_donors: 'not applicable: 3 cell lines'
+  variables:
+  - cell line
+  - cell type
+  - day of_formative_transition
+  - biological replicate
+  - culture condition
+source:
+  provider: NCBI GEO
+  citation: GEO series "Epigenetic dynamics during capacitation of naïve human pluripotent stem cells [PBAT]"; PubMed 37774033
+    (from the GEO series record); GEO contributors J Agostinho de Sousa, M Rostovskaya, C Wong
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE218511
+reference:
+  genome_build: hg38 (GEO processing note, nf-core/methylseq with Bismark)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE218511_series_matrix.txt.gz
+  kind: file
+  bytes: 4846
+  sha256: fb16d1d0e290a6c6ddebfc136a9d5e9a586f366805576c680585f7b03ba9c62c
+  checksum_source: data/GSE218511/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218511/matrix/GSE218511_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 24 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE218511_RAW.tar
+  kind: file
+  bytes: 2557358080
+  sha256: 3e8a72352446484ebcb92a0185ac7db870ba4b893d6be84cd9c95ee3322ce6f1
+  checksum_source: data/GSE218511/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218511/suppl/GSE218511_RAW.tar
+  description: tar archive of 24 per-sample files from GEO (24 .deduplicated.bismark.cov.gz); member list in GEO filelist.txt;
+    not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - cell line
+  - cell type
+  - day of_formative_transition
+  - biological replicate
+  - culture condition
+  notes: 'cell line: chemically reset cR-H9-EOS 12, embryo-derived HNES1 8, H9-EOS (parental line for cR-H9-EOS) 4; cell
+    type: chemically reset hPSC 12, embryo-derived naive hPSC 8, conventional hPSC 4; day of_formative_transition: 10 8,
+    0 7, NA 4, 23 2, 27 1, 28 1, and 1 more; biological replicate: 3 7, 2 6, 1 6, 4 5; culture condition: N2B27 and 2uM
+    XAV939 15, E8 6, N2B27 + 2uM XAV939 + 3ng/ml Activin A + 10ng/ml FGF2 (XAF) 3'
+processing:
+  requirements:
+  - about 2.56 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE218511/GSE218511_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE218511/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE218511 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

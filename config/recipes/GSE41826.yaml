@@ -1,0 +1,103 @@
+# Verified Dataset Recipe for GSE41826 (Guintivano et al. 2013: FANS-sorted frontal cortex neuronal (-N)
+# and non-neuronal/glial (-G) nuclei from 58 post-mortem donors, ages 13-79, Infinium 450K).
+# Uses the submitter-processed beta matrix embedded in GSE41826_series_matrix.txt.gz (480,492 probes x 145 GSMs).
+schema: itoa-dataset-recipe/1
+dataset: GSE41826
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 145/145 GSM columns in GSE41826_series_matrix.txt.gz (480,492 probes, betas in [0, 1]),
+    clean separation of 58 paired Neuron (-N) and 58 paired Glia (-G) sorted nuclei fractions from 29 excluded
+    bulk/Mix samples via title suffix, 0 missing ages/pmi/diagnosis/Sex across all 58 paired donors (ages 13-79),
+    450K hg19 manifest + Zhou HM450 probe mask, and Roadmap E073 DLPFC tissue proxy. Adult age cutoff (>=18 y)
+    belongs in Study Configs (ADR-0002, Guardrail #8).
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - Sex
+    - diagnosis
+    - pmi
+    notes: Leading integer donor ID before -N/-G suffix identifies the 58 paired post-mortem brain donors (1 Neuron and 1 Glia array each).
+  derived_fields:
+    donor_id:
+      op: regex_extract
+      from: title
+      pattern: ^(\d+)-[NG]$
+    cell_fraction:
+      op: regex_extract
+      from: title
+      pattern: -(N|G)$
+    bulk_mix_tag:
+      op: regex_extract
+      from: title
+      pattern: ^(bulk|Mix)
+  assertions:
+  - kind: values_in
+    column: diagnosis
+    allowed: [Control, Depression]
+    reason: Confirm clean two-level psychiatric diagnosis covariate across all sorted nuclei.
+  - kind: values_in
+    column: Sex
+    allowed: [Male, Female]
+    reason: Confirm clean binary Sex coding across all sorted nuclei.
+  keep_columns:
+  - gsm
+  - title
+  - donor_id
+  - cell_fraction
+  - age
+  - diagnosis
+  - Sex
+  - race
+  - pmi
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+populations:
+  Neuron:
+    description: FANS-sorted frontal cortex neuronal nuclei (-N suffix; 58 donors aged 13-79, 29 Control / 29 Depression; 44 adult >=18 y).
+    filter:
+      column: cell_fraction
+      equals: N
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted frontal cortex neuronal nuclei.
+  Glia:
+    description: FANS-sorted frontal cortex non-neuronal/glial nuclei (-G suffix; 58 paired donors aged 13-79, 29 Control / 29 Depression; 44 adult >=18 y).
+    filter:
+      column: cell_fraction
+      equals: G
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted frontal cortex non-neuronal/glial nuclei.
+excluded_populations:
+  Bulk_and_Mix:
+    filter:
+      column: bulk_mix_tag
+      in: [bulk, Mix]
+    reason: Bulk cortex tissue (n=20) and artificial neuron/glia DNA mixtures (n=9) are heterogeneous mixtures excluded from homogeneous cell-type analyses.
+notes: All 58 paired frontal cortex donors are preserved in the recipe; adult-only filtering (age >= 18 y, n=44 paired donors) is enforced declaratively at the Study Config layer.

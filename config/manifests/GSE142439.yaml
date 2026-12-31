@@ -1,0 +1,122 @@
+# Dataset manifest (GSE142439). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE142439
+title: Skin fibroblasts and vein endothelial cells before and after transient OSKMLN mRNA transfection (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE142439
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142439
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: skin (fibroblasts) and vein (endothelial cells)
+  cell_type: skin fibroblasts (individuals 1-4) or vein endothelial cells (individuals 5-8), per the GEO "cell type" field
+  preparation: cultured primary cells; treated samples received OSKMLN mRNAs daily for four consecutive days (series summary)
+  notes: Two cell types, four individuals each; analyse each separately. dnamage and dnamageskinbloodclock are the submitters'
+    epigenetic-clock estimates, not measured ages. A methylation difference after treatment is a measured change; reading
+    it as reversal of ageing needs independent evidence.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'raw per-sample files only (tar archive of 33 per-sample files from GEO (32 .idat.gz, 1 .csv.gz); member list
+      in GEO filelist.txt; not extracted). Submitter processing (GEO data_processing): R function preprocessQuantile in
+      the minfi R package.'
+    comparability: Quantile-normalized array betas (series matrix) and raw IDATs of cultured cells; not comparable with
+      uncultured tissue.
+design:
+  type: paired
+  description: 'Eight individuals, each with an untreated ("Normal") and a treated sample. 16 samples. Source names are
+    per-sample identifiers. Time or stage variable: treatment status (Normal, Treated); donor age.'
+  n_samples: 16
+  n_donors: 8
+  variables:
+  - individual
+  - age
+  - Sex
+  - cell type
+  - treatmentstatus
+  - dnamage
+  - dnamageskinbloodclock
+source:
+  provider: NCBI GEO
+  citation: GEO series "Transient non-integrative nuclear reprogramming promotes multifaceted reversal of aging in human
+    cells"; PubMed 32210226, 38848365 (from the GEO series record); GEO contributors S Horvath, T Sarkar, V Sebastiano
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE142439
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE142439_series_matrix.txt.gz
+  kind: file
+  bytes: 118497719
+  sha256: 980876ca79b1db0fe06eaacc9acf3c13956cffd402279e943b44d4c729e42877
+  checksum_source: data/GSE142439/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142439/matrix/GSE142439_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 16 samples; also a value table of 866,091 rows x 16 sample columns'
+- id: data_dictionary
+  role: metadata
+  root: dataset
+  path: GSE142439_Data_Dictionary.txt.gz
+  kind: file
+  bytes: 398
+  sha256: 9dfd1647ea117b07a337d9571ee2775ffb11f0d29110864299f8b17af90228b4
+  checksum_source: data/GSE142439/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142439/suppl/GSE142439_Data_Dictionary.txt.gz
+  description: submitter metadata file
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE142439_RAW.tar
+  kind: file
+  bytes: 405596160
+  sha256: 3af7d6dad3145259472b7a19267fba4a867fcddb605f52acc57d64474f0fede5
+  checksum_source: data/GSE142439/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142439/suppl/GSE142439_RAW.tar
+  description: tar archive of 33 per-sample files from GEO (32 .idat.gz, 1 .csv.gz); member list in GEO filelist.txt; not
+    extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - individual
+  - age
+  - Sex
+  - cell type
+  - treatmentstatus
+  - dnamage
+  - dnamageskinbloodclock
+  notes: 'individual: 1 2, 2 2, 3 2, 4 2, 5 2, 6 2, and 2 more; age: 61 4, 49 4, 69 2, 67 2, 48 2, 47 2; cell type: skin
+    fibroblasts 8, vein endothelial cells 8; treatmentstatus: Normal 8, Treated 8; Sex: Female 10, Male 6; dnamage: 24.4021
+    to 74.9121 (16 values); dnamageskinbloodclock: 22.0565 to 66.0667 (16 values)'
+processing:
+  requirements:
+  - about 524 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE142439/GSE142439_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE142439/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE142439 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

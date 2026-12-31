@@ -1,0 +1,142 @@
+# Dataset manifest (GSE125499). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE125499
+title: CLL, MBL and normal B-cell subsets, bulk and single-cell RRBS
+accessions:
+- repository: GEO
+  id: GSE125499
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125499
+- repository: GEO platform
+  id: GPL16791
+- repository: GEO platform
+  id: GPL20301
+- repository: GEO platform
+  id: GPL24676
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CLL and MBL B cells; normal naive and memory B-cell subsets (CD5+/-)
+  preparation: sorted B-cell populations and single cells, per the GEO "diagnosis" field and titles
+  notes: Single-cell and bulk samples are mixed in one series; the GEO titles and platform separate them.
+modality:
+  type: dna_methylation
+  assay: reduced-representation bisulfite sequencing, bulk and single-cell
+  platform: GPL16791, GPL20301, GPL24676
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 367 per-sample files from GEO (367 .bw); member list in GEO filelist.txt;
+      not extracted). Submitter processing (GEO data_processing, 2 variants): Bulk RRBS processing: Bisulfite-converted
+      reads were aligned to the hg19 reference genome with bsmap using the following parameter: -v 0.05 -s 16 -w 100 -S
+      1 -R -u -m 0. Methylation rates were called using custom scripts and subsequently filtered for coverage (min 10).
+      Single cell processing: Adapter clipping and quality trimming using cutadapt. Bisulfite-converted reads were aligned
+      to the hg19 reference genome ... (truncated; full text in the series matrix) | Bulk RRBS processing: Bisulfite-converted
+      reads were aligned to the hg19 reference genome with bsmap using the following parameter: -v 0.05 -s 16 -w 100 -S
+      1 -R -u -m 0. Methylation rates were called using custom scripts and subsequently filtered for coverage (min 5). Single
+      cell processing: Adapter clipping and quality trimming using cutadapt. Bisulfite-converted reads were aligned to the
+      hg19 reference genome with ... (truncated; full text in the series matrix)'
+    comparability: Read-level methylation rates; single-cell profiles are sparse and not comparable with bulk RRBS without
+      aggregation.
+design:
+  type: other
+  description: 'Three platforms in one series. GPL16791 holds 110 samples from 46 CLL or MBL patients, some sampled before
+    and after treatment. GPL20301 holds 236 samples, mostly single cells (titles such as MBL_sc05_A1) from healthy-donor
+    B-cell subsets and two MBL patients. GPL24676 holds 22 samples of sorted healthy B-cell subsets, low-count MBL and CLL.
+    368 samples. Source names: blood 368. Time or stage variable: treatment status (pre/post) and disease stage (MBL, CLL).'
+  n_samples: 368
+  n_donors: unknown
+  variables:
+  - patient id
+  - diagnosis
+  - ighv
+  - treatment status
+  - tissue
+source:
+  provider: NCBI GEO
+  citation: GEO series "The altered DNA methylation landscape in chronic lymphocytic leukemia emerges early and persists
+    after treatment"; PubMed 33604581 (from the GEO series record); GEO contributors H Kretzmer, K Clement, M Gruber
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE125499
+reference:
+  genome_build: hg19 (GEO processing note, bsmap alignment)
+  annotations: []
+files:
+- id: series_matrix_gpl16791
+  role: metadata
+  root: dataset
+  path: GSE125499-GPL16791_series_matrix.txt.gz
+  kind: file
+  bytes: 8180
+  sha256: de0d1693ee44fe240bf2ad9fc54e7380306d4c72b9d896e4f0ccde8b68c83b2c
+  checksum_source: data/GSE125499/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125499/matrix/GSE125499-GPL16791_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 110 samples'
+- id: series_matrix_gpl20301
+  role: metadata
+  root: dataset
+  path: GSE125499-GPL20301_series_matrix.txt.gz
+  kind: file
+  bytes: 11887
+  sha256: c41027ab94d8bf33e59cd1824e427e500ef77a4b961e1490841a360f88aafae9
+  checksum_source: data/GSE125499/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125499/matrix/GSE125499-GPL20301_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 236 samples'
+- id: series_matrix_gpl24676
+  role: metadata
+  root: dataset
+  path: GSE125499-GPL24676_series_matrix.txt.gz
+  kind: file
+  bytes: 4885
+  sha256: c0ab7c60ba7b27d47885197e23b7fa9c1c3b23a0439027be607e7255b7e015f5
+  checksum_source: data/GSE125499/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125499/matrix/GSE125499-GPL24676_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 22 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE125499_RAW.tar
+  kind: file
+  bytes: 5910374400
+  sha256: 96c4622b19bc5d5e710a8c93251ec056ccb12d3a1511a24417c71f226f7d616e
+  checksum_source: data/GSE125499/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125499/suppl/GSE125499_RAW.tar
+  description: tar archive of 367 per-sample files from GEO (367 .bw); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix_gpl16791
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - patient id
+  - diagnosis
+  - ighv
+  - treatment status
+  - tissue
+  notes: 'patient id: HD 165, MBL 08 41, MBL 05 30, 19 6, 5 5, 10 5, and 53 more; diagnosis: MBL 96, CLL 93, CD5+ memory
+    B cell 48, memory B cell 44, CD5+ naive B cell 41, naive B cell 32, and 6 more; ighv: NA 264, Mutated 63, Unmutated
+    41; tissue: CLL 85, MBL 25; treatment status: pre-treatment 66, NA 30, post-treatment 14'
+processing:
+  requirements:
+  - about 5.91 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: '"patient id" values are given per platform; healthy donors appear as "HD", "HD1", "HD2" and so on, so a single
+    donor count across platforms cannot be read from the record'
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE125499/GSE125499-GPL20301_series_matrix.txt.gz, data/GSE125499/GSE125499-GPL16791_series_matrix.txt.gz,
+    data/GSE125499/GSE125499-GPL24676_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE125499/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE125499 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

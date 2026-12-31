@@ -1,0 +1,108 @@
+# Dataset manifest (GSE59250). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE59250
+title: Sorted CD4+ T, CD19+ B, CD14+ monocytes and T-cell subsets from lupus patients and controls (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE59250
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59250
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CD4+ T cells, CD19+ B cells, CD14+ monocytes, naive (CD45RO-RA+), memory (CD45RO+RA-) or regulatory (CD25+CD127-)
+    T cells, per the GEO "cell type" field
+  preparation: sorted per the cell-type labels; method in the cited paper
+  notes: Six cell types; analyse each separately. Age and sex are not in the GEO characteristics.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE59250_average_betas.txt.gz: tab-separated; 869 columns; 485,829 lines after the header; per-sample columns:
+      434 beta, 434 detection p-value; 1 identifier or annotation column (CpG); first-row values in the beta columns shown
+      range 0.452 to 0.571; 434 GEO samples matched by title. Submitter processing (GEO data_processing): Illumina Genome
+      Studio Unmethylated (A) and methylated (B) signal intensities'
+    comparability: GenomeStudio average betas with detection p-values of sorted cells; not comparable across cell types
+      or with whole blood.
+design:
+  type: case-control
+  description: 'A discovery cohort of CD4+ T cells, CD19+ B cells and CD14+ monocytes and a validation cohort of CD4+, naive,
+    memory and regulatory T cells (series summary); patients are labelled SLEnnnn and controls Xnnnn, with the cell type
+    appended. 434 samples. Source names: CD4+ T-cells 149, CD19+ B-Cells 104, CD14+ Monocytes 55, CD45RO+RA- Memory T-cells
+    42, CD45RO-RA+ Naive T-cells 42, CD25+CD127- Regulatory T-cells 42. Time or stage variable: none recorded. Donors counted
+    from: individual code before the cell-type suffix of the title (e.g. SLE3696.CD14); most individuals contribute two
+    or more cell types.'
+  n_samples: 434
+  n_donors: 160
+  variables:
+  - cell type
+  - disease state
+source:
+  provider: NCBI GEO
+  citation: GEO series "DNA Methylation Analysis of Systemic Lupus Erythematosus"; PubMed 23950730 (from the GEO series
+    record)
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE59250
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE59250_series_matrix.txt.gz
+  kind: file
+  bytes: 848411457
+  sha256: 65840757088466b0b238e57a4718b51472a959ca0eb4bfcc50a299c849766f31
+  checksum_source: data/GSE59250/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59250/matrix/GSE59250_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 434 samples; also a value table of 485,577 rows x 434 sample columns'
+- id: processed_average_betas
+  role: processed
+  root: dataset
+  path: GSE59250_average_betas.txt.gz
+  kind: file
+  bytes: 866847393
+  sha256: b54824f489e94485eee7f4c8da224164de1f3cff59806ec94efb006827b919c6
+  checksum_source: data/GSE59250/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59250/suppl/GSE59250_average_betas.txt.gz
+  description: 'tab-separated; 869 columns; 485,829 lines after the header; per-sample columns: 434 beta, 434 detection
+    p-value; 1 identifier or annotation column (CpG); first-row values in the beta columns shown range 0.452 to 0.571; 434
+    GEO samples matched by title'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_average_betas: columns matched to 434 GEO samples by title'
+  fields:
+  - cell type
+  - disease state
+  notes: 'cell type: CD4+ T-cells 149, CD19+ B-Cells 104, CD14+ Monocytes 55, CD45RO+RA- Memory T-cells 42, CD45RO-RA+ Naive
+    T-cells 42, CD25+CD127- Regulatory T-cells 42; disease state: Systemic Lupus Erythematosus 228, control 206'
+processing:
+  requirements:
+  - about 1.72 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.time_variable
+  reason: donor age is not in the GEO characteristics
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE59250/GSE59250_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE59250/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

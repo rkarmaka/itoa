@@ -1,0 +1,124 @@
+# Dataset manifest (GSE41826). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE41826
+title: Sorted neuronal and non-neuronal nuclei from post-mortem frontal cortex in major depression and controls (Infinium
+  450K)
+accessions:
+- repository: GEO
+  id: GSE41826
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41826
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem frontal cortex
+  cell_type: neuronal (title suffix "-N") or non-neuronal (title suffix "-G") nuclei, read from the series summary's neuron
+    and glia comparison; also 20 bulk-tissue ("bulk") and 9 mixture ("Mix", cell type "mix") samples
+  preparation: fluorescence-activated sorting of neuronal nuclei (series summary)
+  notes: Bulk (20) and Mix (9) samples are cell mixtures; leave them out of homogeneous-cell analyses. Neuronal and non-neuronal
+    samples of a donor are paired; the non-neuronal fraction is itself a mix of glial and other cells.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE41826_FinalReport_zkaminsky_CETStrimmed.txt.gz: tab-separated; 1309 columns; 485,577 lines after the header;
+      per-sample columns: 290 bead count, 290 bead standard error, 145 beta, 145 unmethylated signal, 145 methylated signal,
+      145 detection p-value, 145 intensity; 3 identifier or annotation columns (TargetID, ProbeID_A, ProbeID_B); 1 empty
+      header field; first beta value shown: 0.545; 145 GEO samples matched by description. Submitter processing (GEO data_processing):
+      Data were extracted using Methylation Module of GenomeStudio v1.0 Software'
+    comparability: GenomeStudio array data (beta, signals, bead counts, detection p-values) of sorted nuclei; not comparable
+      with bulk cortex.
+design:
+  type: case-control
+  description: '29 major depression and 29 matched controls (series design); for each of the 58 donors a neuronal and a
+    non-neuronal sample, plus bulk cortex for 20 donors and nine mixtures. 145 samples. Source names: post mortem frontal
+    cortex 145. Time or stage variable: age. Donors counted from: donor number from the title (5175-N, 5175-G, bulk 5175);
+    Mix samples carry none (9 samples without an identifier).'
+  n_samples: 145
+  n_donors: 58
+  variables:
+  - age
+  - Sex
+  - race
+  - diagnosis
+  - suicide status (1 = suicide, 0 = no)
+  - pmi
+  - cell type
+source:
+  provider: NCBI GEO
+  citation: GEO series "A Cell Epigenotype Specific Model for the Correction of Cellular Heterogeneity in the Brain"; PubMed
+    23426267 (from the GEO series record); GEO contributors J Guintivano, M Aryee, Z Kaminsky
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE41826
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE41826_series_matrix.txt.gz
+  kind: file
+  bytes: 568460280
+  sha256: 40694e6dd5237e1e3bc338c58fa0c1c21e47ff7851964cd62de7264bc92dc247
+  checksum_source: data/GSE41826/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41826/matrix/GSE41826_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 145 samples; also a value table of 480,492 rows x 145 sample columns'
+- id: processed_finalreport_zkaminsky_cetstrimmed
+  role: processed
+  root: dataset
+  path: GSE41826_FinalReport_zkaminsky_CETStrimmed.txt.gz
+  kind: file
+  bytes: 1174913759
+  sha256: caf3148082371cd6be0c8dc66397329dda93df861efcafb04bd137be753d05dc
+  checksum_source: data/GSE41826/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41826/suppl/GSE41826_FinalReport_zkaminsky_CETStrimmed.txt.gz
+  description: 'tab-separated; 1309 columns; 485,577 lines after the header; per-sample columns: 290 bead count, 290 bead
+    standard error, 145 beta, 145 unmethylated signal, 145 methylated signal, 145 detection p-value, 145 intensity; 3 identifier
+    or annotation columns (TargetID, ProbeID_A, ProbeID_B); 1 empty header field; first beta value shown: 0.545; 145 GEO
+    samples matched by description'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_finalreport_zkaminsky_cetstrimmed: columns matched to 145 GEO samples by description'
+  fields:
+  - age
+  - Sex
+  - race
+  - diagnosis
+  - suicide status (1 = suicide, 0 = no)
+  - pmi
+  - cell type
+  notes: 'suicide status (1 = suicide, 0 = no): 0 83, 1 53; diagnosis: Control 77, Depression 68; Sex: Male 75, Female 70;
+    race: Caucasian 119, African 24, Asian 2; age: 13 to 79 (145 values); pmi: 4 to 34 (145 values); cell type: mix 9'
+processing:
+  requirements:
+  - about 1.74 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse41826-cortex
+  use: Layer 1 frontal cortex Neuron & Glia replication (adult >=18 y; results/studies/gse41826_cortex_replication)
+- id: PAIRED-gse41826-neuron-glia
+  use: Layer 1 same-donor paired Neuron vs Glia contrasts (results/paired/gse41826_neuron_vs_glia)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE41826/GSE41826_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE41826/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

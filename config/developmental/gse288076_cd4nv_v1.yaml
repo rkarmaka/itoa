@@ -1,0 +1,38 @@
+# Pre-specified Wave 3A Developmental Remodeling Study (Claim V1): GSE288076 FACS-sorted naive CD4+ T cells.
+# Tests Claim V1 across 5 developmental stages (Preterm neonates -> Younger adults) AND embeds a same-cohort,
+# same-cell-type, same-platform adult-aging contrast (Younger adults -> Older adults) in one 32-donor EPIC dataset.
+schema: itoa-developmental-study/1
+id: gse288076_cd4nv_v1
+title: Human FACS-sorted naive CD4+ T-cell development and embedded adult contrast (Claim V1)
+standing: prespecified_replication
+standing_notes: Fresh human sorted naive CD4+ T-cell cohort (EPIC, exact Roadmap E038 match) never inspected for ITOA metrics; embeds both developmental remodeling (Preterm neonates -> Younger adults) and adult aging (Younger adults -> Older adults) in one dataset.
+dataset: GSE288076
+population: CD4Nv
+output: developmental/gse288076_cd4nv_v1
+stage_source: categorical
+stage_order:
+- Preterm neonates
+- Term neonates
+- Infants
+- Children
+- Younger adults
+- Older adults
+developmental_stages:
+- Preterm neonates
+- Term neonates
+- Infants
+- Children
+- Younger adults
+forward_ref: Preterm neonates
+reversed_ref: Younger adults
+adult_contrast:
+  reference_stage: Younger adults
+  target_stage: Older adults
+v1_thresholds:
+  adult_benchmark_D: 0.001436
+  min_fold_over_adult: 5.0
+  min_systematic_share: 0.50
+n_boot: 500
+seed: 42
+epsilon: 1.0e-06
+notes: Categorical 6-stage life-course cohort (n=7, 5, 5, 5, 5, 5). Developmental V1 reversal runs across Preterm neonates -> Younger adults (5 stages, all n>=5); Older adults vs. Younger adults provides an internal controlled adult-aging benchmark in the exact same sorted naive CD4+ T-cell population. Specifically, neonatal-to-adult shifts represent developmental maturation, not deterioration.

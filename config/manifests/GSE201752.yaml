@@ -1,0 +1,117 @@
+# Dataset manifest (GSE201752). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE201752
+title: CD14+CD15- monocytes from giant cell arteritis patients and healthy controls, aged 55-92 (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE201752
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201752
+- repository: GEO SuperSeries
+  id: GSE201754
+- repository: GEO platform
+  id: GPL21145
+- repository: BioProject
+  id: PRJNA832872
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CD14+ monocytes (CD14+CD15-)
+  preparation: PBMC by Ficoll density gradient, then FACS sorting of CD14+CD15- cells (GEO extract protocol)
+  notes: 'Groups by the classification field: RT 33, HD 31, RNT 29, ACT 20. The codes are not defined on record; see unknowns.'
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'raw IDATs only (tar archive of 227 files from GEO: 113 Grn and 113 Red .idat.gz (one pair per sample, named GSM_Sentrix-ID_position) and the Illumina EPIC manifest GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz; member names and sizes match GEO filelist.txt; not extracted). Submitter processing (GEO data_processing, for the files not downloaded): DNA methylation raw data (IDAT files) were processed using ShinyÉPICo, a graphical pipeline based on minfi and limma R packages. Samples showing poor bisulfite conversion and those with gender discordance between prediction and demographic information were filtered out from further analyses. In addition, we used the 59 single nucleotide polymorphisms (SNPs) probes included in the array to check for sample duplication. One individual from each pair of duplicates was excluded. Probes with a detection p-value < 0.01 were removed. To avoid technical and biological bias, we also excluded CpGs from  ... (truncated; full text in the series matrix)'
+    comparability: Array signals of FACS-sorted monocytes; betas derived from them are comparable with other monocyte
+      array data only after one shared preprocessing, and not with sequencing read fractions without a validated mapping.
+design:
+  type: case-control
+  description: 'Giant cell arteritis patients (82) classified cross-sectionally by clinical status, and 31 healthy controls
+    (series summary). 113 samples. Source names: CD14+ Monocytes 113. Time or stage variable: age.'
+  n_samples: 113
+  n_donors: 113
+  variables:
+  - classification
+  - Sex
+  - age
+  - sorter day
+source:
+  provider: NCBI GEO
+  citation: GEO series "Methylome and transcriptome profiling of giant cell arteritis monocytes reveals novel pathways
+    involved in disease pathogenesis and molecular response to glucocorticoids [array]"; PubMed 35705375 (from the GEO
+    series record); GEO contributors E Estupiñán-Moreno, L Ortiz-Fernández, T Li, and others (E Ballestar, J Martín)
+  retrieved: 2026-12-15 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE201752
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE201752_series_matrix.txt.gz
+  kind: file
+  bytes: 10082
+  sha256: 467308402e7f18998dcf5f2ff4e0eeb541020039bdda2031dc415034be8efd26
+  checksum_source: data/GSE201752/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201752/matrix/GSE201752_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 113 samples; no value table'
+- id: raw_tar
+  role: raw
+  root: dataset
+  path: GSE201752_RAW.tar
+  kind: file
+  bytes: 1803325440
+  sha256: 61c697f6dc40ded097ef7622e94101d644fafabf82636daca976ecb3fa54dce8
+  checksum_source: data/GSE201752/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201752/suppl/GSE201752_RAW.tar
+  description: 'tar archive of 227 files from GEO: 113 Grn and 113 Red .idat.gz (one pair per sample, named GSM_Sentrix-ID_position) and the Illumina EPIC manifest GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz; member names and sizes match GEO filelist.txt; not extracted'
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - classification
+  - Sex
+  - age
+  - sorter day
+  notes: 'age: 55 to 92 (113 values); classification: RT 33, HD 31, RNT 29, ACT 20; Sex: F 69, M 41, H 3;
+    sorter day: day1 108, day0 5'
+processing:
+  requirements:
+  - about 1.8 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse201752-cd14
+  use: Layer 1 late-life FACS-sorted CD14+ monocyte replication from raw EPIC IDATs (results/studies/gse201752_cd14_replication)
+- id: XC-concordance
+  use: Cross-cohort reference-free matched-slope concordance vs MESA women aged 55-80 (results/xc/XC_REPORT.md)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns:
+- field: biosample.notes
+  reason: GEO does not define the classification codes RNT, RT, ACT and HD. The series summary describes active patients,
+    patients in remission with or without glucocorticoid treatment, and healthy controls, which suggests ACT, RT, RNT and
+    HD respectively; this mapping is inferred, not on record.
+- field: samples.notes
+  reason: the Sex field uses an undefined code H for 3 samples besides F and M.
+provenance:
+- fact: sample counts, source names, characteristics, processing notes, PubMed id, contributors, SuperSeries and BioProject
+  source: data/GSE201752/GSE201752_series_matrix.txt.gz (read 2026-12-15)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE201752/fetch_inventory.csv
+- fact: RAW archive member names and sizes
+  source: GEO filelist.txt (read 2026-12-15) and the archive's table of contents (not extracted)
+- fact: selection as a monocyte replication cohort
+  source: docs/replication_plan/MONOCYTE_OPTIONS.md

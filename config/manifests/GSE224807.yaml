@@ -1,0 +1,121 @@
+# Dataset manifest (GSE224807). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE224807
+title: Sorted blood cell types (CD15, CD14, CD4, CD8, CD19, CD56 and others) from smokers and non-smokers (Infinium 450K
+  and EPIC)
+accessions:
+- repository: GEO
+  id: GSE224807
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE224807
+- repository: GEO platform
+  id: GPL13534
+- repository: GEO platform
+  id: GPL29753
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: sorted leukocyte types per source-name suffix (CD15, CD14, CD4, CD8, CD19, CD56 and others); whole blood on
+    the second platform
+  preparation: sorted per the source names; whole-blood samples are labelled WB
+  notes: The 87 whole-blood (WB) samples on GPL29753 are not homogeneous and must be excluded. No age is on record.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 and EPIC BeadChips (combined on shared probes)
+  platform: GPL13534, GPL29753
+  measurement:
+    feature: CpG probe
+    values: 'GSE224807_Matrix_processed.txt.gz: tab-separated; 1753 columns; 402,838 lines after the header; per-sample
+      columns: 876 sample-named, 876 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in
+      the sample-named columns shown range 0.931 to 0.939; 876 GEO samples matched by Sentrix ID (array_position). Submitter
+      processing (GEO data_processing): The raw IDAT files of 450K and EPIC methylation arrays were read into R with the
+      minfi package separately; the combineArrays function in minfi was utilized to combine the two arrays’ data together
+      based on their common CpG sites. Then, the data was preprocessed with background and dye bias correction using the
+      preprocess Noob method. The ChAMP package was used to do BMIQ normalization. The combat function in sva ... (truncated;
+      full text in the series matrix)'
+    comparability: Betas from combined 450K and EPIC arrays restricted to common CpGs; not comparable with single-platform
+      data without the same probe restriction.
+design:
+  type: case-control
+  description: 'Smokers (SM) and non-smokers (NS). The GPL13534 part holds the sorted cell types; the GPL29753 part holds
+    87 whole-blood samples. 876 samples. Cell type from the source-name suffix: CD14 133, CD19 133, CD15 130, CD8 128, CD4
+    127, CD56 126, WB 99. Time or stage variable: none (smoking status). Donors counted from: source names start with a
+    participant code (e.g. F178) followed by the cell type.'
+  n_samples: 876
+  n_donors: 141
+  variables:
+  - smoking_status
+  - cell type (source-name suffix)
+source:
+  provider: NCBI GEO
+  citation: GEO series "Smoking effect on DNA methylation in human blood cell types"; PubMed 37231515, 42380929 (from the
+    GEO series record); GEO contributors D Bell, G Pittman, M Campbell
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE224807
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix_gpl13534
+  role: metadata
+  root: dataset
+  path: GSE224807-GPL13534_series_matrix.txt.gz
+  kind: file
+  bytes: 36754
+  sha256: adaf1e51ff8d892917349fc2d2ee48c69785ec49e2143d21021df4458de30b45
+  checksum_source: data/GSE224807/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224807/matrix/GSE224807-GPL13534_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 789 samples'
+- id: series_matrix_gpl29753
+  role: metadata
+  root: dataset
+  path: GSE224807-GPL29753_series_matrix.txt.gz
+  kind: file
+  bytes: 8944
+  sha256: ec5ab98362b034a84d253b0b3b944c0a061da7bc19ebcdda9e5f904bd3310974
+  checksum_source: data/GSE224807/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224807/matrix/GSE224807-GPL29753_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 87 samples'
+- id: processed_matrix_processed
+  role: processed
+  root: dataset
+  path: GSE224807_Matrix_processed.txt.gz
+  kind: file
+  bytes: 3243638253
+  sha256: 30349881f00e591494cd49c90c33ddf6e5590340b7de1dcfba811e276d86d18d
+  checksum_source: data/GSE224807/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224807/suppl/GSE224807_Matrix_processed.txt.gz
+  description: 'tab-separated; 1753 columns; 402,838 lines after the header; per-sample columns: 876 sample-named, 876 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.931
+    to 0.939; 876 GEO samples matched by Sentrix ID (array_position)'
+samples:
+  metadata_file: series_matrix_gpl13534
+  key: 'processed_matrix_processed: columns matched to 876 GEO samples by Sentrix ID (array_position)'
+  fields:
+  - smoking_status
+  - cell type (source-name suffix)
+  notes: 'smoking_status: NS 466, SM 410'
+processing:
+  requirements:
+  - about 3.24 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE224807/GSE224807-GPL13534_series_matrix.txt.gz, data/GSE224807/GSE224807-GPL29753_series_matrix.txt.gz
+    (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE224807/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

@@ -1,0 +1,130 @@
+dataset,group,estimand,claim,reference_free,n_used,info_ratio,power_k1.0,mde_ratio_k1.0,power_k1.5,mde_ratio_k1.5
+GSE120610,all (men aged 20-50),dD,G1,False,133,0.1163,0.867,0.91,0.536,1.37
+GSE120610,all (men aged 20-50),dBc,G2/G3,False,133,0.1163,0.666,1.17,0.357,1.76
+GSE120610,all (men aged 20-50),ds2,G2,False,133,0.1163,0.841,0.95,0.505,1.42
+GSE120610,all (men aged 20-50),dI,E1/E3,False,133,0.1163,0.817,0.98,0.48,1.47
+GSE120610,all (men aged 20-50),hannum,C2,False,133,0.1163,0.999,0.57,0.908,0.85
+GSE120610,all (men aged 20-50),horvath,C2,False,133,0.1163,0.899,0.87,0.578,1.3
+GSE120610,all (men aged 20-50),prc2_esc,C3,False,133,0.1163,0.934,0.81,0.638,1.21
+GSE120610,all (men aged 20-50),biv_esc,C3,False,133,0.1163,0.934,0.81,0.638,1.21
+GSE120610,all (men aged 20-50),identity,C5,False,133,0.1163,0.352,1.77,0.184,2.66
+GSE120610,all (men aged 20-50),tssa,C6,False,133,0.1163,0.565,1.32,0.293,1.98
+GSE120610,all (men aged 20-50),enh,C6,False,133,0.1163,0.428,1.58,0.22,2.36
+GSE120610,all (men aged 20-50),tx,C6,False,133,0.1163,0.844,0.94,0.509,1.41
+GSE120610,all (men aged 20-50),zero_q,D2,False,133,0.1163,0.523,1.39,0.27,2.08
+GSE120610,all (men aged 20-50),Hi_lineage,E5,False,133,0.068,0.091,4.73,0.068,7.09
+GSE120610,all (men aged 20-50),cd4_dB,C8,False,133,0.6381,0.886,0.89,0.559,1.33
+GSE324619,all (men aged 20-51; WGBS matrices),dD,G1,False,421,0.4336,1.0,0.47,0.978,0.7
+GSE324619,all (men aged 20-51; WGBS matrices),dBc,G2/G3,False,421,0.4336,0.996,0.6,0.871,0.91
+GSE324619,all (men aged 20-51; WGBS matrices),ds2,G2,False,421,0.4336,1.0,0.49,0.969,0.73
+GSE324619,all (men aged 20-51; WGBS matrices),dI,E1/E3,False,421,0.4336,1.0,0.5,0.96,0.76
+GSE324619,all (men aged 20-51; WGBS matrices),hannum,C2,False,421,0.4336,1.0,0.29,1.0,0.44
+GSE324619,all (men aged 20-51; WGBS matrices),horvath,C2,False,421,0.4336,1.0,0.45,0.987,0.67
+GSE324619,all (men aged 20-51; WGBS matrices),prc2_esc,C3,False,421,0.4336,1.0,0.42,0.994,0.62
+GSE324619,all (men aged 20-51; WGBS matrices),biv_esc,C3,False,421,0.4336,1.0,0.42,0.994,0.62
+GSE324619,all (men aged 20-51; WGBS matrices),identity,C5,False,421,0.4336,0.866,0.91,0.534,1.37
+GSE324619,all (men aged 20-51; WGBS matrices),tssa,C6,False,421,0.4336,0.985,0.68,0.784,1.02
+GSE324619,all (men aged 20-51; WGBS matrices),enh,C6,False,421,0.4336,0.932,0.81,0.633,1.22
+GSE324619,all (men aged 20-51; WGBS matrices),tx,C6,False,421,0.4336,1.0,0.49,0.97,0.73
+GSE324619,all (men aged 20-51; WGBS matrices),zero_q,D2,False,421,0.4336,0.975,0.72,0.742,1.07
+GSE324619,all (men aged 20-51; WGBS matrices),Hi_lineage,E5,False,421,0.2535,0.21,2.44,0.12,3.65
+GSE324619,all (men aged 20-51; WGBS matrices),cd4_dB,C8,False,421,2.3785,1.0,0.46,0.984,0.68
+GSE273166,non-diabetic,dD,G1,False,45,0.1137,0.848,0.94,0.513,1.41
+GSE273166,non-diabetic,dBc,G2/G3,False,45,0.1137,0.642,1.21,0.341,1.81
+GSE273166,non-diabetic,ds2,G2,False,45,0.1137,0.82,0.97,0.483,1.46
+GSE273166,non-diabetic,dI,E1/E3,False,45,0.1137,0.795,1.01,0.459,1.51
+GSE273166,non-diabetic,hannum,C2,False,45,0.1137,0.998,0.58,0.892,0.88
+GSE273166,non-diabetic,horvath,C2,False,45,0.1137,0.882,0.89,0.555,1.34
+GSE273166,non-diabetic,prc2_esc,C3,False,45,0.1137,0.921,0.83,0.614,1.25
+GSE273166,non-diabetic,biv_esc,C3,False,45,0.1137,0.921,0.83,0.614,1.25
+GSE273166,non-diabetic,identity,C5,False,45,0.1137,0.337,1.82,0.176,2.73
+GSE273166,non-diabetic,tssa,C6,False,45,0.1137,0.542,1.36,0.28,2.04
+GSE273166,non-diabetic,enh,C6,False,45,0.1137,0.409,1.62,0.211,2.43
+GSE273166,non-diabetic,tx,C6,False,45,0.1137,0.824,0.97,0.487,1.45
+GSE273166,non-diabetic,zero_q,D2,False,45,0.1137,0.501,1.43,0.258,2.14
+GSE273166,non-diabetic,Hi_lineage,E5,False,45,0.0664,0.089,4.86,0.067,7.29
+GSE273166,non-diabetic,cd4_dB,C8,False,45,0.6235,0.868,0.91,0.536,1.37
+GSE273166,all (diabetes status as covariate),dD,G1,False,66,0.3312,0.999,0.54,0.929,0.82
+GSE273166,all (diabetes status as covariate),dBc,G2/G3,False,66,0.3312,0.979,0.7,0.76,1.05
+GSE273166,all (diabetes status as covariate),ds2,G2,False,66,0.3312,0.999,0.57,0.91,0.85
+GSE273166,all (diabetes status as covariate),dI,E1/E3,False,66,0.3312,0.998,0.58,0.892,0.88
+GSE273166,all (diabetes status as covariate),hannum,C2,False,66,0.3312,1.0,0.34,1.0,0.51
+GSE273166,all (diabetes status as covariate),horvath,C2,False,66,0.3312,1.0,0.52,0.951,0.78
+GSE273166,all (diabetes status as covariate),prc2_esc,C3,False,66,0.3312,1.0,0.48,0.972,0.72
+GSE273166,all (diabetes status as covariate),biv_esc,C3,False,66,0.3312,1.0,0.48,0.972,0.72
+GSE273166,all (diabetes status as covariate),identity,C5,False,66,0.3312,0.754,1.06,0.422,1.59
+GSE273166,all (diabetes status as covariate),tssa,C6,False,66,0.3312,0.944,0.79,0.658,1.18
+GSE273166,all (diabetes status as covariate),enh,C6,False,66,0.3312,0.845,0.94,0.509,1.41
+GSE273166,all (diabetes status as covariate),tx,C6,False,66,0.3312,0.999,0.56,0.912,0.84
+GSE273166,all (diabetes status as covariate),zero_q,D2,False,66,0.3312,0.922,0.83,0.615,1.24
+GSE273166,all (diabetes status as covariate),Hi_lineage,E5,False,66,0.1936,0.168,2.82,0.101,4.24
+GSE273166,all (diabetes status as covariate),cd4_dB,C8,False,66,1.8168,1.0,0.53,0.942,0.79
+GSE134429,healthy donors,dD,G1,False,9,0.0102,0.117,3.82,0.08,5.73
+GSE134429,healthy donors,dBc,G2/G3,False,9,0.0102,0.09,4.92,0.068,7.38
+GSE134429,healthy donors,ds2,G2,False,9,0.0102,0.112,3.97,0.077,5.96
+GSE134429,healthy donors,dI,E1/E3,False,9,0.0102,0.108,4.1,0.076,6.15
+GSE134429,healthy donors,hannum,C2,False,9,0.0102,0.226,2.38,0.127,3.57
+GSE134429,healthy donors,horvath,C2,False,9,0.0102,0.125,3.63,0.083,5.45
+GSE134429,healthy donors,prc2_esc,C3,False,9,0.0102,0.136,3.39,0.088,5.08
+GSE134429,healthy donors,biv_esc,C3,False,9,0.0102,0.136,3.39,0.088,5.08
+GSE134429,healthy donors,identity,C5,False,9,0.0102,0.068,7.43,0.058,11.15
+GSE134429,healthy donors,tssa,C6,False,9,0.0102,0.082,5.54,0.064,8.3
+GSE134429,healthy donors,enh,C6,False,9,0.0102,0.072,6.61,0.06,9.92
+GSE134429,healthy donors,tx,C6,False,9,0.0102,0.113,3.95,0.078,5.93
+GSE134429,healthy donors,zero_q,D2,False,9,0.0102,0.079,5.82,0.063,8.74
+GSE134429,healthy donors,Hi_lineage,E5,False,9,0.006,0.052,19.83,0.051,29.74
+GSE134429,healthy donors,cd4_dB,C8,False,9,0.0562,0.121,3.71,0.081,5.57
+GSE134429,all donors (RA as covariate),dD,G1,False,46,0.0725,0.666,1.17,0.357,1.76
+GSE134429,all donors (RA as covariate),dBc,G2/G3,False,46,0.0725,0.459,1.51,0.236,2.26
+GSE134429,all donors (RA as covariate),ds2,G2,False,46,0.0725,0.633,1.22,0.335,1.83
+GSE134429,all donors (RA as covariate),dI,E1/E3,False,46,0.0725,0.605,1.26,0.317,1.89
+GSE134429,all donors (RA as covariate),hannum,C2,False,46,0.0725,0.97,0.73,0.725,1.1
+GSE134429,all donors (RA as covariate),horvath,C2,False,46,0.0725,0.711,1.11,0.389,1.67
+GSE134429,all donors (RA as covariate),prc2_esc,C3,False,46,0.0725,0.769,1.04,0.436,1.56
+GSE134429,all donors (RA as covariate),biv_esc,C3,False,46,0.0725,0.769,1.04,0.436,1.56
+GSE134429,all donors (RA as covariate),identity,C5,False,46,0.0725,0.233,2.28,0.13,3.42
+GSE134429,all donors (RA as covariate),tssa,C6,False,46,0.0725,0.378,1.7,0.196,2.55
+GSE134429,all donors (RA as covariate),enh,C6,False,46,0.0725,0.282,2.03,0.151,3.04
+GSE134429,all donors (RA as covariate),tx,C6,False,46,0.0725,0.637,1.21,0.338,1.82
+GSE134429,all donors (RA as covariate),zero_q,D2,False,46,0.0725,0.348,1.79,0.182,2.68
+GSE134429,all donors (RA as covariate),Hi_lineage,E5,False,46,0.0424,0.075,6.08,0.061,9.12
+GSE134429,all donors (RA as covariate),cd4_dB,C8,False,46,0.3979,0.691,1.14,0.374,1.71
+GSE134429,all donors (RA as covariate),dir_rate,matched,True,31,0.0519,0.317,1.89,0.167,2.84
+GSE134429,all donors (RA as covariate),spread,matched,True,31,0.0519,0.212,2.42,0.121,3.63
+GSE134429,all donors (RA as covariate),spread_prc2,matched,True,31,0.0519,0.232,2.29,0.129,3.43
+GSE201752,healthy donors,dD,G1,False,23,0.0186,0.218,2.38,0.123,3.57
+GSE201752,healthy donors,dBc,G2/G3,False,23,0.0186,0.15,3.06,0.094,4.6
+GSE201752,healthy donors,ds2,G2,False,23,0.0186,0.205,2.48,0.118,3.71
+GSE201752,healthy donors,dI,E1/E3,False,23,0.0186,0.195,2.56,0.113,3.84
+GSE201752,healthy donors,hannum,C2,False,23,0.0186,0.472,1.48,0.243,2.23
+GSE201752,healthy donors,horvath,C2,False,23,0.0186,0.236,2.26,0.131,3.4
+GSE201752,healthy donors,prc2_esc,C3,False,23,0.0186,0.264,2.11,0.144,3.17
+GSE201752,healthy donors,biv_esc,C3,False,23,0.0186,0.264,2.11,0.144,3.17
+GSE201752,healthy donors,identity,C5,False,23,0.0186,0.093,4.63,0.069,6.95
+GSE201752,healthy donors,tssa,C6,False,23,0.0186,0.129,3.45,0.084,5.18
+GSE201752,healthy donors,enh,C6,False,23,0.0186,0.105,4.12,0.074,6.18
+GSE201752,healthy donors,tx,C6,False,23,0.0186,0.207,2.46,0.118,3.7
+GSE201752,healthy donors,zero_q,D2,False,23,0.0186,0.121,3.63,0.081,5.45
+GSE201752,healthy donors,Hi_lineage,E5,False,23,0.0109,0.056,12.36,0.053,18.54
+GSE201752,healthy donors,cd4_dB,C8,False,23,0.1022,0.228,2.32,0.128,3.47
+GSE201752,healthy donors,dir_rate,matched,True,31,0.0824,0.463,1.5,0.238,2.25
+GSE201752,healthy donors,spread,matched,True,31,0.0824,0.308,1.92,0.163,2.88
+GSE201752,healthy donors,spread_prc2,matched,True,31,0.0824,0.339,1.81,0.178,2.72
+GSE201752,all (GCA status as covariate),dD,G1,False,96,0.0898,0.768,1.04,0.435,1.56
+GSE201752,all (GCA status as covariate),dBc,G2/G3,False,96,0.0898,0.553,1.34,0.287,2.01
+GSE201752,all (GCA status as covariate),ds2,G2,False,96,0.0898,0.736,1.08,0.408,1.62
+GSE201752,all (GCA status as covariate),dI,E1/E3,False,96,0.0898,0.708,1.12,0.387,1.68
+GSE201752,all (GCA status as covariate),hannum,C2,False,96,0.0898,0.991,0.65,0.822,0.97
+GSE201752,all (GCA status as covariate),horvath,C2,False,96,0.0898,0.809,0.99,0.472,1.48
+GSE201752,all (GCA status as covariate),prc2_esc,C3,False,96,0.0898,0.86,0.92,0.526,1.38
+GSE201752,all (GCA status as covariate),biv_esc,C3,False,96,0.0898,0.86,0.92,0.526,1.38
+GSE201752,all (GCA status as covariate),identity,C5,False,96,0.0898,0.283,2.02,0.152,3.03
+GSE201752,all (GCA status as covariate),tssa,C6,False,96,0.0898,0.46,1.51,0.236,2.26
+GSE201752,all (GCA status as covariate),enh,C6,False,96,0.0898,0.344,1.8,0.18,2.7
+GSE201752,all (GCA status as covariate),tx,C6,False,96,0.0898,0.74,1.08,0.411,1.61
+GSE201752,all (GCA status as covariate),zero_q,D2,False,96,0.0898,0.424,1.59,0.218,2.38
+GSE201752,all (GCA status as covariate),Hi_lineage,E5,False,96,0.0525,0.081,5.4,0.064,8.09
+GSE201752,all (GCA status as covariate),cd4_dB,C8,False,96,0.4926,0.791,1.01,0.455,1.52
+GSE201752,all (GCA status as covariate),dir_rate,matched,True,113,0.3317,0.971,0.73,0.729,1.09
+GSE201752,all (GCA status as covariate),spread,matched,True,113,0.3317,0.853,0.93,0.518,1.4
+GSE201752,all (GCA status as covariate),spread_prc2,matched,True,113,0.3317,0.89,0.88,0.565,1.32

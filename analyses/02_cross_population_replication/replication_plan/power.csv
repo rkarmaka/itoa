@@ -1,0 +1,751 @@
+design,estimand,claim,z_mesa,info_ratio,n_used,power_k1.0,power_k1.5,mde_ratio_k1.0,mde_ratio_k1.5
+GSE131989|CD14 monocytes|all (RA as covariate),dD,G1,9.08,0.1758,76,0.964,0.707,0.75,1.12
+GSE131989|CD14 monocytes|all (RA as covariate),dBc,G2/G3,7.06,0.1758,76,0.832,0.495,0.96,1.44
+GSE131989|CD14 monocytes|all (RA as covariate),ds2,G2,8.74,0.1758,76,0.951,0.674,0.77,1.16
+GSE131989|CD14 monocytes|all (RA as covariate),dI,E1/E3,8.46,0.1758,76,0.938,0.645,0.8,1.2
+GSE131989|CD14 monocytes|all (RA as covariate),hannum,C2,14.58,0.1758,76,1.0,0.98,0.46,0.7
+GSE131989|CD14 monocytes|all (RA as covariate),horvath,C2,9.56,0.1758,76,0.977,0.751,0.71,1.06
+GSE131989|CD14 monocytes|all (RA as covariate),prc2_esc,C3,10.25,0.1758,76,0.989,0.807,0.66,0.99
+GSE131989|CD14 monocytes|all (RA as covariate),biv_esc,C3,10.25,0.1758,76,0.989,0.807,0.66,0.99
+GSE131989|CD14 monocytes|all (RA as covariate),identity,C5,-4.67,0.1758,76,0.489,0.251,1.45,2.18
+GSE131989|CD14 monocytes|all (RA as covariate),tssa,C6,-6.27,0.1758,76,0.737,0.409,1.08,1.62
+GSE131989|CD14 monocytes|all (RA as covariate),enh,C6,-5.25,0.1758,76,0.584,0.305,1.29,1.94
+GSE131989|CD14 monocytes|all (RA as covariate),tx,C6,-8.78,0.1758,76,0.953,0.678,0.77,1.16
+GSE131989|CD14 monocytes|all (RA as covariate),zero_q,D2,5.96,0.1758,76,0.693,0.376,1.14,1.7
+GSE131989|CD14 monocytes|all (RA as covariate),Hi_lineage,E5,-2.29,0.1028,76,0.112,0.077,3.87,5.8
+GSE131989|CD14 monocytes|all (RA as covariate),cd4_dB,C8,3.99,0.9643,76,0.972,0.731,0.72,1.09
+GSE131989|CD14 monocytes|all (RA as covariate),dir_rate,matched,6.75,0.1021,60,0.564,0.293,1.32,1.98
+GSE131989|CD14 monocytes|all (RA as covariate),spread,matched,5.27,0.1021,60,0.38,0.197,1.69,2.54
+GSE131989|CD14 monocytes|all (RA as covariate),spread_prc2,matched,5.58,0.1021,60,0.418,0.215,1.6,2.4
+GSE131989|CD14 monocytes|controls only,dD,G1,9.08,0.0179,23,0.211,0.12,2.43,3.65
+GSE131989|CD14 monocytes|controls only,dBc,G2/G3,7.06,0.0179,23,0.146,0.092,3.13,4.7
+GSE131989|CD14 monocytes|controls only,ds2,G2,8.74,0.0179,23,0.199,0.115,2.53,3.79
+GSE131989|CD14 monocytes|controls only,dI,E1/E3,8.46,0.0179,23,0.189,0.111,2.61,3.92
+GSE131989|CD14 monocytes|controls only,hannum,C2,14.58,0.0179,23,0.456,0.235,1.52,2.27
+GSE131989|CD14 monocytes|controls only,horvath,C2,9.56,0.0179,23,0.228,0.128,2.31,3.47
+GSE131989|CD14 monocytes|controls only,prc2_esc,C3,10.25,0.0179,23,0.256,0.14,2.16,3.23
+GSE131989|CD14 monocytes|controls only,biv_esc,C3,10.25,0.0179,23,0.256,0.14,2.16,3.23
+GSE131989|CD14 monocytes|controls only,identity,C5,-4.67,0.0179,23,0.091,0.068,4.73,7.1
+GSE131989|CD14 monocytes|controls only,tssa,C6,-6.27,0.0179,23,0.125,0.083,3.52,5.29
+GSE131989|CD14 monocytes|controls only,enh,C6,-5.25,0.0179,23,0.102,0.073,4.21,6.31
+GSE131989|CD14 monocytes|controls only,tx,C6,-8.78,0.0179,23,0.2,0.115,2.52,3.78
+GSE131989|CD14 monocytes|controls only,zero_q,D2,5.96,0.0179,23,0.118,0.08,3.71,5.56
+GSE131989|CD14 monocytes|controls only,Hi_lineage,E5,-2.29,0.0104,23,0.056,0.053,12.62,18.93
+GSE131989|CD14 monocytes|controls only,cd4_dB,C8,3.99,0.098,23,0.22,0.124,2.36,3.55
+GSE131989|CD14 monocytes|controls only,dir_rate,matched,6.75,0.0293,23,0.195,0.113,2.56,3.83
+GSE131989|CD14 monocytes|controls only,spread,matched,5.27,0.0293,23,0.138,0.088,3.27,4.91
+GSE131989|CD14 monocytes|controls only,spread_prc2,matched,5.58,0.0293,23,0.148,0.093,3.09,4.64
+GSE131989|CD19 B cells|all (RA as covariate),dD,G1,9.08,0.166,73,0.954,0.681,0.77,1.15
+GSE131989|CD19 B cells|all (RA as covariate),dBc,G2/G3,7.06,0.166,73,0.81,0.473,0.99,1.48
+GSE131989|CD19 B cells|all (RA as covariate),ds2,G2,8.74,0.166,73,0.94,0.648,0.8,1.2
+GSE131989|CD19 B cells|all (RA as covariate),dI,E1/E3,8.46,0.166,73,0.925,0.62,0.82,1.24
+GSE131989|CD19 B cells|all (RA as covariate),hannum,C2,14.58,0.166,73,1.0,0.974,0.48,0.72
+GSE131989|CD19 B cells|all (RA as covariate),horvath,C2,9.56,0.166,73,0.97,0.726,0.73,1.09
+GSE131989|CD19 B cells|all (RA as covariate),prc2_esc,C3,10.25,0.166,73,0.985,0.784,0.68,1.02
+GSE131989|CD19 B cells|all (RA as covariate),biv_esc,C3,10.25,0.166,73,0.985,0.784,0.68,1.02
+GSE131989|CD19 B cells|all (RA as covariate),identity,C5,-4.67,0.166,73,0.467,0.24,1.49,2.24
+GSE131989|CD19 B cells|all (RA as covariate),tssa,C6,-6.27,0.166,73,0.712,0.39,1.11,1.67
+GSE131989|CD19 B cells|all (RA as covariate),enh,C6,-5.25,0.166,73,0.559,0.29,1.33,1.99
+GSE131989|CD19 B cells|all (RA as covariate),tx,C6,-8.78,0.166,73,0.941,0.652,0.79,1.19
+GSE131989|CD19 B cells|all (RA as covariate),zero_q,D2,5.96,0.166,73,0.668,0.358,1.17,1.76
+GSE131989|CD19 B cells|all (RA as covariate),Hi_lineage,E5,-2.29,0.097,73,0.108,0.076,3.98,5.97
+GSE131989|CD19 B cells|all (RA as covariate),cd4_dB,C8,3.99,0.9106,73,0.964,0.706,0.75,1.12
+GSE131989|CD19 B cells|all (RA as covariate),dir_rate,matched,6.75,0.0882,57,0.504,0.259,1.42,2.13
+GSE131989|CD19 B cells|all (RA as covariate),spread,matched,5.27,0.0882,57,0.336,0.176,1.82,2.73
+GSE131989|CD19 B cells|all (RA as covariate),spread_prc2,matched,5.58,0.0882,57,0.37,0.192,1.72,2.58
+GSE131989|CD19 B cells|controls only,dD,G1,9.08,0.0135,22,0.169,0.102,2.81,4.22
+GSE131989|CD19 B cells|controls only,dBc,G2/G3,7.06,0.0135,22,0.121,0.081,3.62,5.43
+GSE131989|CD19 B cells|controls only,ds2,G2,8.74,0.0135,22,0.16,0.098,2.92,4.38
+GSE131989|CD19 B cells|controls only,dI,E1/E3,8.46,0.0135,22,0.153,0.095,3.02,4.53
+GSE131989|CD19 B cells|controls only,hannum,C2,14.58,0.0135,22,0.36,0.187,1.75,2.63
+GSE131989|CD19 B cells|controls only,horvath,C2,9.56,0.0135,22,0.183,0.108,2.67,4.01
+GSE131989|CD19 B cells|controls only,prc2_esc,C3,10.25,0.0135,22,0.203,0.117,2.49,3.74
+GSE131989|CD19 B cells|controls only,biv_esc,C3,10.25,0.0135,22,0.203,0.117,2.49,3.74
+GSE131989|CD19 B cells|controls only,identity,C5,-4.67,0.0135,22,0.081,0.064,5.47,8.21
+GSE131989|CD19 B cells|controls only,tssa,C6,-6.27,0.0135,22,0.106,0.075,4.07,6.11
+GSE131989|CD19 B cells|controls only,enh,C6,-5.25,0.0135,22,0.089,0.067,4.87,7.3
+GSE131989|CD19 B cells|controls only,tx,C6,-8.78,0.0135,22,0.162,0.099,2.91,4.36
+GSE131989|CD19 B cells|controls only,zero_q,D2,5.96,0.0135,22,0.1,0.072,4.29,6.43
+GSE131989|CD19 B cells|controls only,Hi_lineage,E5,-2.29,0.0079,22,0.054,0.052,14.59,21.88
+GSE131989|CD19 B cells|controls only,cd4_dB,C8,3.99,0.0738,22,0.177,0.105,2.73,4.1
+GSE131989|CD19 B cells|controls only,dir_rate,matched,6.75,0.0221,22,0.158,0.097,2.95,4.43
+GSE131989|CD19 B cells|controls only,spread,matched,5.27,0.0221,22,0.115,0.078,3.78,5.67
+GSE131989|CD19 B cells|controls only,spread_prc2,matched,5.58,0.0221,22,0.123,0.082,3.57,5.36
+GSE131989|memory CD4 T|all (RA as covariate),dD,G1,9.08,0.189,76,0.973,0.738,0.72,1.08
+GSE131989|memory CD4 T|all (RA as covariate),dBc,G2/G3,7.06,0.189,76,0.857,0.524,0.93,1.39
+GSE131989|memory CD4 T|all (RA as covariate),ds2,G2,8.74,0.189,76,0.963,0.705,0.75,1.12
+GSE131989|memory CD4 T|all (RA as covariate),dI,E1/E3,8.46,0.189,76,0.952,0.677,0.77,1.16
+GSE131989|memory CD4 T|all (RA as covariate),hannum,C2,14.58,0.189,76,1.0,0.986,0.45,0.67
+GSE131989|memory CD4 T|all (RA as covariate),horvath,C2,9.56,0.189,76,0.984,0.781,0.68,1.02
+GSE131989|memory CD4 T|all (RA as covariate),prc2_esc,C3,10.25,0.189,76,0.993,0.834,0.64,0.96
+GSE131989|memory CD4 T|all (RA as covariate),biv_esc,C3,10.25,0.189,76,0.993,0.834,0.64,0.96
+GSE131989|memory CD4 T|all (RA as covariate),identity,C5,-4.67,0.189,76,0.517,0.267,1.4,2.1
+GSE131989|memory CD4 T|all (RA as covariate),tssa,C6,-6.27,0.189,76,0.767,0.434,1.04,1.56
+GSE131989|memory CD4 T|all (RA as covariate),enh,C6,-5.25,0.189,76,0.615,0.324,1.24,1.87
+GSE131989|memory CD4 T|all (RA as covariate),tx,C6,-8.78,0.189,76,0.965,0.709,0.74,1.12
+GSE131989|memory CD4 T|all (RA as covariate),zero_q,D2,5.96,0.189,76,0.725,0.399,1.1,1.64
+GSE131989|memory CD4 T|all (RA as covariate),Hi_lineage,E5,-2.29,0.1105,76,0.117,0.079,3.73,5.6
+GSE131989|memory CD4 T|all (RA as covariate),cd4_dB,C8,3.99,1.0371,76,0.98,0.762,0.7,1.05
+GSE131989|memory CD4 T|all (RA as covariate),dir_rate,matched,6.75,0.1007,59,0.558,0.289,1.33,2.0
+GSE131989|memory CD4 T|all (RA as covariate),spread,matched,5.27,0.1007,59,0.376,0.195,1.7,2.56
+GSE131989|memory CD4 T|all (RA as covariate),spread_prc2,matched,5.58,0.1007,59,0.413,0.213,1.61,2.42
+GSE131989|memory CD4 T|controls only,dD,G1,9.08,0.0179,23,0.211,0.12,2.43,3.65
+GSE131989|memory CD4 T|controls only,dBc,G2/G3,7.06,0.0179,23,0.146,0.092,3.13,4.7
+GSE131989|memory CD4 T|controls only,ds2,G2,8.74,0.0179,23,0.199,0.115,2.53,3.79
+GSE131989|memory CD4 T|controls only,dI,E1/E3,8.46,0.0179,23,0.189,0.111,2.61,3.92
+GSE131989|memory CD4 T|controls only,hannum,C2,14.58,0.0179,23,0.456,0.235,1.52,2.27
+GSE131989|memory CD4 T|controls only,horvath,C2,9.56,0.0179,23,0.228,0.128,2.31,3.47
+GSE131989|memory CD4 T|controls only,prc2_esc,C3,10.25,0.0179,23,0.256,0.14,2.16,3.23
+GSE131989|memory CD4 T|controls only,biv_esc,C3,10.25,0.0179,23,0.256,0.14,2.16,3.23
+GSE131989|memory CD4 T|controls only,identity,C5,-4.67,0.0179,23,0.091,0.068,4.73,7.1
+GSE131989|memory CD4 T|controls only,tssa,C6,-6.27,0.0179,23,0.125,0.083,3.52,5.29
+GSE131989|memory CD4 T|controls only,enh,C6,-5.25,0.0179,23,0.102,0.073,4.21,6.31
+GSE131989|memory CD4 T|controls only,tx,C6,-8.78,0.0179,23,0.2,0.115,2.52,3.78
+GSE131989|memory CD4 T|controls only,zero_q,D2,5.96,0.0179,23,0.118,0.08,3.71,5.56
+GSE131989|memory CD4 T|controls only,Hi_lineage,E5,-2.29,0.0104,23,0.056,0.053,12.62,18.93
+GSE131989|memory CD4 T|controls only,cd4_dB,C8,3.99,0.098,23,0.22,0.124,2.36,3.55
+GSE131989|memory CD4 T|controls only,dir_rate,matched,6.75,0.0293,23,0.195,0.113,2.56,3.83
+GSE131989|memory CD4 T|controls only,spread,matched,5.27,0.0293,23,0.138,0.088,3.27,4.91
+GSE131989|memory CD4 T|controls only,spread_prc2,matched,5.58,0.0293,23,0.148,0.093,3.09,4.64
+GSE131989|naive CD4 T|all (RA as covariate),dD,G1,9.08,0.1794,75,0.967,0.715,0.74,1.11
+GSE131989|naive CD4 T|all (RA as covariate),dBc,G2/G3,7.06,0.1794,75,0.839,0.503,0.95,1.42
+GSE131989|naive CD4 T|all (RA as covariate),ds2,G2,8.74,0.1794,75,0.955,0.682,0.77,1.15
+GSE131989|naive CD4 T|all (RA as covariate),dI,E1/E3,8.46,0.1794,75,0.942,0.654,0.79,1.19
+GSE131989|naive CD4 T|all (RA as covariate),hannum,C2,14.58,0.1794,75,1.0,0.982,0.46,0.69
+GSE131989|naive CD4 T|all (RA as covariate),horvath,C2,9.56,0.1794,75,0.979,0.759,0.7,1.05
+GSE131989|naive CD4 T|all (RA as covariate),prc2_esc,C3,10.25,0.1794,75,0.99,0.815,0.65,0.98
+GSE131989|naive CD4 T|all (RA as covariate),biv_esc,C3,10.25,0.1794,75,0.99,0.815,0.65,0.98
+GSE131989|naive CD4 T|all (RA as covariate),identity,C5,-4.67,0.1794,75,0.497,0.255,1.44,2.15
+GSE131989|naive CD4 T|all (RA as covariate),tssa,C6,-6.27,0.1794,75,0.745,0.416,1.07,1.6
+GSE131989|naive CD4 T|all (RA as covariate),enh,C6,-5.25,0.1794,75,0.592,0.31,1.28,1.92
+GSE131989|naive CD4 T|all (RA as covariate),tx,C6,-8.78,0.1794,75,0.956,0.686,0.76,1.15
+GSE131989|naive CD4 T|all (RA as covariate),zero_q,D2,5.96,0.1794,75,0.702,0.382,1.13,1.69
+GSE131989|naive CD4 T|all (RA as covariate),Hi_lineage,E5,-2.29,0.1049,75,0.113,0.078,3.83,5.74
+GSE131989|naive CD4 T|all (RA as covariate),cd4_dB,C8,3.99,0.9842,75,0.974,0.74,0.72,1.08
+GSE131989|naive CD4 T|all (RA as covariate),dir_rate,matched,6.75,0.094,58,0.529,0.273,1.38,2.07
+GSE131989|naive CD4 T|all (RA as covariate),spread,matched,5.27,0.094,58,0.355,0.185,1.77,2.65
+GSE131989|naive CD4 T|all (RA as covariate),spread_prc2,matched,5.58,0.094,58,0.39,0.202,1.67,2.5
+GSE131989|naive CD4 T|controls only,dD,G1,9.08,0.0179,23,0.211,0.12,2.43,3.65
+GSE131989|naive CD4 T|controls only,dBc,G2/G3,7.06,0.0179,23,0.146,0.092,3.13,4.7
+GSE131989|naive CD4 T|controls only,ds2,G2,8.74,0.0179,23,0.199,0.115,2.53,3.79
+GSE131989|naive CD4 T|controls only,dI,E1/E3,8.46,0.0179,23,0.189,0.111,2.61,3.92
+GSE131989|naive CD4 T|controls only,hannum,C2,14.58,0.0179,23,0.456,0.235,1.52,2.27
+GSE131989|naive CD4 T|controls only,horvath,C2,9.56,0.0179,23,0.228,0.128,2.31,3.47
+GSE131989|naive CD4 T|controls only,prc2_esc,C3,10.25,0.0179,23,0.256,0.14,2.16,3.23
+GSE131989|naive CD4 T|controls only,biv_esc,C3,10.25,0.0179,23,0.256,0.14,2.16,3.23
+GSE131989|naive CD4 T|controls only,identity,C5,-4.67,0.0179,23,0.091,0.068,4.73,7.1
+GSE131989|naive CD4 T|controls only,tssa,C6,-6.27,0.0179,23,0.125,0.083,3.52,5.29
+GSE131989|naive CD4 T|controls only,enh,C6,-5.25,0.0179,23,0.102,0.073,4.21,6.31
+GSE131989|naive CD4 T|controls only,tx,C6,-8.78,0.0179,23,0.2,0.115,2.52,3.78
+GSE131989|naive CD4 T|controls only,zero_q,D2,5.96,0.0179,23,0.118,0.08,3.71,5.56
+GSE131989|naive CD4 T|controls only,Hi_lineage,E5,-2.29,0.0104,23,0.056,0.053,12.62,18.93
+GSE131989|naive CD4 T|controls only,cd4_dB,C8,3.99,0.098,23,0.22,0.124,2.36,3.55
+GSE131989|naive CD4 T|controls only,dir_rate,matched,6.75,0.0293,23,0.195,0.113,2.56,3.83
+GSE131989|naive CD4 T|controls only,spread,matched,5.27,0.0293,23,0.138,0.088,3.27,4.91
+GSE131989|naive CD4 T|controls only,spread_prc2,matched,5.58,0.0293,23,0.148,0.093,3.09,4.64
+GSE137593|CD4 T|all (diagnosis as covariate),dD,G1,9.08,0.188,88,0.973,0.737,0.72,1.08
+GSE137593|CD4 T|all (diagnosis as covariate),dBc,G2/G3,7.06,0.188,88,0.857,0.523,0.93,1.39
+GSE137593|CD4 T|all (diagnosis as covariate),ds2,G2,8.74,0.188,88,0.963,0.705,0.75,1.12
+GSE137593|CD4 T|all (diagnosis as covariate),dI,E1/E3,8.46,0.188,88,0.952,0.676,0.77,1.16
+GSE137593|CD4 T|all (diagnosis as covariate),hannum,C2,14.58,0.188,88,1.0,0.986,0.45,0.67
+GSE137593|CD4 T|all (diagnosis as covariate),horvath,C2,9.56,0.188,88,0.984,0.78,0.68,1.03
+GSE137593|CD4 T|all (diagnosis as covariate),prc2_esc,C3,10.25,0.188,88,0.993,0.834,0.64,0.96
+GSE137593|CD4 T|all (diagnosis as covariate),biv_esc,C3,10.25,0.188,88,0.993,0.834,0.64,0.96
+GSE137593|CD4 T|all (diagnosis as covariate),identity,C5,-4.67,0.188,88,0.517,0.266,1.4,2.1
+GSE137593|CD4 T|all (diagnosis as covariate),tssa,C6,-6.27,0.188,88,0.767,0.433,1.04,1.56
+GSE137593|CD4 T|all (diagnosis as covariate),enh,C6,-5.25,0.188,88,0.614,0.323,1.24,1.87
+GSE137593|CD4 T|all (diagnosis as covariate),tx,C6,-8.78,0.188,88,0.964,0.708,0.74,1.12
+GSE137593|CD4 T|all (diagnosis as covariate),zero_q,D2,5.96,0.188,88,0.724,0.399,1.1,1.65
+GSE137593|CD4 T|all (diagnosis as covariate),Hi_lineage,E5,-2.29,0.1099,88,0.117,0.079,3.73,5.6
+GSE137593|CD4 T|all (diagnosis as covariate),cd4_dB,C8,3.99,1.0314,88,0.98,0.761,0.7,1.05
+GSE137593|CD4 T|all (diagnosis as covariate),dir_rate,matched,6.75,0.1258,56,0.652,0.347,1.19,1.79
+GSE137593|CD4 T|all (diagnosis as covariate),spread,matched,5.27,0.1258,56,0.45,0.231,1.53,2.29
+GSE137593|CD4 T|all (diagnosis as covariate),spread_prc2,matched,5.58,0.1258,56,0.493,0.254,1.44,2.16
+GSE137594|CD19 B|all (diagnosis as covariate),dD,G1,9.08,0.2261,101,0.99,0.813,0.66,0.98
+GSE137594|CD19 B|all (diagnosis as covariate),dBc,G2/G3,7.06,0.2261,101,0.914,0.601,0.84,1.26
+GSE137594|CD19 B|all (diagnosis as covariate),ds2,G2,8.74,0.2261,101,0.984,0.783,0.68,1.02
+GSE137594|CD19 B|all (diagnosis as covariate),dI,E1/E3,8.46,0.2261,101,0.978,0.757,0.7,1.06
+GSE137594|CD19 B|all (diagnosis as covariate),hannum,C2,14.58,0.2261,101,1.0,0.996,0.41,0.61
+GSE137594|CD19 B|all (diagnosis as covariate),horvath,C2,9.56,0.2261,101,0.994,0.851,0.62,0.93
+GSE137594|CD19 B|all (diagnosis as covariate),prc2_esc,C3,10.25,0.2261,101,0.998,0.896,0.58,0.87
+GSE137594|CD19 B|all (diagnosis as covariate),biv_esc,C3,10.25,0.2261,101,0.998,0.896,0.58,0.87
+GSE137594|CD19 B|all (diagnosis as covariate),identity,C5,-4.67,0.2261,101,0.594,0.311,1.27,1.91
+GSE137594|CD19 B|all (diagnosis as covariate),tssa,C6,-6.27,0.2261,101,0.839,0.503,0.95,1.42
+GSE137594|CD19 B|all (diagnosis as covariate),enh,C6,-5.25,0.2261,101,0.696,0.378,1.13,1.7
+GSE137594|CD19 B|all (diagnosis as covariate),tx,C6,-8.78,0.2261,101,0.985,0.787,0.68,1.02
+GSE137594|CD19 B|all (diagnosis as covariate),zero_q,D2,5.96,0.2261,101,0.801,0.464,1.0,1.5
+GSE137594|CD19 B|all (diagnosis as covariate),Hi_lineage,E5,-2.29,0.1322,101,0.131,0.085,3.4,5.1
+GSE137594|CD19 B|all (diagnosis as covariate),cd4_dB,C8,3.99,1.2405,101,0.993,0.835,0.64,0.96
+GSE137594|CD19 B|all (diagnosis as covariate),dir_rate,matched,6.75,0.1649,64,0.769,0.436,1.04,1.56
+GSE137594|CD19 B|all (diagnosis as covariate),spread,matched,5.27,0.1649,64,0.558,0.289,1.33,2.0
+GSE137594|CD19 B|all (diagnosis as covariate),spread_prc2,matched,5.58,0.1649,64,0.606,0.318,1.26,1.89
+GSE87640|CD14 monocytes|all (IBD as covariate),dD,G1,9.08,0.116,48,0.856,0.523,0.93,1.39
+GSE87640|CD14 monocytes|all (IBD as covariate),dBc,G2/G3,7.06,0.116,48,0.652,0.348,1.19,1.79
+GSE87640|CD14 monocytes|all (IBD as covariate),ds2,G2,8.74,0.116,48,0.829,0.492,0.96,1.44
+GSE87640|CD14 monocytes|all (IBD as covariate),dI,E1/E3,8.46,0.116,48,0.805,0.468,0.99,1.49
+GSE87640|CD14 monocytes|all (IBD as covariate),hannum,C2,14.58,0.116,48,0.998,0.899,0.58,0.87
+GSE87640|CD14 monocytes|all (IBD as covariate),horvath,C2,9.56,0.116,48,0.89,0.565,0.88,1.32
+GSE87640|CD14 monocytes|all (IBD as covariate),prc2_esc,C3,10.25,0.116,48,0.927,0.624,0.82,1.23
+GSE87640|CD14 monocytes|all (IBD as covariate),biv_esc,C3,10.25,0.116,48,0.927,0.624,0.82,1.23
+GSE87640|CD14 monocytes|all (IBD as covariate),identity,C5,-4.67,0.116,48,0.343,0.179,1.8,2.7
+GSE87640|CD14 monocytes|all (IBD as covariate),tssa,C6,-6.27,0.116,48,0.551,0.286,1.34,2.01
+GSE87640|CD14 monocytes|all (IBD as covariate),enh,C6,-5.25,0.116,48,0.417,0.215,1.6,2.4
+GSE87640|CD14 monocytes|all (IBD as covariate),tx,C6,-8.78,0.116,48,0.833,0.496,0.96,1.44
+GSE87640|CD14 monocytes|all (IBD as covariate),zero_q,D2,5.96,0.116,48,0.51,0.263,1.41,2.12
+GSE87640|CD14 monocytes|all (IBD as covariate),Hi_lineage,E5,-2.29,0.0678,48,0.09,0.068,4.8,7.21
+GSE87640|CD14 monocytes|all (IBD as covariate),cd4_dB,C8,3.99,0.6363,48,0.875,0.546,0.9,1.35
+GSE87640|CD14 monocytes|controls only,dD,G1,9.08,0.0141,11,0.155,0.096,3.04,4.55
+GSE87640|CD14 monocytes|controls only,dBc,G2/G3,7.06,0.0141,11,0.113,0.077,3.9,5.86
+GSE87640|CD14 monocytes|controls only,ds2,G2,8.74,0.0141,11,0.147,0.092,3.15,4.73
+GSE87640|CD14 monocytes|controls only,dI,E1/E3,8.46,0.0141,11,0.141,0.09,3.26,4.89
+GSE87640|CD14 monocytes|controls only,hannum,C2,14.58,0.0141,11,0.322,0.17,1.89,2.84
+GSE87640|CD14 monocytes|controls only,horvath,C2,9.56,0.0141,11,0.166,0.101,2.88,4.33
+GSE87640|CD14 monocytes|controls only,prc2_esc,C3,10.25,0.0141,11,0.184,0.109,2.69,4.03
+GSE87640|CD14 monocytes|controls only,biv_esc,C3,10.25,0.0141,11,0.184,0.109,2.69,4.03
+GSE87640|CD14 monocytes|controls only,identity,C5,-4.67,0.0141,11,0.077,0.062,5.9,8.85
+GSE87640|CD14 monocytes|controls only,tssa,C6,-6.27,0.0141,11,0.099,0.072,4.4,6.59
+GSE87640|CD14 monocytes|controls only,enh,C6,-5.25,0.0141,11,0.084,0.065,5.25,7.88
+GSE87640|CD14 monocytes|controls only,tx,C6,-8.78,0.0141,11,0.148,0.093,3.14,4.71
+GSE87640|CD14 monocytes|controls only,zero_q,D2,5.96,0.0141,11,0.094,0.07,4.63,6.94
+GSE87640|CD14 monocytes|controls only,Hi_lineage,E5,-2.29,0.0082,11,0.054,0.052,15.74,23.62
+GSE87640|CD14 monocytes|controls only,cd4_dB,C8,3.99,0.0772,11,0.161,0.099,2.95,4.42
+GSE87640|CD4 T|all (IBD as covariate),dD,G1,9.08,0.1211,49,0.871,0.541,0.91,1.36
+GSE87640|CD4 T|all (IBD as covariate),dBc,G2/G3,7.06,0.1211,49,0.672,0.361,1.17,1.75
+GSE87640|CD4 T|all (IBD as covariate),ds2,G2,8.74,0.1211,49,0.845,0.51,0.94,1.41
+GSE87640|CD4 T|all (IBD as covariate),dI,E1/E3,8.46,0.1211,49,0.822,0.485,0.97,1.46
+GSE87640|CD4 T|all (IBD as covariate),hannum,C2,14.58,0.1211,49,0.999,0.912,0.56,0.85
+GSE87640|CD4 T|all (IBD as covariate),horvath,C2,9.56,0.1211,49,0.902,0.583,0.86,1.29
+GSE87640|CD4 T|all (IBD as covariate),prc2_esc,C3,10.25,0.1211,49,0.937,0.643,0.8,1.2
+GSE87640|CD4 T|all (IBD as covariate),biv_esc,C3,10.25,0.1211,49,0.937,0.643,0.8,1.2
+GSE87640|CD4 T|all (IBD as covariate),identity,C5,-4.67,0.1211,49,0.356,0.185,1.76,2.64
+GSE87640|CD4 T|all (IBD as covariate),tssa,C6,-6.27,0.1211,49,0.57,0.296,1.31,1.97
+GSE87640|CD4 T|all (IBD as covariate),enh,C6,-5.25,0.1211,49,0.432,0.222,1.57,2.35
+GSE87640|CD4 T|all (IBD as covariate),tx,C6,-8.78,0.1211,49,0.849,0.513,0.94,1.41
+GSE87640|CD4 T|all (IBD as covariate),zero_q,D2,5.96,0.1211,49,0.528,0.273,1.38,2.07
+GSE87640|CD4 T|all (IBD as covariate),Hi_lineage,E5,-2.29,0.0708,49,0.092,0.068,4.7,7.05
+GSE87640|CD4 T|all (IBD as covariate),cd4_dB,C8,3.99,0.6646,49,0.889,0.564,0.88,1.32
+GSE87640|CD4 T|controls only,dD,G1,9.08,0.0178,12,0.188,0.11,2.64,3.96
+GSE87640|CD4 T|controls only,dBc,G2/G3,7.06,0.0178,12,0.133,0.086,3.4,5.1
+GSE87640|CD4 T|controls only,ds2,G2,8.74,0.0178,12,0.178,0.106,2.74,4.12
+GSE87640|CD4 T|controls only,dI,E1/E3,8.46,0.0178,12,0.17,0.102,2.83,4.25
+GSE87640|CD4 T|controls only,hannum,C2,14.58,0.0178,12,0.403,0.209,1.64,2.47
+GSE87640|CD4 T|controls only,horvath,C2,9.56,0.0178,12,0.203,0.117,2.51,3.76
+GSE87640|CD4 T|controls only,prc2_esc,C3,10.25,0.0178,12,0.227,0.127,2.34,3.51
+GSE87640|CD4 T|controls only,biv_esc,C3,10.25,0.0178,12,0.227,0.127,2.34,3.51
+GSE87640|CD4 T|controls only,identity,C5,-4.67,0.0178,12,0.086,0.066,5.14,7.7
+GSE87640|CD4 T|controls only,tssa,C6,-6.27,0.0178,12,0.115,0.078,3.82,5.74
+GSE87640|CD4 T|controls only,enh,C6,-5.25,0.0178,12,0.095,0.07,4.57,6.85
+GSE87640|CD4 T|controls only,tx,C6,-8.78,0.0178,12,0.179,0.106,2.73,4.1
+GSE87640|CD4 T|controls only,zero_q,D2,5.96,0.0178,12,0.108,0.076,4.02,6.04
+GSE87640|CD4 T|controls only,Hi_lineage,E5,-2.29,0.0104,12,0.055,0.052,13.7,20.54
+GSE87640|CD4 T|controls only,cd4_dB,C8,3.99,0.0977,12,0.197,0.114,2.57,3.85
+GSE87640|CD8 T|all (IBD as covariate),dD,G1,9.08,0.1101,46,0.837,0.501,0.95,1.43
+GSE87640|CD8 T|all (IBD as covariate),dBc,G2/G3,7.06,0.1101,46,0.629,0.332,1.22,1.84
+GSE87640|CD8 T|all (IBD as covariate),ds2,G2,8.74,0.1101,46,0.809,0.472,0.99,1.48
+GSE87640|CD8 T|all (IBD as covariate),dI,E1/E3,8.46,0.1101,46,0.783,0.448,1.02,1.53
+GSE87640|CD8 T|all (IBD as covariate),hannum,C2,14.58,0.1101,46,0.997,0.883,0.59,0.89
+GSE87640|CD8 T|all (IBD as covariate),horvath,C2,9.56,0.1101,46,0.872,0.542,0.9,1.36
+GSE87640|CD8 T|all (IBD as covariate),prc2_esc,C3,10.25,0.1101,46,0.913,0.601,0.84,1.27
+GSE87640|CD8 T|all (IBD as covariate),biv_esc,C3,10.25,0.1101,46,0.913,0.601,0.84,1.27
+GSE87640|CD8 T|all (IBD as covariate),identity,C5,-4.67,0.1101,46,0.328,0.172,1.85,2.78
+GSE87640|CD8 T|all (IBD as covariate),tssa,C6,-6.27,0.1101,46,0.529,0.273,1.38,2.07
+GSE87640|CD8 T|all (IBD as covariate),enh,C6,-5.25,0.1101,46,0.398,0.206,1.65,2.47
+GSE87640|CD8 T|all (IBD as covariate),tx,C6,-8.78,0.1101,46,0.812,0.475,0.98,1.48
+GSE87640|CD8 T|all (IBD as covariate),zero_q,D2,5.96,0.1101,46,0.489,0.251,1.45,2.18
+GSE87640|CD8 T|all (IBD as covariate),Hi_lineage,E5,-2.29,0.0643,46,0.088,0.067,4.94,7.41
+GSE87640|CD8 T|all (IBD as covariate),cd4_dB,C8,3.99,0.6038,46,0.857,0.524,0.92,1.39
+GSE87640|CD8 T|controls only,dD,G1,9.08,0.012,10,0.134,0.087,3.39,5.08
+GSE87640|CD8 T|controls only,dBc,G2/G3,7.06,0.012,10,0.101,0.072,4.36,6.54
+GSE87640|CD8 T|controls only,ds2,G2,8.74,0.012,10,0.128,0.084,3.52,5.28
+GSE87640|CD8 T|controls only,dI,E1/E3,8.46,0.012,10,0.123,0.082,3.64,5.46
+GSE87640|CD8 T|controls only,hannum,C2,14.58,0.012,10,0.27,0.147,2.11,3.17
+GSE87640|CD8 T|controls only,horvath,C2,9.56,0.012,10,0.144,0.091,3.22,4.83
+GSE87640|CD8 T|controls only,prc2_esc,C3,10.25,0.012,10,0.158,0.097,3.0,4.5
+GSE87640|CD8 T|controls only,biv_esc,C3,10.25,0.012,10,0.158,0.097,3.0,4.5
+GSE87640|CD8 T|controls only,identity,C5,-4.67,0.012,10,0.072,0.06,6.59,9.88
+GSE87640|CD8 T|controls only,tssa,C6,-6.27,0.012,10,0.09,0.068,4.91,7.36
+GSE87640|CD8 T|controls only,enh,C6,-5.25,0.012,10,0.078,0.062,5.86,8.79
+GSE87640|CD8 T|controls only,tx,C6,-8.78,0.012,10,0.129,0.085,3.5,5.26
+GSE87640|CD8 T|controls only,zero_q,D2,5.96,0.012,10,0.086,0.066,5.16,7.74
+GSE87640|CD8 T|controls only,Hi_lineage,E5,-2.29,0.007,10,0.053,0.051,17.58,26.36
+GSE87640|CD8 T|controls only,cd4_dB,C8,3.99,0.0657,10,0.14,0.089,3.29,4.94
+GSE79237|naive CD4 T|healthy,dD,G1,9.08,0.1437,56,0.922,0.615,0.83,1.24
+GSE79237|naive CD4 T|healthy,dBc,G2/G3,7.06,0.1437,56,0.748,0.417,1.07,1.6
+GSE79237|naive CD4 T|healthy,ds2,G2,8.74,0.1437,56,0.902,0.582,0.86,1.29
+GSE79237|naive CD4 T|healthy,dI,E1/E3,8.46,0.1437,56,0.882,0.555,0.89,1.34
+GSE79237|naive CD4 T|healthy,hannum,C2,14.58,0.1437,56,1.0,0.951,0.52,0.77
+GSE79237|naive CD4 T|healthy,horvath,C2,9.56,0.1437,56,0.945,0.66,0.79,1.18
+GSE79237|naive CD4 T|healthy,prc2_esc,C3,10.25,0.1437,56,0.968,0.72,0.73,1.1
+GSE79237|naive CD4 T|healthy,biv_esc,C3,10.25,0.1437,56,0.968,0.72,0.73,1.1
+GSE79237|naive CD4 T|healthy,identity,C5,-4.67,0.1437,56,0.412,0.212,1.61,2.42
+GSE79237|naive CD4 T|healthy,tssa,C6,-6.27,0.1437,56,0.645,0.343,1.2,1.8
+GSE79237|naive CD4 T|healthy,enh,C6,-5.25,0.1437,56,0.497,0.256,1.43,2.15
+GSE79237|naive CD4 T|healthy,tx,C6,-8.78,0.1437,56,0.904,0.586,0.86,1.29
+GSE79237|naive CD4 T|healthy,zero_q,D2,5.96,0.1437,56,0.602,0.315,1.26,1.9
+GSE79237|naive CD4 T|healthy,Hi_lineage,E5,-2.29,0.084,56,0.1,0.072,4.3,6.45
+GSE79237|naive CD4 T|healthy,cd4_dB,C8,3.99,0.7884,56,0.935,0.64,0.81,1.21
+GSE79237|naive CD4 T|healthy,dir_rate,matched,6.75,0.0056,16,0.075,0.061,6.05,9.08
+GSE79237|naive CD4 T|healthy,spread,matched,5.27,0.0056,16,0.065,0.057,7.75,11.63
+GSE79237|naive CD4 T|healthy,spread_prc2,matched,5.58,0.0056,16,0.067,0.058,7.32,10.98
+GSE59065|CD4 T|healthy (young vs old),dD,G1,9.08,0.9091,84,1.0,1.0,0.33,0.49
+GSE59065|CD4 T|healthy (young vs old),dBc,G2/G3,7.06,0.9091,84,1.0,0.993,0.42,0.63
+GSE59065|CD4 T|healthy (young vs old),ds2,G2,8.74,0.9091,84,1.0,1.0,0.34,0.51
+GSE59065|CD4 T|healthy (young vs old),dI,E1/E3,8.46,0.9091,84,1.0,1.0,0.35,0.53
+GSE59065|CD4 T|healthy (young vs old),hannum,C2,14.58,0.9091,84,1.0,1.0,0.2,0.31
+GSE59065|CD4 T|healthy (young vs old),horvath,C2,9.56,0.9091,84,1.0,1.0,0.31,0.47
+GSE59065|CD4 T|healthy (young vs old),prc2_esc,C3,10.25,0.9091,84,nan,1.0,0.29,0.44
+GSE59065|CD4 T|healthy (young vs old),biv_esc,C3,10.25,0.9091,84,nan,1.0,0.29,0.44
+GSE59065|CD4 T|healthy (young vs old),identity,C5,-4.67,0.9091,84,0.993,0.835,0.64,0.96
+GSE59065|CD4 T|healthy (young vs old),tssa,C6,-6.27,0.9091,84,1.0,0.976,0.47,0.71
+GSE59065|CD4 T|healthy (young vs old),enh,C6,-5.25,0.9091,84,0.999,0.909,0.57,0.85
+GSE59065|CD4 T|healthy (young vs old),tx,C6,-8.78,0.9091,84,1.0,1.0,0.34,0.51
+GSE59065|CD4 T|healthy (young vs old),zero_q,D2,5.96,0.9091,84,1.0,0.963,0.5,0.75
+GSE59065|CD4 T|healthy (young vs old),Hi_lineage,E5,-2.29,0.5315,84,0.378,0.196,1.7,2.55
+GSE59065|CD4 T|healthy (young vs old),cd4_dB,C8,3.99,4.9876,84,nan,1.0,0.32,0.48
+GSE59065|CD4 T|healthy (young vs old),dir_rate,matched,6.75,0.0118,50,0.111,0.077,3.9,5.84
+GSE59065|CD4 T|healthy (young vs old),spread,matched,5.27,0.0118,50,0.087,0.066,4.99,7.48
+GSE59065|CD4 T|healthy (young vs old),spread_prc2,matched,5.58,0.0118,50,0.091,0.068,4.71,7.07
+GSE59065|CD8 T|healthy (young vs old),dD,G1,9.08,0.9234,85,1.0,1.0,0.32,0.49
+GSE59065|CD8 T|healthy (young vs old),dBc,G2/G3,7.06,0.9234,85,1.0,0.994,0.42,0.63
+GSE59065|CD8 T|healthy (young vs old),ds2,G2,8.74,0.9234,85,1.0,1.0,0.34,0.51
+GSE59065|CD8 T|healthy (young vs old),dI,E1/E3,8.46,0.9234,85,1.0,1.0,0.35,0.52
+GSE59065|CD8 T|healthy (young vs old),hannum,C2,14.58,0.9234,85,1.0,1.0,0.2,0.3
+GSE59065|CD8 T|healthy (young vs old),horvath,C2,9.56,0.9234,85,nan,1.0,0.31,0.46
+GSE59065|CD8 T|healthy (young vs old),prc2_esc,C3,10.25,0.9234,85,nan,1.0,0.29,0.43
+GSE59065|CD8 T|healthy (young vs old),biv_esc,C3,10.25,0.9234,85,nan,1.0,0.29,0.43
+GSE59065|CD8 T|healthy (young vs old),identity,C5,-4.67,0.9234,85,0.993,0.84,0.63,0.95
+GSE59065|CD8 T|healthy (young vs old),tssa,C6,-6.27,0.9234,85,1.0,0.978,0.47,0.71
+GSE59065|CD8 T|healthy (young vs old),enh,C6,-5.25,0.9234,85,0.999,0.914,0.56,0.84
+GSE59065|CD8 T|healthy (young vs old),tx,C6,-8.78,0.9234,85,1.0,1.0,0.34,0.5
+GSE59065|CD8 T|healthy (young vs old),zero_q,D2,5.96,0.9234,85,1.0,0.965,0.5,0.74
+GSE59065|CD8 T|healthy (young vs old),Hi_lineage,E5,-2.29,0.5398,85,0.383,0.198,1.69,2.53
+GSE59065|CD8 T|healthy (young vs old),cd4_dB,C8,3.99,5.066,85,1.0,1.0,0.32,0.47
+GSE59065|CD8 T|healthy (young vs old),dir_rate,matched,6.75,0.0117,50,0.11,0.076,3.92,5.88
+GSE59065|CD8 T|healthy (young vs old),spread,matched,5.27,0.0117,50,0.086,0.066,5.02,7.52
+GSE59065|CD8 T|healthy (young vs old),spread_prc2,matched,5.58,0.0117,50,0.091,0.068,4.74,7.11
+GSE252045|cd8 (all subsets)|healthy,dD,G1,9.08,0.0088,8,0.102,0.073,4.43,6.64
+GSE252045|cd8 (all subsets)|healthy,dBc,G2/G3,7.06,0.0088,8,0.081,0.064,5.69,8.54
+GSE252045|cd8 (all subsets)|healthy,ds2,G2,8.74,0.0088,8,0.098,0.071,4.6,6.9
+GSE252045|cd8 (all subsets)|healthy,dI,E1/E3,8.46,0.0088,8,0.095,0.07,4.75,7.13
+GSE252045|cd8 (all subsets)|healthy,hannum,C2,14.58,0.0088,8,0.185,0.11,2.76,4.14
+GSE252045|cd8 (all subsets)|healthy,horvath,C2,9.56,0.0088,8,0.108,0.075,4.2,6.31
+GSE252045|cd8 (all subsets)|healthy,prc2_esc,C3,10.25,0.0088,8,0.116,0.079,3.92,5.88
+GSE252045|cd8 (all subsets)|healthy,biv_esc,C3,10.25,0.0088,8,0.116,0.079,3.92,5.88
+GSE252045|cd8 (all subsets)|healthy,identity,C5,-4.67,0.0088,8,0.064,0.056,8.61,12.91
+GSE252045|cd8 (all subsets)|healthy,tssa,C6,-6.27,0.0088,8,0.075,0.061,6.41,9.62
+GSE252045|cd8 (all subsets)|healthy,enh,C6,-5.25,0.0088,8,0.067,0.058,7.66,11.48
+GSE252045|cd8 (all subsets)|healthy,tx,C6,-8.78,0.0088,8,0.099,0.071,4.58,6.87
+GSE252045|cd8 (all subsets)|healthy,zero_q,D2,5.96,0.0088,8,0.072,0.06,6.74,10.12
+GSE252045|cd8 (all subsets)|healthy,Hi_lineage,E5,-2.29,0.0051,8,0.052,0.051,22.96,34.44
+GSE252045|cd8 (all subsets)|healthy,cd4_dB,C8,3.99,0.048,8,0.105,0.074,4.3,6.45
+GSE252045|cd4 (all subsets)|healthy,dD,G1,9.08,0.037,9,0.296,0.159,2.01,3.02
+GSE252045|cd4 (all subsets)|healthy,dBc,G2/G3,7.06,0.037,9,0.199,0.115,2.59,3.88
+GSE252045|cd4 (all subsets)|healthy,ds2,G2,8.74,0.037,9,0.278,0.151,2.09,3.13
+GSE252045|cd4 (all subsets)|healthy,dI,E1/E3,8.46,0.037,9,0.264,0.144,2.16,3.24
+GSE252045|cd4 (all subsets)|healthy,hannum,C2,14.58,0.037,9,0.616,0.33,1.25,1.88
+GSE252045|cd4 (all subsets)|healthy,horvath,C2,9.56,0.037,9,0.321,0.171,1.91,2.87
+GSE252045|cd4 (all subsets)|healthy,prc2_esc,C3,10.25,0.037,9,0.36,0.189,1.78,2.67
+GSE252045|cd4 (all subsets)|healthy,biv_esc,C3,10.25,0.037,9,0.36,0.189,1.78,2.67
+GSE252045|cd4 (all subsets)|healthy,identity,C5,-4.67,0.037,9,0.114,0.078,3.91,5.87
+GSE252045|cd4 (all subsets)|healthy,tssa,C6,-6.27,0.037,9,0.167,0.101,2.91,4.37
+GSE252045|cd4 (all subsets)|healthy,enh,C6,-5.25,0.037,9,0.132,0.086,3.48,5.22
+GSE252045|cd4 (all subsets)|healthy,tx,C6,-8.78,0.037,9,0.28,0.152,2.08,3.12
+GSE252045|cd4 (all subsets)|healthy,zero_q,D2,5.96,0.037,9,0.156,0.096,3.06,4.6
+GSE252045|cd4 (all subsets)|healthy,Hi_lineage,E5,-2.29,0.0216,9,0.059,0.054,10.43,15.65
+GSE252045|cd4 (all subsets)|healthy,cd4_dB,C8,3.99,0.203,9,0.31,0.166,1.95,2.93
+GSE252045|b_cell (all subsets)|healthy,dD,G1,9.08,0.037,9,0.296,0.159,2.01,3.02
+GSE252045|b_cell (all subsets)|healthy,dBc,G2/G3,7.06,0.037,9,0.199,0.115,2.59,3.88
+GSE252045|b_cell (all subsets)|healthy,ds2,G2,8.74,0.037,9,0.278,0.151,2.09,3.13
+GSE252045|b_cell (all subsets)|healthy,dI,E1/E3,8.46,0.037,9,0.264,0.144,2.16,3.24
+GSE252045|b_cell (all subsets)|healthy,hannum,C2,14.58,0.037,9,0.616,0.33,1.25,1.88
+GSE252045|b_cell (all subsets)|healthy,horvath,C2,9.56,0.037,9,0.321,0.171,1.91,2.87
+GSE252045|b_cell (all subsets)|healthy,prc2_esc,C3,10.25,0.037,9,0.36,0.189,1.78,2.67
+GSE252045|b_cell (all subsets)|healthy,biv_esc,C3,10.25,0.037,9,0.36,0.189,1.78,2.67
+GSE252045|b_cell (all subsets)|healthy,identity,C5,-4.67,0.037,9,0.114,0.078,3.91,5.87
+GSE252045|b_cell (all subsets)|healthy,tssa,C6,-6.27,0.037,9,0.167,0.101,2.91,4.37
+GSE252045|b_cell (all subsets)|healthy,enh,C6,-5.25,0.037,9,0.132,0.086,3.48,5.22
+GSE252045|b_cell (all subsets)|healthy,tx,C6,-8.78,0.037,9,0.28,0.152,2.08,3.12
+GSE252045|b_cell (all subsets)|healthy,zero_q,D2,5.96,0.037,9,0.156,0.096,3.06,4.6
+GSE252045|b_cell (all subsets)|healthy,Hi_lineage,E5,-2.29,0.0216,9,0.059,0.054,10.43,15.65
+GSE252045|b_cell (all subsets)|healthy,cd4_dB,C8,3.99,0.203,9,0.31,0.166,1.95,2.93
+GSE252045|nk_cell (all subsets)|healthy,dD,G1,9.08,0.037,9,0.296,0.159,2.01,3.02
+GSE252045|nk_cell (all subsets)|healthy,dBc,G2/G3,7.06,0.037,9,0.199,0.115,2.59,3.88
+GSE252045|nk_cell (all subsets)|healthy,ds2,G2,8.74,0.037,9,0.278,0.151,2.09,3.13
+GSE252045|nk_cell (all subsets)|healthy,dI,E1/E3,8.46,0.037,9,0.264,0.144,2.16,3.24
+GSE252045|nk_cell (all subsets)|healthy,hannum,C2,14.58,0.037,9,0.616,0.33,1.25,1.88
+GSE252045|nk_cell (all subsets)|healthy,horvath,C2,9.56,0.037,9,0.321,0.171,1.91,2.87
+GSE252045|nk_cell (all subsets)|healthy,prc2_esc,C3,10.25,0.037,9,0.36,0.189,1.78,2.67
+GSE252045|nk_cell (all subsets)|healthy,biv_esc,C3,10.25,0.037,9,0.36,0.189,1.78,2.67
+GSE252045|nk_cell (all subsets)|healthy,identity,C5,-4.67,0.037,9,0.114,0.078,3.91,5.87
+GSE252045|nk_cell (all subsets)|healthy,tssa,C6,-6.27,0.037,9,0.167,0.101,2.91,4.37
+GSE252045|nk_cell (all subsets)|healthy,enh,C6,-5.25,0.037,9,0.132,0.086,3.48,5.22
+GSE252045|nk_cell (all subsets)|healthy,tx,C6,-8.78,0.037,9,0.28,0.152,2.08,3.12
+GSE252045|nk_cell (all subsets)|healthy,zero_q,D2,5.96,0.037,9,0.156,0.096,3.06,4.6
+GSE252045|nk_cell (all subsets)|healthy,Hi_lineage,E5,-2.29,0.0216,9,0.059,0.054,10.43,15.65
+GSE252045|nk_cell (all subsets)|healthy,cd4_dB,C8,3.99,0.203,9,0.31,0.166,1.95,2.93
+GSE252045|monocyte (all subsets)|healthy,dD,G1,9.08,0.0303,8,0.231,0.13,2.38,3.57
+GSE252045|monocyte (all subsets)|healthy,dBc,G2/G3,7.06,0.0303,8,0.159,0.098,3.06,4.59
+GSE252045|monocyte (all subsets)|healthy,ds2,G2,8.74,0.0303,8,0.218,0.124,2.47,3.71
+GSE252045|monocyte (all subsets)|healthy,dI,E1/E3,8.46,0.0303,8,0.207,0.12,2.55,3.83
+GSE252045|monocyte (all subsets)|healthy,hannum,C2,14.58,0.0303,8,0.488,0.257,1.48,2.22
+GSE252045|monocyte (all subsets)|healthy,horvath,C2,9.56,0.0303,8,0.251,0.139,2.26,3.39
+GSE252045|monocyte (all subsets)|healthy,prc2_esc,C3,10.25,0.0303,8,0.28,0.153,2.11,3.16
+GSE252045|monocyte (all subsets)|healthy,biv_esc,C3,10.25,0.0303,8,0.28,0.153,2.11,3.16
+GSE252045|monocyte (all subsets)|healthy,identity,C5,-4.67,0.0303,8,0.098,0.071,4.63,6.94
+GSE252045|monocyte (all subsets)|healthy,tssa,C6,-6.27,0.0303,8,0.136,0.088,3.45,5.17
+GSE252045|monocyte (all subsets)|healthy,enh,C6,-5.25,0.0303,8,0.11,0.077,4.12,6.17
+GSE252045|monocyte (all subsets)|healthy,tx,C6,-8.78,0.0303,8,0.219,0.125,2.46,3.69
+GSE252045|monocyte (all subsets)|healthy,zero_q,D2,5.96,0.0303,8,0.128,0.084,3.63,5.44
+GSE252045|monocyte (all subsets)|healthy,Hi_lineage,E5,-2.29,0.0177,8,0.057,0.053,12.34,18.51
+GSE252045|monocyte (all subsets)|healthy,cd4_dB,C8,3.99,0.1662,8,0.242,0.135,2.31,3.47
+GSE279509|NeuN+ neurons|all,dD,G1,9.08,0.5832,150,1.0,0.996,0.41,0.61
+GSE279509|NeuN+ neurons|all,dBc,G2/G3,7.06,0.5832,150,1.0,0.946,0.52,0.78
+GSE279509|NeuN+ neurons|all,ds2,G2,8.74,0.5832,150,1.0,0.993,0.42,0.63
+GSE279509|NeuN+ neurons|all,dI,E1/E3,8.46,0.5832,150,1.0,0.99,0.44,0.65
+GSE279509|NeuN+ neurons|all,hannum,C2,14.58,0.5832,150,nan,1.0,0.25,0.38
+GSE279509|NeuN+ neurons|all,horvath,C2,9.56,0.5832,150,1.0,0.998,0.39,0.58
+GSE279509|NeuN+ neurons|all,prc2_esc,C3,10.25,0.5832,150,1.0,0.999,0.36,0.54
+GSE279509|NeuN+ neurons|all,biv_esc,C3,10.25,0.5832,150,1.0,0.999,0.36,0.54
+GSE279509|NeuN+ neurons|all,identity,C5,-4.67,0.5832,150,0.943,0.656,0.79,1.19
+GSE279509|NeuN+ neurons|all,tssa,C6,-6.27,0.5832,150,0.997,0.887,0.59,0.88
+GSE279509|NeuN+ neurons|all,enh,C6,-5.25,0.5832,150,0.978,0.757,0.7,1.06
+GSE279509|NeuN+ neurons|all,tx,C6,-8.78,0.5832,150,1.0,0.993,0.42,0.63
+GSE279509|NeuN+ neurons|all,zero_q,D2,5.96,0.5832,150,0.995,0.854,0.62,0.93
+GSE279509|NeuN+ neurons|all,Hi_lineage,E5,-2.29,0.3409,150,0.264,0.144,2.11,3.16
+GSE279509|NeuN+ neurons|all,cd4_dB,C8,3.99,3.1993,150,1.0,0.997,0.4,0.59
+GSE279509|NeuN+ neurons|all,dir_rate,matched,6.75,0.4327,111,0.993,0.835,0.64,0.96
+GSE279509|NeuN+ neurons|all,spread,matched,5.27,0.4327,111,0.93,0.629,0.82,1.22
+GSE279509|NeuN+ neurons|all,spread_prc2,matched,5.58,0.4327,111,0.953,0.679,0.77,1.16
+GSE279509|SOX10+ oligodendrocyte lineage|all,dD,G1,9.08,0.5449,138,1.0,0.993,0.42,0.63
+GSE279509|SOX10+ oligodendrocyte lineage|all,dBc,G2/G3,7.06,0.5449,138,0.999,0.932,0.54,0.81
+GSE279509|SOX10+ oligodendrocyte lineage|all,ds2,G2,8.74,0.5449,138,1.0,0.99,0.44,0.66
+GSE279509|SOX10+ oligodendrocyte lineage|all,dI,E1/E3,8.46,0.5449,138,1.0,0.985,0.45,0.68
+GSE279509|SOX10+ oligodendrocyte lineage|all,hannum,C2,14.58,0.5449,138,1.0,1.0,0.26,0.39
+GSE279509|SOX10+ oligodendrocyte lineage|all,horvath,C2,9.56,0.5449,138,1.0,0.997,0.4,0.6
+GSE279509|SOX10+ oligodendrocyte lineage|all,prc2_esc,C3,10.25,0.5449,138,1.0,0.999,0.37,0.56
+GSE279509|SOX10+ oligodendrocyte lineage|all,biv_esc,C3,10.25,0.5449,138,1.0,0.999,0.37,0.56
+GSE279509|SOX10+ oligodendrocyte lineage|all,identity,C5,-4.67,0.5449,138,0.928,0.626,0.82,1.23
+GSE279509|SOX10+ oligodendrocyte lineage|all,tssa,C6,-6.27,0.5449,138,0.996,0.865,0.61,0.91
+GSE279509|SOX10+ oligodendrocyte lineage|all,enh,C6,-5.25,0.5449,138,0.97,0.727,0.73,1.09
+GSE279509|SOX10+ oligodendrocyte lineage|all,tx,C6,-8.78,0.5449,138,1.0,0.99,0.44,0.65
+GSE279509|SOX10+ oligodendrocyte lineage|all,zero_q,D2,5.96,0.5449,138,0.992,0.829,0.64,0.96
+GSE279509|SOX10+ oligodendrocyte lineage|all,Hi_lineage,E5,-2.29,0.3186,138,0.25,0.137,2.18,3.27
+GSE279509|SOX10+ oligodendrocyte lineage|all,cd4_dB,C8,3.99,2.9896,138,1.0,0.995,0.41,0.61
+GSE279509|SOX10+ oligodendrocyte lineage|all,dir_rate,matched,6.75,0.3807,99,0.985,0.785,0.68,1.02
+GSE279509|SOX10+ oligodendrocyte lineage|all,spread,matched,5.27,0.3807,99,0.896,0.574,0.87,1.31
+GSE279509|SOX10+ oligodendrocyte lineage|all,spread_prc2,matched,5.58,0.3807,99,0.926,0.622,0.82,1.23
+GSE279509|IRF8+ microglia|all,dD,G1,9.08,0.0957,12,0.693,0.378,1.14,1.71
+GSE279509|IRF8+ microglia|all,dBc,G2/G3,7.06,0.0957,12,0.485,0.25,1.47,2.2
+GSE279509|IRF8+ microglia|all,ds2,G2,8.74,0.0957,12,0.66,0.355,1.18,1.78
+GSE279509|IRF8+ microglia|all,dI,E1/E3,8.46,0.0957,12,0.632,0.337,1.22,1.83
+GSE279509|IRF8+ microglia|all,hannum,C2,14.58,0.0957,12,0.975,0.75,0.71,1.06
+GSE279509|IRF8+ microglia|all,horvath,C2,9.56,0.0957,12,0.736,0.411,1.08,1.62
+GSE279509|IRF8+ microglia|all,prc2_esc,C3,10.25,0.0957,12,0.793,0.46,1.01,1.51
+GSE279509|IRF8+ microglia|all,biv_esc,C3,10.25,0.0957,12,0.793,0.46,1.01,1.51
+GSE279509|IRF8+ microglia|all,identity,C5,-4.67,0.0957,12,0.247,0.136,2.22,3.32
+GSE279509|IRF8+ microglia|all,tssa,C6,-6.27,0.0957,12,0.401,0.208,1.65,2.48
+GSE279509|IRF8+ microglia|all,enh,C6,-5.25,0.0957,12,0.299,0.16,1.97,2.96
+GSE279509|IRF8+ microglia|all,tx,C6,-8.78,0.0957,12,0.664,0.358,1.18,1.77
+GSE279509|IRF8+ microglia|all,zero_q,D2,5.96,0.0957,12,0.369,0.192,1.74,2.6
+GSE279509|IRF8+ microglia|all,Hi_lineage,E5,-2.29,0.056,12,0.077,0.062,5.91,8.86
+GSE279509|IRF8+ microglia|all,cd4_dB,C8,3.99,0.5251,12,0.717,0.397,1.11,1.66
+GSE234520|NeuN+ neurons|all,dD,G1,9.08,0.031,20,0.324,0.171,1.87,2.8
+GSE234520|NeuN+ neurons|all,dBc,G2/G3,7.06,0.031,20,0.215,0.122,2.4,3.6
+GSE234520|NeuN+ neurons|all,ds2,G2,8.74,0.031,20,0.304,0.161,1.94,2.91
+GSE234520|NeuN+ neurons|all,dI,E1/E3,8.46,0.031,20,0.288,0.154,2.01,3.01
+GSE234520|NeuN+ neurons|all,hannum,C2,14.58,0.031,20,0.673,0.363,1.16,1.75
+GSE234520|NeuN+ neurons|all,horvath,C2,9.56,0.031,20,0.353,0.184,1.77,2.66
+GSE234520|NeuN+ neurons|all,prc2_esc,C3,10.25,0.031,20,0.396,0.205,1.65,2.48
+GSE234520|NeuN+ neurons|all,biv_esc,C3,10.25,0.031,20,0.396,0.205,1.65,2.48
+GSE234520|NeuN+ neurons|all,identity,C5,-4.67,0.031,20,0.121,0.081,3.63,5.45
+GSE234520|NeuN+ neurons|all,tssa,C6,-6.27,0.031,20,0.18,0.106,2.71,4.06
+GSE234520|NeuN+ neurons|all,enh,C6,-5.25,0.031,20,0.14,0.089,3.23,4.85
+GSE234520|NeuN+ neurons|all,tx,C6,-8.78,0.031,20,0.306,0.163,1.93,2.9
+GSE234520|NeuN+ neurons|all,zero_q,D2,5.96,0.031,20,0.167,0.101,2.85,4.27
+GSE234520|NeuN+ neurons|all,Hi_lineage,E5,-2.29,0.0181,20,0.06,0.054,9.69,14.53
+GSE234520|NeuN+ neurons|all,cd4_dB,C8,3.99,0.1698,20,0.34,0.178,1.82,2.72
+GSE234520|NeuN+ neurons|all,dir_rate,matched,6.75,0.0939,23,0.501,0.258,1.43,2.14
+GSE234520|NeuN+ neurons|all,spread,matched,5.27,0.0939,23,0.335,0.176,1.83,2.74
+GSE234520|NeuN+ neurons|all,spread_prc2,matched,5.58,0.0939,23,0.368,0.191,1.73,2.59
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),dD,G1,9.08,0.135,70,0.908,0.592,0.85,1.28
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),dBc,G2/G3,7.06,0.135,70,0.725,0.399,1.1,1.64
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),ds2,G2,8.74,0.135,70,0.886,0.56,0.89,1.33
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),dI,E1/E3,8.46,0.135,70,0.865,0.533,0.91,1.37
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),hannum,C2,14.58,0.135,70,1.0,0.941,0.53,0.8
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),horvath,C2,9.56,0.135,70,0.933,0.636,0.81,1.21
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),prc2_esc,C3,10.25,0.135,70,0.96,0.697,0.75,1.13
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),biv_esc,C3,10.25,0.135,70,0.96,0.697,0.75,1.13
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),identity,C5,-4.67,0.135,70,0.394,0.204,1.66,2.49
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),tssa,C6,-6.27,0.135,70,0.622,0.328,1.23,1.85
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),enh,C6,-5.25,0.135,70,0.477,0.245,1.47,2.21
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),tx,C6,-8.78,0.135,70,0.889,0.563,0.88,1.32
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),zero_q,D2,5.96,0.135,70,0.579,0.301,1.3,1.95
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),Hi_lineage,E5,-2.29,0.0789,70,0.097,0.071,4.42,6.63
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),cd4_dB,C8,3.99,0.7408,70,0.923,0.616,0.83,1.24
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),dir_rate,matched,6.75,0.0339,21,0.217,0.123,2.39,3.59
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),spread,matched,5.27,0.0339,21,0.15,0.094,3.06,4.59
+GSE112179|NeuN+ neurons|all (diagnosis as covariate),spread_prc2,matched,5.58,0.0339,21,0.163,0.099,2.89,4.34
+GSE112179|NeuN+ neurons|controls only,dD,G1,9.08,0.0212,19,0.236,0.131,2.27,3.4
+GSE112179|NeuN+ neurons|controls only,dBc,G2/G3,7.06,0.0212,19,0.161,0.098,2.92,4.38
+GSE112179|NeuN+ neurons|controls only,ds2,G2,8.74,0.0212,19,0.222,0.125,2.36,3.54
+GSE112179|NeuN+ neurons|controls only,dI,E1/E3,8.46,0.0212,19,0.211,0.12,2.44,3.65
+GSE112179|NeuN+ neurons|controls only,hannum,C2,14.58,0.0212,19,0.51,0.263,1.41,2.12
+GSE112179|NeuN+ neurons|controls only,horvath,C2,9.56,0.0212,19,0.256,0.14,2.16,3.23
+GSE112179|NeuN+ neurons|controls only,prc2_esc,C3,10.25,0.0212,19,0.287,0.154,2.01,3.02
+GSE112179|NeuN+ neurons|controls only,biv_esc,C3,10.25,0.0212,19,0.287,0.154,2.01,3.02
+GSE112179|NeuN+ neurons|controls only,identity,C5,-4.67,0.0212,19,0.098,0.071,4.41,6.62
+GSE112179|NeuN+ neurons|controls only,tssa,C6,-6.27,0.0212,19,0.137,0.088,3.29,4.93
+GSE112179|NeuN+ neurons|controls only,enh,C6,-5.25,0.0212,19,0.11,0.076,3.92,5.89
+GSE112179|NeuN+ neurons|controls only,tx,C6,-8.78,0.0212,19,0.223,0.126,2.35,3.52
+GSE112179|NeuN+ neurons|controls only,zero_q,D2,5.96,0.0212,19,0.128,0.084,3.46,5.19
+GSE112179|NeuN+ neurons|controls only,Hi_lineage,E5,-2.29,0.0124,19,0.057,0.053,11.77,17.65
+GSE112179|NeuN+ neurons|controls only,cd4_dB,C8,3.99,0.1161,19,0.247,0.136,2.2,3.31
+GSE98203|NeuN+ neurons|all (cohort as covariate),dD,G1,9.08,0.1748,72,0.963,0.704,0.75,1.12
+GSE98203|NeuN+ neurons|all (cohort as covariate),dBc,G2/G3,7.06,0.1748,72,0.829,0.492,0.96,1.44
+GSE98203|NeuN+ neurons|all (cohort as covariate),ds2,G2,8.74,0.1748,72,0.95,0.671,0.78,1.17
+GSE98203|NeuN+ neurons|all (cohort as covariate),dI,E1/E3,8.46,0.1748,72,0.937,0.642,0.8,1.21
+GSE98203|NeuN+ neurons|all (cohort as covariate),hannum,C2,14.58,0.1748,72,1.0,0.98,0.47,0.7
+GSE98203|NeuN+ neurons|all (cohort as covariate),horvath,C2,9.56,0.1748,72,0.976,0.748,0.71,1.07
+GSE98203|NeuN+ neurons|all (cohort as covariate),prc2_esc,C3,10.25,0.1748,72,0.988,0.804,0.66,0.99
+GSE98203|NeuN+ neurons|all (cohort as covariate),biv_esc,C3,10.25,0.1748,72,0.988,0.804,0.66,0.99
+GSE98203|NeuN+ neurons|all (cohort as covariate),identity,C5,-4.67,0.1748,72,0.486,0.25,1.46,2.18
+GSE98203|NeuN+ neurons|all (cohort as covariate),tssa,C6,-6.27,0.1748,72,0.734,0.406,1.08,1.63
+GSE98203|NeuN+ neurons|all (cohort as covariate),enh,C6,-5.25,0.1748,72,0.581,0.303,1.29,1.94
+GSE98203|NeuN+ neurons|all (cohort as covariate),tx,C6,-8.78,0.1748,72,0.951,0.675,0.77,1.16
+GSE98203|NeuN+ neurons|all (cohort as covariate),zero_q,D2,5.96,0.1748,72,0.69,0.374,1.14,1.71
+GSE98203|NeuN+ neurons|all (cohort as covariate),Hi_lineage,E5,-2.29,0.1022,72,0.111,0.077,3.88,5.82
+GSE98203|NeuN+ neurons|all (cohort as covariate),cd4_dB,C8,3.99,0.9588,72,0.971,0.728,0.73,1.09
+GSE98203|NeuN+ neurons|controls only,dD,G1,9.08,0.0474,19,0.457,0.235,1.52,2.27
+GSE98203|NeuN+ neurons|controls only,dBc,G2/G3,7.06,0.0474,19,0.302,0.161,1.95,2.92
+GSE98203|NeuN+ neurons|controls only,ds2,G2,8.74,0.0474,19,0.429,0.221,1.57,2.36
+GSE98203|NeuN+ neurons|controls only,dI,E1/E3,8.46,0.0474,19,0.407,0.21,1.63,2.44
+GSE98203|NeuN+ neurons|controls only,hannum,C2,14.58,0.0474,19,0.843,0.508,0.94,1.42
+GSE98203|NeuN+ neurons|controls only,horvath,C2,9.56,0.0474,19,0.495,0.255,1.44,2.16
+GSE98203|NeuN+ neurons|controls only,prc2_esc,C3,10.25,0.0474,19,0.551,0.286,1.34,2.01
+GSE98203|NeuN+ neurons|controls only,biv_esc,C3,10.25,0.0474,19,0.551,0.286,1.34,2.01
+GSE98203|NeuN+ neurons|controls only,identity,C5,-4.67,0.0474,19,0.159,0.097,2.95,4.42
+GSE98203|NeuN+ neurons|controls only,tssa,C6,-6.27,0.0474,19,0.249,0.137,2.2,3.29
+GSE98203|NeuN+ neurons|controls only,enh,C6,-5.25,0.0474,19,0.188,0.11,2.62,3.93
+GSE98203|NeuN+ neurons|controls only,tx,C6,-8.78,0.0474,19,0.433,0.223,1.57,2.35
+GSE98203|NeuN+ neurons|controls only,zero_q,D2,5.96,0.0474,19,0.229,0.128,2.31,3.46
+GSE98203|NeuN+ neurons|controls only,Hi_lineage,E5,-2.29,0.0277,19,0.065,0.057,7.86,11.79
+GSE98203|NeuN+ neurons|controls only,cd4_dB,C8,3.99,0.2603,19,0.478,0.246,1.47,2.21
+GSE41826|neuronal nuclei|all (diagnosis as covariate),dD,G1,9.08,0.1279,36,0.883,0.556,0.89,1.33
+GSE41826|neuronal nuclei|all (diagnosis as covariate),dBc,G2/G3,7.06,0.1279,36,0.687,0.372,1.14,1.72
+GSE41826|neuronal nuclei|all (diagnosis as covariate),ds2,G2,8.74,0.1279,36,0.858,0.524,0.92,1.39
+GSE41826|neuronal nuclei|all (diagnosis as covariate),dI,E1/E3,8.46,0.1279,36,0.835,0.499,0.95,1.43
+GSE41826|neuronal nuclei|all (diagnosis as covariate),hannum,C2,14.58,0.1279,36,0.999,0.921,0.55,0.83
+GSE41826|neuronal nuclei|all (diagnosis as covariate),horvath,C2,9.56,0.1279,36,0.912,0.599,0.85,1.27
+GSE41826|neuronal nuclei|all (diagnosis as covariate),prc2_esc,C3,10.25,0.1279,36,0.945,0.659,0.79,1.18
+GSE41826|neuronal nuclei|all (diagnosis as covariate),biv_esc,C3,10.25,0.1279,36,0.945,0.659,0.79,1.18
+GSE41826|neuronal nuclei|all (diagnosis as covariate),identity,C5,-4.67,0.1279,36,0.367,0.191,1.73,2.59
+GSE41826|neuronal nuclei|all (diagnosis as covariate),tssa,C6,-6.27,0.1279,36,0.585,0.305,1.29,1.93
+GSE41826|neuronal nuclei|all (diagnosis as covariate),enh,C6,-5.25,0.1279,36,0.445,0.229,1.54,2.31
+GSE41826|neuronal nuclei|all (diagnosis as covariate),tx,C6,-8.78,0.1279,36,0.861,0.528,0.92,1.38
+GSE41826|neuronal nuclei|all (diagnosis as covariate),zero_q,D2,5.96,0.1279,36,0.543,0.281,1.36,2.03
+GSE41826|neuronal nuclei|all (diagnosis as covariate),Hi_lineage,E5,-2.29,0.0748,36,0.093,0.069,4.61,6.92
+GSE41826|neuronal nuclei|all (diagnosis as covariate),cd4_dB,C8,3.99,0.7017,36,0.9,0.58,0.86,1.3
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),dD,G1,9.08,0.1279,36,0.883,0.556,0.89,1.33
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),dBc,G2/G3,7.06,0.1279,36,0.687,0.372,1.14,1.72
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),ds2,G2,8.74,0.1279,36,0.858,0.524,0.92,1.39
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),dI,E1/E3,8.46,0.1279,36,0.835,0.499,0.95,1.43
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),hannum,C2,14.58,0.1279,36,0.999,0.921,0.55,0.83
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),horvath,C2,9.56,0.1279,36,0.912,0.599,0.85,1.27
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),prc2_esc,C3,10.25,0.1279,36,0.945,0.659,0.79,1.18
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),biv_esc,C3,10.25,0.1279,36,0.945,0.659,0.79,1.18
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),identity,C5,-4.67,0.1279,36,0.367,0.191,1.73,2.59
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),tssa,C6,-6.27,0.1279,36,0.585,0.305,1.29,1.93
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),enh,C6,-5.25,0.1279,36,0.445,0.229,1.54,2.31
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),tx,C6,-8.78,0.1279,36,0.861,0.528,0.92,1.38
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),zero_q,D2,5.96,0.1279,36,0.543,0.281,1.36,2.03
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),Hi_lineage,E5,-2.29,0.0748,36,0.093,0.069,4.61,6.92
+GSE41826|non-neuronal nuclei (mixed glia)|all (diagnosis as covariate),cd4_dB,C8,3.99,0.7017,36,0.9,0.58,0.86,1.3
+GSE66351|neuronal nuclei|all (AD as covariate),dD,G1,9.08,0.017,23,0.203,0.116,2.5,3.74
+GSE66351|neuronal nuclei|all (AD as covariate),dBc,G2/G3,7.06,0.017,23,0.141,0.09,3.21,4.82
+GSE66351|neuronal nuclei|all (AD as covariate),ds2,G2,8.74,0.017,23,0.191,0.111,2.59,3.89
+GSE66351|neuronal nuclei|all (AD as covariate),dI,E1/E3,8.46,0.017,23,0.182,0.107,2.68,4.02
+GSE66351|neuronal nuclei|all (AD as covariate),hannum,C2,14.58,0.017,23,0.438,0.225,1.55,2.33
+GSE66351|neuronal nuclei|all (AD as covariate),horvath,C2,9.56,0.017,23,0.219,0.124,2.37,3.56
+GSE66351|neuronal nuclei|all (AD as covariate),prc2_esc,C3,10.25,0.017,23,0.245,0.135,2.21,3.32
+GSE66351|neuronal nuclei|all (AD as covariate),biv_esc,C3,10.25,0.017,23,0.245,0.135,2.21,3.32
+GSE66351|neuronal nuclei|all (AD as covariate),identity,C5,-4.67,0.017,23,0.089,0.067,4.85,7.28
+GSE66351|neuronal nuclei|all (AD as covariate),tssa,C6,-6.27,0.017,23,0.121,0.081,3.62,5.42
+GSE66351|neuronal nuclei|all (AD as covariate),enh,C6,-5.25,0.017,23,0.1,0.072,4.32,6.48
+GSE66351|neuronal nuclei|all (AD as covariate),tx,C6,-8.78,0.017,23,0.192,0.112,2.58,3.87
+GSE66351|neuronal nuclei|all (AD as covariate),zero_q,D2,5.96,0.017,23,0.114,0.078,3.8,5.71
+GSE66351|neuronal nuclei|all (AD as covariate),Hi_lineage,E5,-2.29,0.0099,23,0.055,0.052,12.95,19.42
+GSE66351|neuronal nuclei|all (AD as covariate),cd4_dB,C8,3.99,0.0931,23,0.212,0.12,2.43,3.64
+GSE66351|neuronal nuclei|all (AD as covariate),dir_rate,matched,6.75,0.0588,29,0.35,0.183,1.78,2.67
+GSE66351|neuronal nuclei|all (AD as covariate),spread,matched,5.27,0.0588,29,0.233,0.13,2.28,3.42
+GSE66351|neuronal nuclei|all (AD as covariate),spread_prc2,matched,5.58,0.0588,29,0.256,0.14,2.15,3.23
+GSE66351|neuronal nuclei|controls only,dD,G1,9.08,0.0033,8,0.07,0.059,7.2,10.8
+GSE66351|neuronal nuclei|controls only,dBc,G2/G3,7.06,0.0033,8,0.062,0.055,9.26,13.89
+GSE66351|neuronal nuclei|controls only,ds2,G2,8.74,0.0033,8,0.068,0.058,7.48,11.22
+GSE66351|neuronal nuclei|controls only,dI,E1/E3,8.46,0.0033,8,0.067,0.057,7.73,11.59
+GSE66351|neuronal nuclei|controls only,hannum,C2,14.58,0.0033,8,0.101,0.072,4.48,6.72
+GSE66351|neuronal nuclei|controls only,horvath,C2,9.56,0.0033,8,0.072,0.06,6.84,10.26
+GSE66351|neuronal nuclei|controls only,prc2_esc,C3,10.25,0.0033,8,0.075,0.061,6.38,9.57
+GSE66351|neuronal nuclei|controls only,biv_esc,C3,10.25,0.0033,8,0.075,0.061,6.38,9.57
+GSE66351|neuronal nuclei|controls only,identity,C5,-4.67,0.0033,8,0.055,0.052,14.0,20.99
+GSE66351|neuronal nuclei|controls only,tssa,C6,-6.27,0.0033,8,0.059,0.054,10.42,15.64
+GSE66351|neuronal nuclei|controls only,enh,C6,-5.25,0.0033,8,0.056,0.053,12.45,18.67
+GSE66351|neuronal nuclei|controls only,tx,C6,-8.78,0.0033,8,0.068,0.058,7.44,11.17
+GSE66351|neuronal nuclei|controls only,zero_q,D2,5.96,0.0033,8,0.058,0.054,10.97,16.45
+GSE66351|neuronal nuclei|controls only,Hi_lineage,E5,-2.29,0.0019,8,0.051,0.05,37.33,56.0
+GSE66351|neuronal nuclei|controls only,cd4_dB,C8,3.99,0.0182,8,0.071,0.059,6.99,10.49
+GSE66351|neuronal nuclei|controls only,dir_rate,matched,6.75,0.0303,14,0.186,0.109,2.65,3.97
+GSE66351|neuronal nuclei|controls only,spread,matched,5.27,0.0303,14,0.132,0.086,3.39,5.09
+GSE66351|neuronal nuclei|controls only,spread_prc2,matched,5.58,0.0303,14,0.142,0.09,3.2,4.8
+GSE66351|glial nuclei (mixed)|all (AD as covariate),dD,G1,9.08,0.017,23,0.203,0.116,2.5,3.74
+GSE66351|glial nuclei (mixed)|all (AD as covariate),dBc,G2/G3,7.06,0.017,23,0.141,0.09,3.21,4.82
+GSE66351|glial nuclei (mixed)|all (AD as covariate),ds2,G2,8.74,0.017,23,0.191,0.111,2.59,3.89
+GSE66351|glial nuclei (mixed)|all (AD as covariate),dI,E1/E3,8.46,0.017,23,0.182,0.107,2.68,4.02
+GSE66351|glial nuclei (mixed)|all (AD as covariate),hannum,C2,14.58,0.017,23,0.438,0.225,1.55,2.33
+GSE66351|glial nuclei (mixed)|all (AD as covariate),horvath,C2,9.56,0.017,23,0.219,0.124,2.37,3.56
+GSE66351|glial nuclei (mixed)|all (AD as covariate),prc2_esc,C3,10.25,0.017,23,0.245,0.135,2.21,3.32
+GSE66351|glial nuclei (mixed)|all (AD as covariate),biv_esc,C3,10.25,0.017,23,0.245,0.135,2.21,3.32
+GSE66351|glial nuclei (mixed)|all (AD as covariate),identity,C5,-4.67,0.017,23,0.089,0.067,4.85,7.28
+GSE66351|glial nuclei (mixed)|all (AD as covariate),tssa,C6,-6.27,0.017,23,0.121,0.081,3.62,5.42
+GSE66351|glial nuclei (mixed)|all (AD as covariate),enh,C6,-5.25,0.017,23,0.1,0.072,4.32,6.48
+GSE66351|glial nuclei (mixed)|all (AD as covariate),tx,C6,-8.78,0.017,23,0.192,0.112,2.58,3.87
+GSE66351|glial nuclei (mixed)|all (AD as covariate),zero_q,D2,5.96,0.017,23,0.114,0.078,3.8,5.71
+GSE66351|glial nuclei (mixed)|all (AD as covariate),Hi_lineage,E5,-2.29,0.0099,23,0.055,0.052,12.95,19.42
+GSE66351|glial nuclei (mixed)|all (AD as covariate),cd4_dB,C8,3.99,0.0931,23,0.212,0.12,2.43,3.64
+GSE66351|glial nuclei (mixed)|all (AD as covariate),dir_rate,matched,6.75,0.0588,29,0.35,0.183,1.78,2.67
+GSE66351|glial nuclei (mixed)|all (AD as covariate),spread,matched,5.27,0.0588,29,0.233,0.13,2.28,3.42
+GSE66351|glial nuclei (mixed)|all (AD as covariate),spread_prc2,matched,5.58,0.0588,29,0.256,0.14,2.15,3.23
+GSE66351|glial nuclei (mixed)|controls only,dD,G1,9.08,0.0033,8,0.07,0.059,7.2,10.8
+GSE66351|glial nuclei (mixed)|controls only,dBc,G2/G3,7.06,0.0033,8,0.062,0.055,9.26,13.89
+GSE66351|glial nuclei (mixed)|controls only,ds2,G2,8.74,0.0033,8,0.068,0.058,7.48,11.22
+GSE66351|glial nuclei (mixed)|controls only,dI,E1/E3,8.46,0.0033,8,0.067,0.057,7.73,11.59
+GSE66351|glial nuclei (mixed)|controls only,hannum,C2,14.58,0.0033,8,0.101,0.072,4.48,6.72
+GSE66351|glial nuclei (mixed)|controls only,horvath,C2,9.56,0.0033,8,0.072,0.06,6.84,10.26
+GSE66351|glial nuclei (mixed)|controls only,prc2_esc,C3,10.25,0.0033,8,0.075,0.061,6.38,9.57
+GSE66351|glial nuclei (mixed)|controls only,biv_esc,C3,10.25,0.0033,8,0.075,0.061,6.38,9.57
+GSE66351|glial nuclei (mixed)|controls only,identity,C5,-4.67,0.0033,8,0.055,0.052,14.0,20.99
+GSE66351|glial nuclei (mixed)|controls only,tssa,C6,-6.27,0.0033,8,0.059,0.054,10.42,15.64
+GSE66351|glial nuclei (mixed)|controls only,enh,C6,-5.25,0.0033,8,0.056,0.053,12.45,18.67
+GSE66351|glial nuclei (mixed)|controls only,tx,C6,-8.78,0.0033,8,0.068,0.058,7.44,11.17
+GSE66351|glial nuclei (mixed)|controls only,zero_q,D2,5.96,0.0033,8,0.058,0.054,10.97,16.45
+GSE66351|glial nuclei (mixed)|controls only,Hi_lineage,E5,-2.29,0.0019,8,0.051,0.05,37.33,56.0
+GSE66351|glial nuclei (mixed)|controls only,cd4_dB,C8,3.99,0.0182,8,0.071,0.059,6.99,10.49
+GSE66351|glial nuclei (mixed)|controls only,dir_rate,matched,6.75,0.0303,14,0.186,0.109,2.65,3.97
+GSE66351|glial nuclei (mixed)|controls only,spread,matched,5.27,0.0303,14,0.132,0.086,3.39,5.09
+GSE66351|glial nuclei (mixed)|controls only,spread_prc2,matched,5.58,0.0303,14,0.142,0.09,3.2,4.8
+GSE110728|NeuN+ neurons|all (Braak as covariate),dD,G1,9.08,0.0747,80,0.688,0.372,1.14,1.72
+GSE110728|NeuN+ neurons|all (Braak as covariate),dBc,G2/G3,7.06,0.0747,80,0.478,0.246,1.47,2.21
+GSE110728|NeuN+ neurons|all (Braak as covariate),ds2,G2,8.74,0.0747,80,0.655,0.349,1.19,1.78
+GSE110728|NeuN+ neurons|all (Braak as covariate),dI,E1/E3,8.46,0.0747,80,0.627,0.331,1.23,1.84
+GSE110728|NeuN+ neurons|all (Braak as covariate),hannum,C2,14.58,0.0747,80,0.976,0.746,0.71,1.07
+GSE110728|NeuN+ neurons|all (Braak as covariate),horvath,C2,9.56,0.0747,80,0.732,0.405,1.09,1.63
+GSE110728|NeuN+ neurons|all (Braak as covariate),prc2_esc,C3,10.25,0.0747,80,0.79,0.454,1.01,1.52
+GSE110728|NeuN+ neurons|all (Braak as covariate),biv_esc,C3,10.25,0.0747,80,0.79,0.454,1.01,1.52
+GSE110728|NeuN+ neurons|all (Braak as covariate),identity,C5,-4.67,0.0747,80,0.243,0.134,2.22,3.33
+GSE110728|NeuN+ neurons|all (Braak as covariate),tssa,C6,-6.27,0.0747,80,0.395,0.204,1.66,2.48
+GSE110728|NeuN+ neurons|all (Braak as covariate),enh,C6,-5.25,0.0747,80,0.294,0.157,1.98,2.97
+GSE110728|NeuN+ neurons|all (Braak as covariate),tx,C6,-8.78,0.0747,80,0.659,0.352,1.18,1.77
+GSE110728|NeuN+ neurons|all (Braak as covariate),zero_q,D2,5.96,0.0747,80,0.363,0.189,1.74,2.61
+GSE110728|NeuN+ neurons|all (Braak as covariate),Hi_lineage,E5,-2.29,0.0437,80,0.076,0.061,5.93,8.89
+GSE110728|NeuN+ neurons|all (Braak as covariate),cd4_dB,C8,3.99,0.4098,80,0.713,0.39,1.11,1.67
+GSE110728|NeuN+ neurons|all (Braak as covariate),dir_rate,matched,6.75,0.2637,93,0.929,0.628,0.82,1.23
+GSE110728|NeuN+ neurons|all (Braak as covariate),spread,matched,5.27,0.2637,93,0.763,0.43,1.05,1.57
+GSE110728|NeuN+ neurons|all (Braak as covariate),spread_prc2,matched,5.58,0.2637,93,0.809,0.472,0.99,1.48
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),dD,G1,9.08,0.0675,40,0.631,0.334,1.22,1.83
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),dBc,G2/G3,7.06,0.0675,40,0.431,0.222,1.57,2.36
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),ds2,G2,8.74,0.0675,40,0.598,0.314,1.27,1.9
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),dI,E1/E3,8.46,0.0675,40,0.571,0.297,1.31,1.97
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),hannum,C2,14.58,0.0675,40,0.958,0.69,0.76,1.14
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),horvath,C2,9.56,0.0675,40,0.676,0.364,1.16,1.74
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),prc2_esc,C3,10.25,0.0675,40,0.736,0.408,1.08,1.62
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),biv_esc,C3,10.25,0.0675,40,0.736,0.408,1.08,1.62
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),identity,C5,-4.67,0.0675,40,0.219,0.123,2.37,3.56
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),tssa,C6,-6.27,0.0675,40,0.354,0.185,1.77,2.65
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),enh,C6,-5.25,0.0675,40,0.264,0.143,2.11,3.17
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),tx,C6,-8.78,0.0675,40,0.602,0.316,1.26,1.89
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),zero_q,D2,5.96,0.0675,40,0.326,0.171,1.86,2.79
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),Hi_lineage,E5,-2.29,0.0394,40,0.073,0.06,6.33,9.5
+GSE222595|subcutaneous adipocytes|all (450K cohort; obesity as covariate),cd4_dB,C8,3.99,0.3701,40,0.656,0.35,1.19,1.78
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),dD,G1,9.08,0.0625,40,0.598,0.313,1.27,1.9
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),dBc,G2/G3,7.06,0.0625,40,0.405,0.209,1.63,2.45
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),ds2,G2,8.74,0.0625,40,0.566,0.294,1.32,1.98
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),dI,E1/E3,8.46,0.0625,40,0.539,0.279,1.36,2.04
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),hannum,C2,14.58,0.0625,40,0.944,0.657,0.79,1.18
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),horvath,C2,9.56,0.0625,40,0.643,0.341,1.2,1.81
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),prc2_esc,C3,10.25,0.0625,40,0.703,0.383,1.12,1.69
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),biv_esc,C3,10.25,0.0625,40,0.703,0.383,1.12,1.69
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),identity,C5,-4.67,0.0625,40,0.206,0.118,2.47,3.7
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),tssa,C6,-6.27,0.0625,40,0.332,0.174,1.84,2.76
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),enh,C6,-5.25,0.0625,40,0.248,0.136,2.19,3.29
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),tx,C6,-8.78,0.0625,40,0.57,0.296,1.31,1.97
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),zero_q,D2,5.96,0.0625,40,0.305,0.162,1.93,2.9
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),Hi_lineage,E5,-2.29,0.0365,40,0.071,0.059,6.58,9.87
+GSE222595|visceral adipocytes|all (450K cohort; obesity as covariate),cd4_dB,C8,3.99,0.3429,40,0.623,0.329,1.23,1.85
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),dD,G1,9.08,0.0711,40,0.654,0.349,1.19,1.78
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),dBc,G2/G3,7.06,0.0711,40,0.449,0.231,1.53,2.29
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),ds2,G2,8.74,0.0711,40,0.621,0.328,1.24,1.85
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),dI,E1/E3,8.46,0.0711,40,0.593,0.31,1.28,1.91
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),hannum,C2,14.58,0.0711,40,0.966,0.713,0.74,1.11
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),horvath,C2,9.56,0.0711,40,0.699,0.38,1.13,1.69
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),prc2_esc,C3,10.25,0.0711,40,0.758,0.426,1.05,1.58
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),biv_esc,C3,10.25,0.0711,40,0.758,0.426,1.05,1.58
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),identity,C5,-4.67,0.0711,40,0.228,0.128,2.31,3.47
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),tssa,C6,-6.27,0.0711,40,0.37,0.192,1.72,2.58
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),enh,C6,-5.25,0.0711,40,0.276,0.149,2.06,3.08
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),tx,C6,-8.78,0.0711,40,0.625,0.33,1.23,1.84
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),zero_q,D2,5.96,0.0711,40,0.34,0.178,1.81,2.72
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),Hi_lineage,E5,-2.29,0.0416,40,0.074,0.061,6.17,9.25
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),cd4_dB,C8,3.99,0.3902,40,0.679,0.366,1.16,1.73
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),dir_rate,matched,6.75,0.0109,15,0.099,0.072,4.36,6.54
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),spread,matched,5.27,0.0109,15,0.08,0.063,5.58,8.38
+GSE222595|subcutaneous adipocytes|all (EPIC cohort; obesity as covariate),spread_prc2,matched,5.58,0.0109,15,0.083,0.065,5.27,7.91
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),dD,G1,9.08,0.0655,40,0.619,0.326,1.24,1.86
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),dBc,G2/G3,7.06,0.0655,40,0.42,0.216,1.59,2.39
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),ds2,G2,8.74,0.0655,40,0.586,0.306,1.29,1.93
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),dI,E1/E3,8.46,0.0655,40,0.559,0.29,1.33,1.99
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),hannum,C2,14.58,0.0655,40,0.953,0.678,0.77,1.16
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),horvath,C2,9.56,0.0655,40,0.663,0.355,1.18,1.76
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),prc2_esc,C3,10.25,0.0655,40,0.723,0.399,1.1,1.65
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),biv_esc,C3,10.25,0.0655,40,0.723,0.399,1.1,1.65
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),identity,C5,-4.67,0.0655,40,0.214,0.121,2.41,3.61
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),tssa,C6,-6.27,0.0655,40,0.346,0.181,1.79,2.69
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),enh,C6,-5.25,0.0655,40,0.258,0.141,2.14,3.21
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),tx,C6,-8.78,0.0655,40,0.59,0.308,1.28,1.92
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),zero_q,D2,5.96,0.0655,40,0.318,0.168,1.89,2.83
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),Hi_lineage,E5,-2.29,0.0383,40,0.072,0.06,6.42,9.64
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),cd4_dB,C8,3.99,0.3594,40,0.644,0.342,1.2,1.81
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),dir_rate,matched,6.75,0.0078,13,0.083,0.065,5.28,7.93
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),spread,matched,5.27,0.0078,13,0.07,0.059,6.77,10.15
+GSE222595|visceral adipocytes|all (EPIC cohort; obesity as covariate),spread_prc2,matched,5.58,0.0078,13,0.073,0.06,6.39,9.59
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),dD,G1,9.08,0.1225,12,0.794,0.462,1.01,1.51
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),dBc,G2/G3,7.06,0.1225,12,0.583,0.306,1.3,1.94
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),ds2,G2,8.74,0.1225,12,0.764,0.434,1.05,1.57
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),dI,E1/E3,8.46,0.1225,12,0.737,0.412,1.08,1.62
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),hannum,C2,14.58,0.1225,12,0.993,0.845,0.63,0.94
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),horvath,C2,9.56,0.1225,12,0.833,0.501,0.96,1.44
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),prc2_esc,C3,10.25,0.1225,12,0.88,0.556,0.89,1.34
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),biv_esc,C3,10.25,0.1225,12,0.88,0.556,0.89,1.34
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),identity,C5,-4.67,0.1225,12,0.302,0.161,1.96,2.94
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),tssa,C6,-6.27,0.1225,12,0.488,0.252,1.46,2.19
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),enh,C6,-5.25,0.1225,12,0.367,0.191,1.74,2.61
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),tx,C6,-8.78,0.1225,12,0.768,0.438,1.04,1.56
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),zero_q,D2,5.96,0.1225,12,0.45,0.233,1.53,2.3
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),Hi_lineage,E5,-2.29,0.0716,12,0.084,0.065,5.22,7.84
+GSE104405|HSC-enriched Lin-CD34+CD38-|healthy (young vs old),cd4_dB,C8,3.99,0.6719,12,0.816,0.483,0.98,1.47
+GSE52112|cultured MSCs|healthy (donor age 2-92),dD,G1,9.08,0.0267,12,0.258,0.141,2.16,3.24
+GSE52112|cultured MSCs|healthy (donor age 2-92),dBc,G2/G3,7.06,0.0267,12,0.175,0.104,2.78,4.16
+GSE52112|cultured MSCs|healthy (donor age 2-92),ds2,G2,8.74,0.0267,12,0.243,0.134,2.24,3.36
+GSE52112|cultured MSCs|healthy (donor age 2-92),dI,E1/E3,8.46,0.0267,12,0.23,0.129,2.32,3.47
+GSE52112|cultured MSCs|healthy (donor age 2-92),hannum,C2,14.58,0.0267,12,0.553,0.288,1.34,2.02
+GSE52112|cultured MSCs|healthy (donor age 2-92),horvath,C2,9.56,0.0267,12,0.28,0.151,2.05,3.08
+GSE52112|cultured MSCs|healthy (donor age 2-92),prc2_esc,C3,10.25,0.0267,12,0.314,0.167,1.91,2.87
+GSE52112|cultured MSCs|healthy (donor age 2-92),biv_esc,C3,10.25,0.0267,12,0.314,0.167,1.91,2.87
+GSE52112|cultured MSCs|healthy (donor age 2-92),identity,C5,-4.67,0.0267,12,0.104,0.074,4.2,6.29
+GSE52112|cultured MSCs|healthy (donor age 2-92),tssa,C6,-6.27,0.0267,12,0.148,0.093,3.13,4.69
+GSE52112|cultured MSCs|healthy (donor age 2-92),enh,C6,-5.25,0.0267,12,0.118,0.08,3.73,5.6
+GSE52112|cultured MSCs|healthy (donor age 2-92),tx,C6,-8.78,0.0267,12,0.244,0.135,2.23,3.35
+GSE52112|cultured MSCs|healthy (donor age 2-92),zero_q,D2,5.96,0.0267,12,0.138,0.089,3.29,4.93
+GSE52112|cultured MSCs|healthy (donor age 2-92),Hi_lineage,E5,-2.29,0.0156,12,0.057,0.053,11.19,16.79
+GSE52112|cultured MSCs|healthy (donor age 2-92),cd4_dB,C8,3.99,0.1463,12,0.27,0.147,2.1,3.15
+GSE52112|cultured MSCs|healthy (donor age 2-92),dir_rate,matched,6.75,0.0438,12,0.239,0.132,2.27,3.4
+GSE52112|cultured MSCs|healthy (donor age 2-92),spread,matched,5.27,0.0438,12,0.164,0.1,2.9,4.35
+GSE52112|cultured MSCs|healthy (donor age 2-92),spread_prc2,matched,5.58,0.0438,12,0.178,0.106,2.74,4.11

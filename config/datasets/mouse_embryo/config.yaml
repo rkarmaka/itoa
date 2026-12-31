@@ -1,0 +1,33 @@
+accession: GSE121708
+archive: data/GSE121708_RAW.tar
+metadata: data/gse121708_metadata/sample_metadata.txt.gz
+geo_metadata: data/gse121708_metadata/GSE121708_family.soft.gz
+chrom_sizes: data/gse121708_metadata/mm10.chrom.sizes
+assembly: GRCm38
+reference_genome: data/gse121708_metadata/mm10.2bit
+input_position_base: 1
+output_position_base: 0
+normalization: none
+coverage:
+  min_coverage: 1
+  max_coverage: null
+  min_sites_per_cell: 100000
+  min_reads_per_cell: 100000
+cell_qc:
+  require_author_methylation_qc: true
+  require_author_rna_qc_for_lineage: true
+analysis:
+  lineage: Epiblast
+  exclude_mixed_embryo_labels: true
+  min_cells_per_replicate: 3
+  weighting: read_depth
+  sensitivity_weighting: equal_cell
+  min_pseudobulk_coverage: 2
+  min_observed_cells_per_cytosine: 2
+  min_replicates_per_stage_site: 2
+  baseline_stage: E4.5
+  reference_fraction: 0.5
+  seed: 42
+  binary_ideal_assignment: false
+  binomial_variance_correction: false
+  reason_no_variance_correction: Independent homogeneous binomial molecular sampling is not verified in nested scNMT cells.

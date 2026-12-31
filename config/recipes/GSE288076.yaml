@@ -1,0 +1,76 @@
+# Verified Dataset Recipe for GSE288076 (Mutoh et al.: FACS-sorted naive CD4+ T cells from preterm neonates
+# through older adults, Infinium EPIC, GenomeStudio v1.9.0 betas with _Detection_Pval columns).
+# Developmental remodeling benchmark (V1; documentation Guardrail #8) with an internal adult-aging contrast
+# (Younger adults vs. Older adults) in the exact same sorted cell type.
+schema: itoa-dataset-recipe/1
+dataset: GSE288076
+review:
+  status: verified
+  reviewed_by: wave3a-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 32/32 Sentrix array_id matches extracted from !Sample_supplementary_file against
+    GSE288076_DNAm_beta.txt.gz (32 beta + 32 _Detection_Pval columns), 6 ordered categorical stages
+    (Preterm neonates 7, Term neonates 5, Infants 5, Children 5, Younger adults 5, Older adults 5),
+    1 array per healthy individual, EPIC hg19 coordinates via Zhou InfiniumAnnotationV1, and exact-match
+    Roadmap E038 primary naive T helper cell chromatin segmentation.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: array_id
+  time:
+    column: developmental stage/age
+    type: categorical
+    drop_missing_time: false
+  replicate:
+    column: gsm
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    notes: Series design documents 32 distinct healthy individuals (one FACS-sorted naive CD4+ T-cell sample per donor).
+  derived_fields:
+    array_id:
+      op: regex_extract
+      from: supplementary_file
+      pattern: (\d+_R\d+C\d+)
+  assertions:
+  - kind: values_in
+    column: developmental stage/age
+    allowed:
+    - Preterm neonates
+    - Term neonates
+    - Infants
+    - Children
+    - Younger adults
+    - Older adults
+    reason: Confirm exact six ordered categorical developmental and adult stage labels across all 32 donors.
+  keep_columns:
+  - gsm
+  - title
+  - array_id
+  - tissue
+  - developmental stage/age
+matrix:
+  file: processed_dnam_beta
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  detection_suffix: _Detection_Pval
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD4Nv
+populations:
+  CD4Nv:
+    description: FACS-sorted naive CD4+ T cells (CD45+ CD3+ CD4+ CD25- CD45RA+ CCR7+) across 6 developmental and adult stages (n=32).
+    chromatin: roadmap_e038_hg19
+    chromatin_match: exact
+    chromatin_notes: Roadmap E038 (primary T helper naive cells from peripheral blood) is an exact cell-type match for FACS-sorted naive CD4+ T cells.
+excluded_populations: {}
+notes: Developmental remodeling benchmark (V1) with embedded adult contrast (Younger adults vs. Older adults). Sex and exact numeric donor ages are not published in GEO metadata. Specifically, neonatal-to-adult shifts are developmental remodeling, not deterioration.

@@ -1,0 +1,84 @@
+# Study Config: GSE201752 FACS-sorted CD14+CD15- peripheral blood monocytes (113 donors aged 55-92 y, EPIC IDATs).
+# Only open purified monocyte cohort covering MESA's late-life age window (55-92 y; 31 HD healthy + 82 GCA patients).
+schema: itoa-study-config/1
+id: gse201752_cd14_replication
+title: GSE201752 FACS-sorted CD14+CD15- monocytes pre-specified Tier 1 & Tier 2 replication (55-92 y, EPIC IDATs)
+standing: prespecified_replication
+standing_notes: >-
+  Fresh FACS-sorted CD14+CD15- monocyte cohort (Estupinan-Moreno et al. 2022, EPIC raw IDATs processed with
+  beta=M/(M+U+100), minfi detectionP<=0.01 & beads>=3) never previously analyzed for ITOA. Covers MESA's late-life
+  window (101 QC-passing donors aged 55-92 y after excluding 12 failed IDAT arrays with >5% detectionP failure;
+  30 healthy HD + 71 GCA patients ACT/RT/RNT). Uses a tie-free <68 y Reference Profile (n=15 donors aged 55-67 y)
+  leaving 86 evaluation donors aged 68-92 y (band contrast 68-76 y vs 80-92 y, plus 68-74 vs 75-92). Primary
+  regression adjusts for clinical classification, array-inferred sex (resolving Spanish H/M vs English M/F coding
+  discordances), and sorter day, with healthy-controls-only (HD) sensitivity. Exact-match Roadmap E029 monocyte
+  chromatin segmentation and locked 320-CpG Loyfer monocyte identity panel (C5/I2/I3/I4).
+dataset: GSE201752
+population: CD14
+output: studies/gse201752_cd14_replication
+reference:
+  rule: age_below
+  max_age_exclusive: 68
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+reference_sensitivities:
+  youngest_15pct:
+    rule: youngest_fraction
+    fraction: 0.15
+    min_n: 15
+    max_age_guard: 68
+    binary_threshold: 0.05
+    sd_max: 0.05
+    assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [classification, inferred_sex, sorter day]
+    categorical: [classification, inferred_sex, sorter day]
+  hd_controls_only:
+    role: sensitivity
+    evaluate:
+      column: classification
+      equals: HD
+    covariates: [inferred_sex]
+    categorical: [inferred_sex]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    late_life_band:
+      young: [68, 76]
+      old: [80, 95]
+    oldest_band:
+      young: [68, 74]
+      old: [75, 95]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: late_life_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: late_life_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panel:
+    asset: loyfer_monocyte_identity_320
+    lineage: Monocyte
+notes: "Late-life CD14+ monocyte replication (n=101 QC-passing donors: 15 ref aged 55-67 y, 86 eval aged 68-92 y; 12 arrays with >5% detectionP failure excluded); raw IDAT beta=M/(M+U+100)."

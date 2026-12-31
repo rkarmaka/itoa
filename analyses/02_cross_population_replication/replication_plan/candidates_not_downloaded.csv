@@ -1,0 +1,5 @@
+accession,population,access,n,age_range,R_vs_mesa_band_approx,share_55plus_approx
+GSE20242,CD14 monocytes,"open, not in the download plan",26,16-69,0.043,0.38
+GSE20242,CD4 T,"open, not in the download plan",24,16-69,0.036,0.4
+EGAD00010000850,"CD14, neutrophils, naive CD4 (BLUEPRINT)",controlled (EGA),197,not recorded,,
+phs000741,CD4 T (GOLDN),controlled (dbGaP),1000,not recorded,,

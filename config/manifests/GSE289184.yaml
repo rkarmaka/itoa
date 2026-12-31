@@ -1,0 +1,115 @@
+# Dataset manifest (GSE289184). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE289184
+title: SATB2+ and SATB2- nuclei from prefrontal cortex, 8 post-conception weeks to 8 years (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE289184
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289184
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: prefrontal cortex
+  cell_type: SATB2+ nuclei (GEO "Neuronal") and SATB2- nuclei (GEO "Non-neuronal")
+  preparation: nuclei sorted with an anti-SATB2 antibody per the antibody field
+  notes: SATB2- nuclei are defined by an absent marker and can hold several cell types. Developmental remodelling, not deterioration.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE289184_normalisedBetasMatrix.csv.gz: comma-separated; 88 columns; 693,964 lines after the header; per-sample
+      columns: 87 sample-named; 1 empty header field; first-row values in the sample-named columns shown range 0.475 to
+      0.77; 87 GEO samples matched by characteristic "basename". Submitter processing (GEO data_processing): Raw data (IDAT
+      files) were imported using the watermelon R package readEPIC function. Data was then pre-processed using dasen function.
+      Normalized beta values'
+    comparability: dasen-normalized betas of sorted nuclei; not comparable with bulk tissue.
+design:
+  type: cross-sectional
+  description: 'Prenatal and postnatal donors; one SATB2+ and one SATB2- sample per individual for most donors. 87 samples.
+    Source names: Pre-frontal cortex 87. Time or stage variable: age.pcw (also age.years). Donors counted from: the ID field
+    is "<individual>_<cell type>".'
+  n_samples: 87
+  n_donors: 47
+  variables:
+  - ID
+  - age.pcw
+  - age.years
+  - Sex
+  - cell type
+  - antibody
+source:
+  provider: NCBI GEO
+  citation: GEO series "Cell-type-specific DNA methylation dynamics in the prenatal and postnatal human cortex"; PubMed
+    40997811 (from the GEO series record); GEO contributors A Franklin, J Mill, E Dempster
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE289184
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE289184_series_matrix.txt.gz
+  kind: file
+  bytes: 6131
+  sha256: 6742f9bf958a824ed71e22f11f9b073416e9aff1e1c9a3eda1bc462aa1523afb
+  checksum_source: data/GSE289184/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289184/matrix/GSE289184_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 87 samples'
+- id: processed_normalisedbetasmatrix
+  role: processed
+  root: dataset
+  path: GSE289184_normalisedBetasMatrix.csv.gz
+  kind: file
+  bytes: 497418764
+  sha256: b0a1d25f1aa892c770ce8b133081d2f343f3cc6d3742c6a23faf1e1087d742af
+  checksum_source: data/GSE289184/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289184/suppl/GSE289184_normalisedBetasMatrix.csv.gz
+  description: 'comma-separated; 88 columns; 693,964 lines after the header; per-sample columns: 87 sample-named; 1 empty
+    header field; first-row values in the sample-named columns shown range 0.475 to 0.77; 87 GEO samples matched by characteristic
+    "basename"'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_normalisedbetasmatrix: columns matched to 87 GEO samples by characteristic "basename"'
+  fields:
+  - ID
+  - age.pcw
+  - age.years
+  - Sex
+  - cell type
+  - antibody
+  notes: 'cell type: Neuronal 44, Non-neuronal 43; antibody: SATB2+ 44, SATB2- 43; ID: 108_Non-neuronal 1, 75_Non-neuronal
+    1, 75_Neuronal 1, 88_Neuronal 1, 88_Non-neuronal 1, 74_Non-neuronal 1, and 81 more; age.pcw: 8 to 457.143 (87 values);
+    age.years: -0.61 to 8 (87 values); Sex: F 52, M 35'
+processing:
+  requirements:
+  - about 497 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: DEV-gse289184-satb2
+  use: SATB2+ cortical neuron developmental remodeling benchmark V1 (config/developmental/gse289184_satb2_v1.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE289184/GSE289184_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE289184/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

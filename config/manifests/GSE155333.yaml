@@ -1,0 +1,109 @@
+# Dataset manifest (GSE155333). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE155333
+title: T-ALL blasts and FACS-sorted normal postnatal thymocyte subsets (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE155333
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE155333
+- repository: GEO platform
+  id: GPL23976
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: bone marrow (T-ALL) and postnatal thymus (normal)
+  cell_type: T-ALL blasts (109) and 10 normal thymocyte subsets, two samples each
+  preparation: thymocyte subsets sorted by surface markers (source names); blasts are from bone marrow and not described
+    as sorted
+  notes: Blasts are not sorted; their purity is not on record.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL23976
+  measurement:
+    feature: CpG probe
+    values: 'GSE155333_ProcessedMatrix_Normalized_beta_EPICarray_109TALL.txt.gz: tab-separated; 259 columns; 866,895 lines
+      after the header; per-sample columns: 129 sample-named, 129 detection p-value; 1 identifier or annotation column (ID_REF);
+      first-row values in the sample-named columns shown range 0.0357 to 0.0568. Submitter processing (GEO data_processing):
+      RnBeads.hg19 in R (versions >3.4). β values were obtained after filtering and normalization using the default preprocessing
+      pipeline. Normalized (RnBeads, SWAN normalization) Average Beta'
+    comparability: RnBeads SWAN-normalized betas; leukaemic blasts are clonal and not equivalent to a normal cell type.
+design:
+  type: case-control
+  description: 'T-cell acute lymphoblastic leukaemia blasts compared with sorted stages of normal thymocyte development.
+    129 samples. Source names: Blast from the bone marrow 109, Normal thymocytes CD34+ 4- 1- 2, Normal thymocytes CD34+4-1+
+    2, Normal thymocytes CD34+4+ 2, Normal thymocytes ISP CD4+ (Immature Single Positive) CD3,8,34- CD28+ 2, Normal thymocytes
+    DP CD4+CD8+ (Double Positive) CD3- 2, Normal thymocytes DP CD4+CD8+ (Double Positive) CD3+ 2, Normal thymocytes SP4+
+    (Single Positive) CD3+ 2, and 3 more. Time or stage variable: thymocyte developmental stage (normal) and disease state.'
+  n_samples: 129
+  n_donors: unknown
+  variables:
+  - tissue
+  - disease state
+source:
+  provider: NCBI GEO
+  citation: GEO series "Aging of preleukemic thymocytes drives CpG island hypermethylation in T-cell acute lymphoblastic
+    leukemia [EPICarray_109TALL]"; PubMed 33179015 (from the GEO series record); GEO contributors J Roels, M Thénoz, P Van
+    Vlierberghe
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE155333
+reference:
+  genome_build: not applicable (array probes; RnBeads hg19 annotation per GEO)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE155333_series_matrix.txt.gz
+  kind: file
+  bytes: 7075
+  sha256: d6171d14612b2592dbf08e8b8324414e64df237a576142039692c79f04f6ecce
+  checksum_source: data/GSE155333/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE155nnn/GSE155333/matrix/GSE155333_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 129 samples'
+- id: processed_processedmatrix_normalized_beta_epicarray_109tall
+  role: processed
+  root: dataset
+  path: GSE155333_ProcessedMatrix_Normalized_beta_EPICarray_109TALL.txt.gz
+  kind: file
+  bytes: 882801703
+  sha256: 28b14f46fcd1d61d5bacec78851a7c712328a3fd6a0078257a3102da6644d1ad
+  checksum_source: data/GSE155333/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE155nnn/GSE155333/suppl/GSE155333_ProcessedMatrix_Normalized_beta_EPICarray_109TALL.txt.gz
+  description: 'tab-separated; 259 columns; 866,895 lines after the header; per-sample columns: 129 sample-named, 129 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.0357
+    to 0.0568'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - tissue
+  - disease state
+  notes: 'tissue: Blast from the bone marrow 109, Human postnatal thymus 20; disease state: T-ALL 109, Normal thymocytes
+    CD34+ 4- 1- 2, Normal thymocytes CD34+4-1+ 2, Normal thymocytes CD34+4+ 2, Normal thymocytes ISP CD4+ (Immature Single
+    Positive) CD3,8,34- CD28+ 2, Normal thymocytes DP CD4+CD8+ (Double Positive) CD3- 2, and 5 more'
+processing:
+  requirements:
+  - about 883 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: T-ALL titles carry patient codes (ALL_<n>); thymus donors are not identified
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE155333/GSE155333_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE155333/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

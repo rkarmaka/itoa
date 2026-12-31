@@ -1,0 +1,19 @@
+estimand,claim,quantity,estimate,ci_low,ci_high,se,z_mesa,basis,basis_information,cell_scope,needs,source
+dD,G1,"Delta D, 65-74 vs 45-54 (1e-4 beta^2)",4.82,3.66,5.74,0.530612,9.08,mesa_mono_band,464.72,any,,results/itoa_framework_final/BIOLOGICAL_RESULTS.md 1.1
+dBc,G2/G3,Delta B_c corrected drift (1e-4 beta^2),0.36,0.26,0.46,0.05102,7.06,mesa_mono_band,464.72,any,,BIOLOGICAL_RESULTS.md 1.1
+ds2,G2,Delta s^2 between-donor variance (1e-4 beta^2),4.46,3.36,5.36,0.510204,8.74,mesa_mono_band,464.72,any,,BIOLOGICAL_RESULTS.md 1.1
+dI,E1/E3,Delta I(M;S) (1e-3 bits/CpG),1.64,1.21,1.97,0.193878,8.46,mesa_mono_band,464.72,any,,final_robustness/EXECUTIVE_SUMMARY.md (R0)
+hannum,C2,"Hannum CpGs, Delta B_c excess over matched controls (1e-5)",186,164,214,12.755102,14.58,mesa_mono_band,464.72,any,clock CpGs on platform,BIOLOGICAL_RESULTS.md 1.2
+horvath,C2,"Horvath CpGs, Delta B_c excess (1e-5)",12.2,9.8,14.8,1.27551,9.56,mesa_mono_band,464.72,any,clock CpGs on platform,BIOLOGICAL_RESULTS.md 1.2
+prc2_esc,C3,"ESC PRC2 targets, Delta s^2 excess (1e-5)",29.3,23.5,34.7,2.857143,10.25,mesa_mono_band,464.72,any,ESC-defined set (portable),BIOLOGICAL_RESULTS.md 1.2
+biv_esc,C3,"ESC bivalent, Delta s^2 excess (1e-5)",23.0,18.4,27.2,2.244898,10.25,mesa_mono_band,464.72,any,ESC-defined set (portable),BIOLOGICAL_RESULTS.md 1.2
+identity,C5,"Lineage-identity panel (locked 8,577), Delta s^2 excess (1e-5)",-78.7,-111,-45,16.836735,-4.67,mesa_mono_band,464.72,monocyte,lineage panel for the cell type,BIOLOGICAL_RESULTS.md 1.2
+tssa,C6,"Active TSS, Delta s^2 excess (1e-5)",-6.4,-8.3,-4.3,1.020408,-6.27,mesa_mono_band,464.72,any,chromatin states for the cell type,BIOLOGICAL_RESULTS.md 1.2
+enh,C6,"Enhancer (H3K4me1), Delta s^2 excess (1e-5)",-20.1,-27.5,-12.5,3.826531,-5.25,mesa_mono_band,464.72,any,chromatin states for the cell type,BIOLOGICAL_RESULTS.md 1.2
+tx,C6,"Transcribed, Delta s^2 excess (1e-5)",-10.3,-12.5,-7.9,1.173469,-8.78,mesa_mono_band,464.72,any,chromatin states for the cell type,BIOLOGICAL_RESULTS.md 1.2
+zero_q,D2,"Mean-slope zero crossing below q = 0.5 (0.114, CI 0.043-0.241)",0.386,,,0.064796,5.96,mesa_mono_band,464.72,any,,tables/stage3_key_numbers.json
+Hi_lineage,E5,"Within-donor entropy slope at lineage markers, adjusted (1e-3 bits/decade)",-1.61,-3.15,-0.4,0.701531,-2.29,mesa_mono_slope_eval,794.96,monocyte,lineage panel for the cell type,CLAIMS_REGISTER E5 (posthoc_e5 re-run)
+cd4_dB,C8,"CD4 relative departure, +dB 65-74 vs 45-54 (paired MESA CD4)",1.17,0.63,1.78,0.293367,3.99,mesa_cd4_band,84.71,CD4,,final_robustness/EXECUTIVE_SUMMARY.md answer 5
+dir_rate,matched,"Directional rate along MESA age direction, all CpGs (1e-3 beta/decade)",0.688,,,0.1019,6.75,mesa_women_slope,283.07,any,reference-free,results/comparison/GSE131989_vs_GSE56046_cd14/region_estimates.csv
+spread,matched,"Spread trend, all CpGs (1e-5 beta^2/decade)",13.81,,,2.621,5.27,mesa_women_slope,283.07,any,reference-free,region_estimates.csv
+spread_prc2,matched,"Spread trend, E029 PRC2_Strong (1e-5 beta^2/decade)",39.1,,,7.004,5.58,mesa_women_slope,283.07,monocyte,reference-free; E029 states,region_estimates.csv

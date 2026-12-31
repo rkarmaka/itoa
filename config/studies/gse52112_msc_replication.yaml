@@ -1,0 +1,65 @@
+# Study Config: GSE52112 cultured human mesenchymal stem cells (MSCs) from healthy adult donors (>=18 y; 450K).
+# Explicit cultured-primary guardrail: in vitro culture/passaging shifts methylation independently of in vivo aging.
+schema: itoa-study-config/1
+id: gse52112_msc_replication
+title: GSE52112 cultured human mesenchymal stem cells (MSCs) adult (>=18 y) Tier 1 & Tier 2 study
+standing: prespecified_replication
+standing_notes: >-
+  Fresh healthy-donor cultured MSC cohort (450K, n=34 total aged 2-92 y) never previously analyzed for ITOA.
+  Restricts strictly to adult donors (>=18 y, n=20) so pediatric donors (ages 2-14 y, n=14) are not mixed into adult
+  aging (Guardrail 8). Clean bimodal adult age split gives 8 young-adult reference donors (18-29 y; <45 y rule) and
+  12 older-adult evaluation donors (61-92 y; 61-80 vs 86-92 band contrast). IMPORTANT GUARDRAIL - cultured primary
+  MSCs undergo culture/passaging methylation shifts and must be interpreted separately from uncultured ex vivo cells.
+dataset: GSE52112
+population: MSC
+output: studies/gse52112_msc_replication
+reference:
+  rule: age_below
+  filter:
+    column: time
+    ge: 18
+  max_age_exclusive: 45
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    evaluate:
+      column: time
+      ge: 18
+    covariates: [gender]
+    categorical: [gender]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    older_adult_band:
+      young: [61, 80]
+      old: [85, 95]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: older_adult_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: older_adult_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+notes: "Cultured primary MSCs (n=20 adult healthy donors: 8 ref aged 18-29 y, 12 eval aged 61-92 y; 6 aged 61-80 vs 6 aged 86-92)."

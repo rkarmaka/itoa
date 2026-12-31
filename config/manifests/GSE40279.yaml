@@ -1,0 +1,119 @@
+# Dataset manifest (GSE40279). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE40279
+title: Whole blood across adult ages, 450K (GEO title "Genome-wide Methylation Profiles Reveal Quantitative Views of Human
+  Aging Rates")
+accessions:
+- repository: GEO
+  id: GSE40279
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: whole blood
+  cell_type: mixed blood cells (not purified)
+  notes: Bulk tissue. Cell-type proportions are not given in the GEO record, so composition changes with age are not
+    separable from within-cell-type change without an external estimate.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: submitter-processed values in the series-matrix table (GEO processing note "BeadStudio software v3.2");
+      473,034 probe rows x 656 samples
+    scale: beta in [0, 1] (observed range 0 to 0.9995 in the first 50,000 rows, no missing values there)
+    comparability: Array probe-level methylation of bulk whole blood, processed by the submitters. Not comparable with
+      purified-cell arrays (such as MESA monocytes) without accounting for cell composition, and not interchangeable
+      with sequencing read fractions.
+design:
+  type: cross-sectional
+  description: 656 whole-blood samples, ages 19-101 years; recruitment site (UCSD, Utah, USC, Boston), plate, sex and
+    ethnicity recorded per sample
+  n_samples: 656
+  n_donors: unknown
+  variables:
+  - age (y)
+  - source (recruitment site)
+  - plate
+  - gender
+  - ethnicity
+source:
+  provider: NCBI GEO
+  citation: PubMed 23177740 (from the GEO series record; GEO contributors K Zhang, T Ideker)
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE40279
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E062 15-state ChromHMM (hg19), candidate match for blood
+    file: roadmap_e062_chromhmm
+files:
+- id: series_matrix
+  role: processed
+  root: dataset
+  path: GSE40279_series_matrix.txt.gz
+  kind: file
+  bytes: 1237679628
+  sha256: 1f6ef8b5ce08f9a5f1c09b047b36d1f3342757b6e8e19dce0398581bb76807eb
+  checksum_source: data/GSE40279/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/matrix/GSE40279_series_matrix.txt.gz
+  description: GEO series matrix; sample metadata header plus the value table (one column per GSM)
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+- id: roadmap_e062_chromhmm
+  role: annotation
+  root: data
+  path: E062_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 1913676
+  sha256: 1a0a99d97fc41f73a8acb46e1ec56d59f28ddda6bfad3375155fd2ad148ccbb7
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E062 (primary mononuclear cells from peripheral blood) 15-state ChromHMM, hg19
+samples:
+  metadata_file: series_matrix
+  key: GEO sample accession (value-table column header)
+  fields:
+  - age (y)
+  - source
+  - plate
+  - gender
+  - ethnicity
+  - tissue
+processing:
+  requirements:
+  - about 1.2 GB of disk for the series matrix
+  steps:
+  - none; the file is stored as downloaded
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: the GEO record has one sample per participant label but does not state the number of distinct donors
+provenance:
+- fact: title, platform, 656 samples, sample characteristics (age 19-101, site, plate, sex, ethnicity, tissue),
+    processing note, PubMed id, contributors
+  source: data/GSE40279/GSE40279_series_matrix.txt.gz (series-matrix header)
+- fact: 473,034 probe rows; value range in the first 50,000 rows
+  source: data/GSE40279/GSE40279_series_matrix.txt.gz (value table, read 2026-12-14)
+- fact: download URL, size and SHA-256
+  source: data/GSE40279/fetch_inventory.csv
+- fact: Roadmap epigenome name for E062
+  source: Roadmap Epigenomics consolidated epigenome list (Roadmap Epigenomics Consortium 2015, Nature 518:317); not
+    cross-checked against a stored record in this repository

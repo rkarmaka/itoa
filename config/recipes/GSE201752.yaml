@@ -1,0 +1,93 @@
+# Verified Dataset Recipe for GSE201752 (Estupinan-Moreno et al. 2022: FACS-sorted CD14+CD15- peripheral blood
+# monocytes from 113 donors aged 55-92 y [31 healthy controls HD + 82 giant cell arteritis patients ACT/RT/RNT], EPIC).
+# Reads raw IDAT pairs + Illumina EPIC manifest directly from GSE201752_RAW.tar via itoa.io.idat + itoa.preprocessing.epic
+# (beta = M / (M + U + 100), minfi detectionP <= 0.01 & beads >= 3, minfi getSex array-inferred sex).
+schema: itoa-dataset-recipe/1
+dataset: GSE201752
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: >-
+    Confirmed 113/113 paired Grn/Red .idat.gz arrays + Illumina EPIC manifest (GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz)
+    inside GSE201752_RAW.tar, 113 unique donors aged 55-92 y (31 HD healthy, 33 RT, 29 RNT, 20 ACT), exact-match
+    Roadmap E029 monocyte chromatin segmentation, and Zhou EPIC hg19 coordinates + probe masks. Array-inferred sex
+    via minfi getSex resolves the 3 undefined GEO Sex='H' records without overwriting raw metadata.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: gsm
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - classification
+    exclude_sample_keys:
+    - key: GSM6070675
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 44.1% of autosomal EPIC probes."
+    - key: GSM6070599
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 43.5% of autosomal EPIC probes."
+    - key: GSM6070580
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 38.7% of autosomal EPIC probes."
+    - key: GSM6070623
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 25.6% of autosomal EPIC probes."
+    - key: GSM6070573
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 20.3% of autosomal EPIC probes."
+    - key: GSM6070617
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 17.9% of autosomal EPIC probes."
+    - key: GSM6070592
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 11.2% of autosomal EPIC probes."
+    - key: GSM6070583
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 7.9% of autosomal EPIC probes."
+    - key: GSM6070606
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 7.8% of autosomal EPIC probes."
+    - key: GSM6070586
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 7.3% of autosomal EPIC probes."
+    - key: GSM6070582
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 6.5% of autosomal EPIC probes."
+    - key: GSM6070581
+      reason: "Failed IDAT QC: minfi detectionP > 0.01 on 5.8% of autosomal EPIC probes."
+    notes: Each GSM represents one independent participant (101 QC-passing donors aged 55-92 y after excluding 12 arrays with >5% failed detectionP).
+  assertions:
+  - kind: values_in
+    column: classification
+    allowed: [HD, RT, RNT, ACT]
+    reason: Confirm clean four-level clinical classification coding (HD controls vs GCA subgroups ACT/RT/RNT).
+  keep_columns:
+  - gsm
+  - title
+  - age
+  - classification
+  - Sex
+  - sorter day
+matrix:
+  file: raw_tar
+  format: idat_tar
+  idat_manifest_member: GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  detection_threshold: 0.01
+  min_beads: 3
+  beta_offset: 100.0
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD14
+populations:
+  CD14:
+    description: FACS-sorted peripheral blood CD14+CD15- monocytes from 113 donors aged 55-92 y (31 HD healthy + 82 GCA patients; raw IDAT beta = M/(M+U+100), EPIC).
+    chromatin: roadmap_e029_hg19
+    chromatin_match: exact
+    chromatin_notes: Roadmap E029 (primary monocytes from peripheral blood) matches FACS-sorted CD14+CD15- monocytes directly.
+excluded_populations: {}
+notes: Only open purified CD14+ monocyte cohort covering MESA's late-life window (55-92 y). Raw IDAT betas use M/(M+U+100) without background/dye normalization and complete-case filtering at detectionP <= 0.01 and beads >= 3; raw archive under data/ is never modified.

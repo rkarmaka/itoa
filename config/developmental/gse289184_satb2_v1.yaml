@@ -1,0 +1,44 @@
+# Pre-specified Wave 3A Developmental Remodeling Study (Claim V1): GSE289184 SATB2+ cortical neurons.
+# Tests Claim V1 in human sorted prefrontal cortex neuronal nuclei across prenatal and early postnatal
+# maturation (8 pcw to 8 years, n=44, Infinium EPIC). Strictly isolated from adult-aging tallies (Guardrail #8).
+schema: itoa-developmental-study/1
+id: gse289184_satb2_v1
+title: Human prefrontal cortex SATB2+ neuronal development (8 pcw to 8 years; Claim V1)
+standing: prespecified_replication
+standing_notes: Fresh human sorted cortical neuronal cohort never inspected for ITOA metrics; directly tests Claim V1 on the same species, EPIC platform, and E073 cortex tissue proxy as adult cortical neurons (GSE279509 NeuNPos).
+dataset: GSE289184
+population: SATB2Pos
+output: developmental/gse289184_satb2_v1
+stage_source: numeric_bins
+stage_bins:
+- name: early_prenatal
+  label: Early prenatal (8-12 pcw)
+  min_inclusive: 8.0
+  max_exclusive: 12.5
+- name: mid_fetal
+  label: Mid-to-late fetal (13-28 pcw)
+  min_inclusive: 12.5
+  max_exclusive: 29.0
+- name: infant
+  label: Infant (0-1 yr)
+  min_inclusive: 29.0
+  max_exclusive: 100.0
+- name: child
+  label: Child (2-8 yr)
+  min_inclusive: 100.0
+  max_exclusive: 500.0
+developmental_stages:
+- early_prenatal
+- mid_fetal
+- infant
+- child
+forward_ref: early_prenatal
+reversed_ref: child
+v1_thresholds:
+  adult_benchmark_D: 0.001436
+  min_fold_over_adult: 5.0
+  min_systematic_share: 0.50
+n_boot: 500
+seed: 42
+epsilon: 1.0e-06
+notes: Pre-specified 4-stage cortical developmental binning covering all 44 SATB2+ donors (n=17, 18, 4, 5) without dropping any sample; each stage has n>=4 so both full-anchor LOO and held-out reference-split MSE reversal tests are well-defined. Specifically, prenatal-to-childhood methylation remodeling is normal cortical maturation, not deterioration.

@@ -1,0 +1,107 @@
+# Dataset manifest (GSE175758). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE175758
+title: Sorted AML blasts and T cells before and during decitabine treatment (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE175758
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175758
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood or bone marrow of AML patients (not stated per sample)
+  cell_type: AML blasts and T cells, per the GEO "cell.type" field
+  preparation: serially sorted per the series title
+  notes: none
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE175758_GEO_processed.txt.gz: tab-separated; 265 columns; 485,512 lines after the header; per-sample columns:
+      132 sample-named, 132 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named
+      columns shown range 0.48 to 0.902. Submitter processing (GEO data_processing): preprocessRaw function from minfi (V1.36)
+      R package normalized data: Average Beta'
+    comparability: Unnormalized (minfi preprocessRaw) betas of sorted leukaemic and T cells; not comparable with normalized
+      betas from other series without reprocessing.
+design:
+  type: time-course
+  description: 'Blasts and T cells at day 0, 8 and 15 of decitabine course 1 (and some of course 2). 132 samples. Source
+    names: blasts 100, T_cells 32. Time or stage variable: day (and course).'
+  n_samples: 132
+  n_donors: unknown
+  variables:
+  - cell.type
+  - day
+  - course
+  - gender
+source:
+  provider: NCBI GEO
+  citation: GEO series "Methylation data of serially sorted primary AML patient blasts prior and after treatment with the
+    DNMT inhibitor decitabine (DAC)"; PubMed 37024521 (from the GEO series record); GEO contributors G Andrieux, G Greve,
+    N Blagitko-Dorfs
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE175758
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE175758_series_matrix.txt.gz
+  kind: file
+  bytes: 7121
+  sha256: 79cd0f044a4bc1a4cf8137db78b03fbd5011407fec31fb46f310e7715ec51697
+  checksum_source: data/GSE175758/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175758/matrix/GSE175758_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 132 samples'
+- id: processed_geo_processed
+  role: processed
+  root: dataset
+  path: GSE175758_GEO_processed.txt.gz
+  kind: file
+  bytes: 606416942
+  sha256: 15424459849032e53e8f83a9836b48b10e97b3fcf13f9f4cd1ce6a26d441f71d
+  checksum_source: data/GSE175758/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175758/suppl/GSE175758_GEO_processed.txt.gz
+  description: 'tab-separated; 265 columns; 485,512 lines after the header; per-sample columns: 132 sample-named, 132 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.48 to
+    0.902'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - cell.type
+  - day
+  - course
+  - gender
+  notes: 'gender: male 76, female 56; cell.type: blasts 100, T_cells 32; course: 1 120, 2 12; day: 0 52, 8 52, 15 28'
+processing:
+  requirements:
+  - about 606 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: titles carry a sample number (e.g. 01001) that may identify the patient; the record does not say so
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE175758/GSE175758_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE175758/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

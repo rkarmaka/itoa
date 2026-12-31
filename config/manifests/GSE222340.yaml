@@ -1,0 +1,106 @@
+# Dataset manifest (GSE222340). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE222340
+title: Sperm from 10 men sampled twice 10-18 years apart (WGBS)
+accessions:
+- repository: GEO
+  id: GSE222340
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222340
+- repository: GEO platform
+  id: GPL11154
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: semen (sperm)
+  cell_type: sperm
+  preparation: sperm DNA per the GEO tissue field
+  notes: Coordinates are on T2T-CHM13, not hg19 or hg38.
+modality:
+  type: dna_methylation
+  assay: whole-genome bisulfite sequencing
+  platform: GPL11154
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 20 per-sample files from GEO (20 .meth.gz); member list in GEO filelist.txt;
+      not extracted). Submitter processing (GEO data_processing): FASTQ files were trimmed using trim-galore version 0.6.7
+      Trimmed reads were mapped to the human telomere-to-telomere assembly v2.0 using abismal v3.1.1 mapped reads were processed
+      using DNMTools v1.1.0. Paired-end mates were merged using dnmtools format The resulting single-end SAM output was
+      sorted using SAMTools v1.13 through the samtools sort command Duplicates were removed using the dnmtools uniq command
+      Counts ... (truncated; full text in the series matrix)'
+    comparability: Read-level CpG methylation of sperm; not comparable with array betas or somatic cells.
+design:
+  type: longitudinal
+  description: 'Each donor gave a younger and an older sample; ages are in the titles and the age field. 20 samples. Source
+    names: sperm 20. Time or stage variable: age.'
+  n_samples: 20
+  n_donors: 10
+  variables:
+  - subject
+  - age
+  - age group
+source:
+  provider: NCBI GEO
+  citation: GEO series "Longitudinal study of the human sperm methylome aging through whole-genome bisulfite sequencing";
+    PubMed 37550724 (from the GEO series record); GEO contributors T Jenkins, K Aston, G de Sena Brandine
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE222340
+reference:
+  genome_build: human telomere-to-telomere assembly v2.0 (T2T-CHM13), per the GEO processing note (abismal, DNMTools)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE222340_series_matrix.txt.gz
+  kind: file
+  bytes: 2945
+  sha256: b5d9c421ba03d901058aabd83f22a543d541b819f5578a48cce5b1e64f976c5e
+  checksum_source: data/GSE222340/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222340/matrix/GSE222340_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 20 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE222340_RAW.tar
+  kind: file
+  bytes: 3296675840
+  sha256: d6d9b313ac37c3924dc25dadf96dac0b454b8e6bd32149e4998254c98f6d775b
+  checksum_source: data/GSE222340/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222340/suppl/GSE222340_RAW.tar
+  description: tar archive of 20 per-sample files from GEO (20 .meth.gz); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - subject
+  - age
+  - age group
+  notes: 'subject: Donor 1 2, Donor 2 2, Donor 3 2, Donor 4 2, Donor 5 2, Donor 6 2, and 4 more; age: 23 to 67 (20 values);
+    age group: younger 10, older 10'
+processing:
+  requirements:
+  - about 3.30 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: SEQ-gse222340-sperm
+  use: Longitudinal within-person human sperm WGBS Guardrail #6 test (config/sequencing/gse222340_sperm_longitudinal.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE222340/GSE222340_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE222340/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE222340 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

@@ -1,0 +1,121 @@
+# Dataset manifest (GSE66351). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE66351
+title: Sorted neuronal and glial nuclei from occipital cortex, with bulk frontal and temporal cortex, in Alzheimer's disease
+  and controls (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE66351
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66351
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem cortex (occipital for sorted fractions; frontal and temporal for bulk samples)
+  cell_type: neuron or glia fractions (31 each, occipital cortex) and 128 bulk-tissue samples, per the GEO "cell type" field
+  preparation: occipital cortex separated into neuron- and glia-specific fractions (GEO sample description)
+  notes: The 128 bulk samples are cell mixtures; only the 62 sorted samples are in scope. Neuron and glia fractions of a
+    donor are paired; "Glia" is itself a mix of non-neuronal cells.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'raw per-sample files only (tar archive of 384 per-sample files from GEO (380 .idat.gz, 1 .xlsx.gz, 1 .1.1.bpm.txt.gz,
+      1 .1.1.csv.gz); member list in GEO filelist.txt; not extracted). Submitter processing (GEO data_processing): The raw
+      data was background corrected and scale-normalized in accordance with the manufacturer recommended procedures. Probes
+      with a detection p-value < 0.01 were removed and all samples were merged. The normalized data was corrected for array
+      batch effects using combat (sva package)'
+    comparability: Array methylation (ComBat-corrected per the GEO processing note) and raw IDATs.
+design:
+  type: case-control
+  description: 'Alzheimer''s disease and controls with Braak stage; 31 donors give sorted neuron and glia fractions and
+    65 other donors give bulk frontal and temporal cortex. 190 samples. Source names: Temporal Cortex 65, Frontal Cortex
+    63, Occipital Cortex 62. Time or stage variable: age; braak_stage.'
+  n_samples: 190
+  n_donors: 96
+  variables:
+  - cell type
+  - diagnosis
+  - braak_stage
+  - brain_region
+  - age
+  - Sex
+  - donor_id
+source:
+  provider: NCBI GEO
+  citation: GEO series "DNA methylation profiling of neuron and glia for the dissection of cell type, age and Alzheimer’s
+    disease-specific changes in the human brain"; PubMed 30045751 (from the GEO series record); GEO contributors G Gasparoni,
+    S Bultmann, P Lutsik
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE66351
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE66351_series_matrix.txt.gz
+  kind: file
+  bytes: 265017010
+  sha256: 09558aa3726e59554cfd43957a167552c25f0d902131fdd5a34aed630a642817
+  checksum_source: data/GSE66351/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66351/matrix/GSE66351_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 190 samples; also a value table of 481,868 rows x 190 sample columns'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE66351_RAW.tar
+  kind: file
+  bytes: 1804840960
+  sha256: 9d12f679428e5c2368e128e5c9e71f61d4ff146278135838f3f51a15b70815c4
+  checksum_source: data/GSE66351/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66351/suppl/GSE66351_RAW.tar
+  description: tar archive of 384 per-sample files from GEO (380 .idat.gz, 1 .xlsx.gz, 1 .1.1.bpm.txt.gz, 1 .1.1.csv.gz);
+    member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - cell type
+  - diagnosis
+  - braak_stage
+  - brain_region
+  - age
+  - Sex
+  - donor_id
+  notes: 'cell type: bulk 128, Glia 31, Neuron 31; diagnosis: AD 106, CTRL 84; braak_stage: 6 58, 0 50, 5 24, 4 20, 2 14,
+    1 12, and 2 more; brain_region: Temporal cortex 65, Frontal cortex 63, Occipital cortex 62; age: 18 to 97 (190 values);
+    Sex: F 101, M 89; donor_id: Dnr01 2, Dnr02 2, Dnr03 2, Dnr04 2, Dnr05 2, Dnr06 2, and 90 more'
+processing:
+  requirements:
+  - about 2.07 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse66351-cortex
+  use: Layer 1 occipital cortex Neuron & Glia late-life replication (results/studies/gse66351_cortex_replication)
+- id: PAIRED-gse66351-neuron-glia
+  use: Layer 1 same-donor occipital cortex paired Neuron vs Glia contrasts (results/paired/gse66351_neuron_vs_glia)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE66351/GSE66351_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE66351/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE66351 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

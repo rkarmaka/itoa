@@ -1,0 +1,97 @@
+# Verified Dataset Recipe for GSE234520 (Exeter FANS-sorted adult prefrontal cortex nuclei, Infinium EPIC).
+# CRITICAL PROVENANCE NOTE: Exact Sentrix-ID audit confirmed 51/112 GEO arrays (14/28 NeuN+, 13/24 Sox10+,
+# 11/17 IRF8+, 13/21 Double-) overlap with GSE279509. Any study on GSE234520 MUST be tagged standing: exploratory.
+schema: itoa-dataset-recipe/1
+dataset: GSE234520
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 112/112 GEO description_2 Sentrix IDs match GSE234520_normMeth.csv.gz (which also contains
+    36 extra unsubmitted Sentrix columns, 19 shared with GSE279509, explicitly permitted via allow_unmatched_matrix_columns),
+    1 clean technical replicate pair in NeuN+ (EX35, age 36, Sex F; aggregate_mean in float64), 1 missing age in
+    IRF8+ (EX11/GSM7470206; drop_missing_time=true), verified 51/112 Sentrix overlap with GSE279509, EPIC hg19
+    coordinates via Zhou InfiniumAnnotationV1, and Roadmap E073 DLPFC tissue proxy.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: description_2
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: true
+  replicate:
+    column: donor_id
+    duplicate_policy: aggregate_mean
+    consistency_columns:
+    - time
+    - Sex
+    notes: Leading EX<n> prefix of title identifies individual brain donors; EX35 has two clean NeuN+ technical replicates (both age 36, Sex F) averaged in float64.
+  derived_fields:
+    donor_id:
+      op: regex_extract
+      from: title
+      pattern: ^([^_]+)
+  assertions:
+  - kind: values_in
+    column: Sex
+    allowed: [M, F]
+    reason: Confirm clean binary Sex coding across retained sorted cortical fractions.
+  keep_columns:
+  - gsm
+  - title
+  - donor_id
+  - source_name
+  - description_2
+  - age
+  - Sex
+  - tissue
+matrix:
+  file: processed_matrix
+  delimiter: ","
+  quotechar: '"'
+  probe_column: 0
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+  allow_unmatched_matrix_columns: true
+  unmatched_matrix_columns_reason: GSE234520_normMeth.csv.gz holds 148 normalized EPIC Sentrix columns covering all 112 GEO GSMs plus 36 additional unsubmitted arrays (19 present in GSE279509).
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+populations:
+  NeuNPos:
+    description: FANS-sorted adult prefrontal cortex NeuN+ neuronal nuclei (27 unique donors across 28 arrays, ages 32-95, EPIC; 14/28 arrays overlap GSE279509).
+    filter:
+      column: source_name
+      equals: NeuN+
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted PFC NeuN+ nuclei.
+  Sox10Pos:
+    description: FANS-sorted adult prefrontal cortex SOX10+ oligodendrocyte-lineage nuclei (24 donors, ages 32-95, EPIC; 13/24 arrays overlap GSE279509).
+    filter:
+      column: source_name
+      equals: Sox10+
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted PFC SOX10+ nuclei.
+  IRF8Pos:
+    description: FANS-sorted adult prefrontal cortex IRF8+ microglial nuclei (16 age-annotated donors after dropping 1 NA-age sample EX11, ages 30-92, EPIC; 11/17 arrays overlap GSE279509).
+    filter:
+      column: source_name
+      equals: IRF8+
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted PFC IRF8+ microglial nuclei.
+excluded_populations:
+  DoubleNeg_TripleNeg_SATB2:
+    filter:
+      column: source_name
+      in: [Double-, Triple-, SATB2+, SATB2-]
+    reason: Double-/Triple- negative fractions are heterogeneous non-neuronal/mixed nuclei; SATB2+ (n=8) and SATB2- (n=5) have too few donors for cross-sectional aging decomposition.
+notes: Shares 51/112 GEO Sentrix arrays with GSE279509 (same Exeter lab). Strictly exploratory; must never be counted as an independent replication alongside GSE279509.

@@ -1,0 +1,74 @@
+# Verified Dataset Recipe for GSE56046 (MESA purified CD14+ monocytes, Infinium 450K).
+# Ingests all 1,202 verified monocyte donors; study-specific cutoffs (e.g. minimum_age, contamination_quantile)
+# belong in Study Configs (ADR-0002). Uses float32 storage for exact parity with legacy mesa.py / derived/beta_v1.
+schema: itoa-dataset-recipe/1
+dataset: GSE56046
+review:
+  status: verified
+  reviewed_by: phase1-grill-with-docs
+  reviewed_at: '2026-12-15'
+  notes: Confirmed donor_id regex from GEO title, M-value expit(M ln 2) conversion in float32 for exact mesa.py and
+    derived/beta_v1 parity, Illumina GPL13534 hg19 coordinates, and Roadmap E029 monocyte chromatin mapping.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: donor_id
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    notes: Each MESA participant ID (prefix of GEO sample title) is one independent monocyte donor.
+  derived_fields:
+    donor_id:
+      op: regex_extract
+      from: title
+      pattern: ^(\d+)
+  keep_columns:
+  - gsm
+  - title
+  - donor_id
+  - age
+  - racegendersite
+  - ChIP
+  - well
+  - bcell
+  - tcell
+  - nkcell
+  - neutro
+  - plaque
+  - cac
+matrix:
+  file: normalized_matrix
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: m
+  value_suffix: .Mvalue
+  detection_suffix: .detectionPval
+  storage_dtype: float32
+  missingness: complete_case
+  autosomal_cg_only: true
+  beta_cache:
+    beta: beta_cache_beta
+    probe_ids: beta_cache_probe_ids
+    samples: beta_cache_samples
+    det_fail: beta_cache_det_fail
+    det_max: beta_cache_det_max
+    prefer: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD14
+populations:
+  CD14:
+    description: MESA purified peripheral CD14+ monocytes (1,202 donors; age from Exam 1, cells from Exam 5).
+    chromatin: roadmap_e029_hg19
+    chromatin_match: exact

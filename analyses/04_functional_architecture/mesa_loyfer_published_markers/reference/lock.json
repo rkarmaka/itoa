@@ -1,0 +1,97 @@
+{
+  "written_utc": "2026-12-08T01:13:22+00:00",
+  "constants": {
+    "DOI": "10.1038/s41586-022-05580-6",
+    "S12_URL": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-05580-6/MediaObjects/41586_2022_5580_MOESM4_ESM.xlsx",
+    "S12_SHA256": "b29ff29097f6bc990c81516c5b1fa0b461bff257dbe57c78dca6a622e88a5e7a",
+    "S12_SHEET": "Table S12",
+    "TARGET_GROUPS": {
+      "Blood-Mono+Macro": "published_mono",
+      "Blood-T": "published_T"
+    },
+    "LOYFER_PROFILES": {
+      "Monocyte": "Blood-Monocytes",
+      "CD4": "Blood-T-CD4",
+      "CD8": "Blood-T-CD8",
+      "NK": "Blood-NK",
+      "B": "Blood-B",
+      "Granulocyte": "Blood-Granulocytes",
+      "CD4_naive": "Blood-T-Naive-CD4",
+      "CD4_central_memory": "Blood-T-CenMem-CD4",
+      "CD4_effector_memory": "Blood-T-EffMem-CD4"
+    },
+    "SPEC_MIN_COV": 10,
+    "SPEC_TAU": 0.3,
+    "NONID_MAX_DIFF": 0.1,
+    "NONID_MAX_SUBTYPE_DIFF": 0.2,
+    "CGI_CLASS": {
+      "Island": "Island",
+      "N_Shore": "Shore",
+      "S_Shore": "Shore",
+      "N_Shelf": "Shelf",
+      "S_Shelf": "Shelf",
+      "OpenSea": "OpenSea"
+    },
+    "MATCH_FEATURES": [
+      "q_loyfer_own",
+      "young_mean",
+      "young_log_sd"
+    ],
+    "MATCH_CALIPERS": [
+      0.05,
+      0.03,
+      0.25
+    ],
+    "K_PUBLISHED": 20,
+    "K_LOCKED": 1,
+    "MATCH_SEED": 20261209,
+    "REF_AGE": 50.0,
+    "OLD_AGE": 75.0,
+    "DECADE": 10.0,
+    "YOUNG_BAND": [
+      45,
+      54
+    ],
+    "OLD_BAND": [
+      65,
+      120
+    ],
+    "GRID": [
+      45,
+      75
+    ],
+    "N_BOOT": 2000,
+    "BOOT_SEED": 11,
+    "N_SET_BOOT": 2000,
+    "SET_BOOT_SEED": 21,
+    "N_PERM": 2000,
+    "PERM_SEED": 22,
+    "KL_EPS": 1e-06,
+    "PRIMARY": "Primary: mean over CpGs of |per-CpG age slope| (beta per decade; OLS beta ~ 1 + (age-50)/10 + sex within cell type, matched cohort), published Loyfer 450K markers minus their cell-type-matched non-identity controls, averaged over monocytes and CD4 with equal weight. Resistance is concluded only when the 95% paired donor-bootstrap interval AND the donor x matched-set interval both lie entirely below 0; a difference whose donor-bootstrap interval alone excludes 0 is reported as specific to these CpGs."
+  },
+  "constants_sha256": "dee7bcf794030690ad475c1ee2e49de7c88692e9d66a03439a3c148318aae59d",
+  "files_sha256": {
+    "reference/published_markers_verified.csv": "82dc55f3fcb0372856ab258b79294ae057de5cd4471c761f60172b14da17c68f",
+    "reference/panels.json": "0281d1118da6f37d55f1c76ab30ecb0f064f0817d32e53bba682af88b91078d2",
+    "reference/matched_controls.csv": "4d74811387b142ce67a0f7b5040e51cdce6b76bca66a8d82a5b1abdc38624cd8"
+  },
+  "base_lock_sha256": "9d14c5a6323ef98faf6c563a6d05ab4157bbb9f0556f08a5d83101fb6f194230",
+  "base_lock_written": "2026-12-07 23:37 UTC",
+  "panel_sizes": {
+    "published_all": 42,
+    "published_mono": 23,
+    "published_T": 19,
+    "published_discriminating": 32,
+    "published_all50_technical_sensitivity": 50,
+    "locked_8577": 8577,
+    "all_eligible": 360284,
+    "bg_published_monocyte": 708,
+    "bg_published_cd4": 665,
+    "bg_locked_monocyte": 7984,
+    "bg_locked_cd4": 8278,
+    "bg_published_joint": 1373,
+    "bg_locked_joint": 16262
+  },
+  "non_identity_pool": 272350,
+  "primary": "Primary: mean over CpGs of |per-CpG age slope| (beta per decade; OLS beta ~ 1 + (age-50)/10 + sex within cell type, matched cohort), published Loyfer 450K markers minus their cell-type-matched non-identity controls, averaged over monocytes and CD4 with equal weight. Resistance is concluded only when the 95% paired donor-bootstrap interval AND the donor x matched-set interval both lie entirely below 0; a difference whose donor-bootstrap interval alone excludes 0 is reported as specific to these CpGs."
+}

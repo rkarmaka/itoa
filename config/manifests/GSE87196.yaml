@@ -1,0 +1,115 @@
+# Dataset manifest (GSE87196). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE87196
+title: BLUEPRINT haematopoietic stem, progenitor and mature cell types from fetal liver, cord blood, bone marrow and blood
+  (micro-WGBS)
+accessions:
+- repository: GEO
+  id: GSE87196
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE87196
+- repository: GEO platform
+  id: GPL11154
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: fetal liver, cord blood, bone marrow, peripheral blood (mobilized or not; see the paper)
+  cell_type: 17 FACS-sorted types from HSC and MPP through lineage progenitors to mature cells
+  preparation: FACS, 1 to 1,000 cells per library ("cell number" field)
+  notes: Libraries from 1-10 cells are very sparse.
+modality:
+  type: dna_methylation
+  assay: micro whole-genome bisulfite sequencing (low-input)
+  platform: GPL11154
+  measurement:
+    feature: CpG site (read-level calls)
+    values: 'raw per-sample files only (tar archive of 639 per-sample files from GEO (639 .txt.gz); member list in GEO filelist.txt;
+      not extracted). Submitter processing (GEO data_processing): After de-multiplexing and adapter removal, we aligned
+      reads using Bismark (parameters: -bowtie2; Bismark version: v0.12.2, Bowtie version: v2.2.9 )  to the human reference
+      genome (GRCh38). Duplicate reads were discarded and DNA methylation calls were extracted. Reads containing fewer than
+      three cytosines outside a CpG context that have been converted to thymines were discarded, which effectively removes
+      unconverted ... (truncated; full text in the series matrix)'
+    comparability: Read-level CpG methylation from low-input libraries; coverage varies by cell number; not comparable with
+      array betas without a validated mapping.
+design:
+  type: atlas
+  description: 'Differentiation hierarchy with several donors per tissue and low-input libraries. 639 samples. Source names:
+    Hematopoietic stem cell 108, Multipotent progenitor 97, Megakaryocyte 71, Immature lymphoid progenitor 0 56, Granulocyte
+    macrophage progenitor 55, Common lymphoid progenitor 54, Common myeloid progenitor 52, Immature lymphoid progenitor
+    1 33, and 9 more. Time or stage variable: differentiation stage; age group per donor.'
+  n_samples: 639
+  n_donors: unknown
+  variables:
+  - cell type
+  - tissue
+  - donor number
+  - Sex
+  - age group
+  - cell number
+source:
+  provider: NCBI GEO
+  citation: GEO series "DNA methylation profiles of human hematopoietic progenitors [BLUEPRINT hematopoietic progenitors]";
+    PubMed 27867036 (from the GEO series record); GEO contributors M Farlik, F Halbritter, F Müller
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE87196
+reference:
+  genome_build: GRCh38 (GEO processing note, Bismark)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE87196_series_matrix.txt.gz
+  kind: file
+  bytes: 22859
+  sha256: 1c4244e65eff0fbb85cb2ed9394a0e559a19096543459250de394afd53b2de91
+  checksum_source: data/GSE87196/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87196/matrix/GSE87196_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 639 samples'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE87196_RAW.tar
+  kind: file
+  bytes: 8320849920
+  sha256: 545a438d46f446fba051d654fedea506a581640719ae98ef1982fc94ea58891b
+  checksum_source: data/GSE87196/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87196/suppl/GSE87196_RAW.tar
+  description: tar archive of 639 per-sample files from GEO (639 .txt.gz); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - cell type
+  - tissue
+  - donor number
+  - Sex
+  - age group
+  - cell number
+  notes: 'cell type: HSC 108, MPP 97, MK 71, MLP0 56, GMP 55, CLP 54, and 11 more; tissue: peripheral_blood 423, bone_marrow
+    102, cord_blood 101, fetal_liver 13; donor number: 1 to 10 (639 values); Sex: M 459, F 180; age group: NA 229, 0 101,
+    50 99, 60 73, 65 72, 55 22, and 3 more; cell number: 10 305, 1 183, 50 84, 1000 57, 5 10'
+processing:
+  requirements:
+  - about 8.32 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: '"donor number" runs 1-10 within the series but may restart per tissue; a donor count cannot be read with confidence'
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE87196/GSE87196_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE87196/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE87196 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

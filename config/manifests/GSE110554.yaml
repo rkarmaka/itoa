@@ -1,0 +1,136 @@
+# Dataset manifest (GSE110554). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE110554
+title: MACS-purified blood leukocyte subtypes and artificial DNA mixtures, FlowSorted.Blood.EPIC reference (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE110554
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110554
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: neutrophils, monocytes, B cells, NK cells, CD4+ T cells or CD8+ T cells (37 purified samples), and 12 artificial
+    DNA mixtures, per the GEO "cell type" field
+  preparation: magnetic-activated cell sorting per the source name "MACS purified blood cells"; purity (%) is recorded for
+    purified samples
+  notes: Six cell types in one series, six or seven samples each; analyse one cell type at a time. The 12 MIX samples are
+    artificial DNA mixtures, not homogeneous cell populations. CD4+ T cells include one technical replicate (Th2535-1, Th2535-2).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE110554_signals.txt.gz: tab-separated; 148 columns; 866,091 lines after the header; per-sample columns: 49
+      unmethylated signal, 49 methylated signal, 49 detection p-value; 1 identifier or annotation column (ID_REF); 49 GEO
+      samples matched by description. Submitter processing (GEO data_processing): BeadStudio software'
+    comparability: Array signal intensities and series-matrix values of MACS-purified leukocytes; the MIX samples are not
+      homogeneous, and cell types are not comparable with one another or with whole blood.
+design:
+  type: other
+  description: 'Reference library for blood-cell deconvolution. Series design: neutrophils 6, monocytes 6, B cells 6, CD4+
+    T cells 7 (six samples and one technical replicate), CD8+ T cells 6, NK cells 6, and 12 DNA mixtures whose cell-type
+    percentages are recorded per sample. 49 samples. Source names: MACS purified blood cells 49. Time or stage variable:
+    age (purified samples; NA for mixtures).'
+  n_samples: 49
+  n_donors: unknown
+  variables:
+  - cell type
+  - purity
+  - Sex
+  - age
+  - bmi_clas
+  - ethnicity_wide
+  - smoker
+  - cd4t
+  - cd8t
+  - bcell
+  - nk
+  - mono
+  - neu
+  - replicate
+source:
+  provider: NCBI GEO
+  citation: 'GEO series "FlowSorted.Blood.EPIC: An optimized library for reference-based deconvolution of whole-blood biospecimens
+    assayed using the Illumina HumanMethylationEPIC BeadArray (II)"; PubMed 29843789, 35140201, 36127421 (from the GEO series
+    record); GEO contributors L Salas, D Koestler, R Butler'
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE110554
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE110554_series_matrix.txt.gz
+  kind: file
+  bytes: 218262661
+  sha256: bf2c1cde2629dfcbe841c8b071120f1daf1c2abeb7448e7d453881b3f50d2872
+  checksum_source: data/GSE110554/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE110nnn/GSE110554/matrix/GSE110554_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 49 samples; also a value table of 866,091 rows x 49 sample columns'
+- id: processed_signals
+  role: processed
+  root: dataset
+  path: GSE110554_signals.txt.gz
+  kind: file
+  bytes: 214130929
+  sha256: d9016aa353772bde1f1354ecb236db4bdf1ac89b6369a4d336cfdd8e66905a97
+  checksum_source: data/GSE110554/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE110nnn/GSE110554/suppl/GSE110554_signals.txt.gz
+  description: 'tab-separated; 148 columns; 866,091 lines after the header; per-sample columns: 49 unmethylated signal,
+    49 methylated signal, 49 detection p-value; 1 identifier or annotation column (ID_REF); 49 GEO samples matched by description'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_signals: columns matched to 49 GEO samples by description'
+  fields:
+  - cell type
+  - purity
+  - Sex
+  - age
+  - bmi_clas
+  - ethnicity_wide
+  - smoker
+  - cd4t
+  - cd8t
+  - bcell
+  - nk
+  - mono
+  - neu
+  - replicate
+  notes: 'cell type: MIX 12, CD4T 7, Neu 6, NK 6, Bcell 6, CD8T 6, and 1 more; cd4t: 0 to 100 (49 values); cd8t: 0 to 100
+    (49 values); bcell: 0 to 100 (49 values); nk: 0 to 100 (49 values); mono: 0 to 100 (49 values); neu: 0 to 100 (49 values);
+    purity: NA 12, 97 9, 95 5, 99 5, 94 4, 90 3, and 6 more; Sex: M 31, NA 12, F 6; age: NA 12, 25 4, 49 3, 21 3, 31 3,
+    20 2, and 16 more; bmi_clas: Overweight 18, NA 12, Obese 10, Normal 9; ethnicity_wide: Indo-European 21, NA 12, Mixed
+    8, African-American 6, East-Asian 2; smoker: No 30, NA 12, Yes 7; replicate: Th2535-1 2'
+processing:
+  requirements:
+  - about 432 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: no donor identifier on record; sample names (e.g. NKpan2510, B0044, WB1148) carry codes that are unique per purified
+    sample apart from the CD4+ T technical replicate pair Th2535-1 and Th2535-2, so whether cell types share donors cannot
+    be read from the record
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE110554/GSE110554_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE110554/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

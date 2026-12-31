@@ -1,0 +1,107 @@
+# Dataset manifest (GSE21304). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE21304
+title: CD138+ plasma cells from myeloma, MGUS, plasma-cell leukaemia and normal marrow, with B cells and cell lines (Infinium
+  27K)
+accessions:
+- repository: GEO
+  id: GSE21304
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE21304
+- repository: GEO platform
+  id: GPL8490
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: bone marrow and peripheral blood
+  cell_type: CD138+ plasma cells (MM, MGUS, PCL, normal), CD19+ B cells, myeloma cell lines
+  preparation: CD138+ or CD19+ selection per the source names
+  notes: Betas are in the series-matrix value table (GenomeStudio); about 27,000 CpGs.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation27 BeadChip
+  platform: GPL8490
+  measurement:
+    feature: CpG probe
+    values: 'raw per-sample files only (tar archive of 1 per-sample files from GEO (1 .1.2.csv.gz); member list in GEO filelist.txt;
+      not extracted). Submitter processing (GEO data_processing): files were analyzed in GenomeStudio (Illumina) as per
+      manufacturers (Illumina) instructions using the methylation module v1.5.5, and are described as beta values'
+    comparability: GenomeStudio betas on the 27K array; not directly comparable with 450K/EPIC processing.
+design:
+  type: case-control
+  description: 'Normal plasma cells and B cells compared with MGUS, myeloma and plasma-cell leukaemia; nine myeloma cell
+    lines. 190 samples. Source names: CD138+ bone marrow cells 168, Cell line 9, CD138+ peripheral blood 7, CD19+ peripheral
+    blood cells 6. Time or stage variable: disease stage (normal, MGUS, MM, PCL).'
+  n_samples: 190
+  n_donors: unknown
+  variables:
+  - tissue
+  - cell type
+  - myeloma translocation
+  - cell line
+source:
+  provider: NCBI GEO
+  citation: GEO series "Aberrant global methylation patterns affect the molecular pathogenesis and prognosis of human multiple
+    myeloma"; PubMed 20944071, 23699600 (from the GEO series record); GEO contributors B Walker, G Morgan
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE21304
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE21304_series_matrix.txt.gz
+  kind: file
+  bytes: 22367415
+  sha256: 98b3cd312da77652cfcbcc71ed4ecc01ee7677f46af77eedbb49edd8dbfcb61d
+  checksum_source: data/GSE21304/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21304/matrix/GSE21304_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 190 samples; also a value table of 27,578 rows x 190 sample columns'
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE21304_RAW.tar
+  kind: file
+  bytes: 6031360
+  sha256: d62dc9234e9d6d6a596212499e870978571d2919953ae0dd58a89c361a0b6aa9
+  checksum_source: data/GSE21304/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21304/suppl/GSE21304_RAW.tar
+  description: tar archive of 1 per-sample files from GEO (1 .1.2.csv.gz); member list in GEO filelist.txt; not extracted
+samples:
+  metadata_file: series_matrix
+  key: file names in the RAW archive start with the GSM accession
+  fields:
+  - tissue
+  - cell type
+  - myeloma translocation
+  - cell line
+  notes: 'tissue: bone marrow 168, peripheral blood 13; cell type: Multiple myeloma plasma cell 161, Plasma cell leukaemia
+    cell 14, B cell 6, MGUS plasma cell 4, Normal plasma cell 3; myeloma translocation: No split 66, t(11;14) 34, Not known
+    19, t(4;14) 15, t(?;14) 15, t(14;16) 7, and 2 more; cell line: RPMI8226 1, U266 1, H929 1, KMS11 1, KMS12 1, KMS26 1,
+    and 3 more'
+processing:
+  requirements:
+  - about 28 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: no donor identifier on record
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE21304/GSE21304_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE21304/fetch_inventory.csv
+- fact: RAW archive member list
+  source: GEO filelist.txt for GSE21304 (fetched 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

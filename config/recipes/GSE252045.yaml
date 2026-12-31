@@ -1,0 +1,88 @@
+# Verified Dataset Recipe for GSE252045 (Tomusiak et al. 2023: FACS-sorted peripheral blood immune subsets from
+# 16 healthy adults aged 29-77 y, Infinium EPIC). Uses GSE252045_Tomusiak2023_metadata.csv.gz and
+# GSE252045_Tomusiak2023_beta_values_normalized.tsv.gz (130 arrays keyed by unique_id DAT1..DAT130).
+schema: itoa-dataset-recipe/1
+dataset: GSE252045
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: >-
+    Confirmed 130/130 unique_id matches between Tomusiak2023_metadata.csv.gz and Tomusiak2023_beta_values_normalized.tsv.gz
+    (comma-separated EPIC betas despite .tsv.gz suffix), retaining CD8_CM (n=16 healthy donors, ages 29-77 y) and
+    CD8_Naive (n=15 healthy donors, ages 29-73 y) while explicitly excluding bulk PBMC (n=25) and under-powered
+    small subsets (n <= 9 donors each). EPIC hg19 manifest + Zhou EPIC probe mask; Roadmap E034 primary T cell subtype match.
+unresolved: []
+metadata:
+  source: tomusiak2023_metadata
+  format: tabular_csv
+  sample_key:
+    column: unique_id
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - sex
+    notes: donor_id uniquely identifies each healthy adult within CD8_CM (n=16) and CD8_Naive (n=15).
+  assertions:
+  - kind: values_in
+    column: sex
+    allowed: [Male, Female]
+    reason: Confirm clean binary sex coding across retained CD8 subsets.
+  keep_columns:
+  - unique_id
+  - donor_id
+  - sample_id
+  - chip_id
+  - cell_type
+  - cell_subset
+  - age
+  - sex
+  - study
+matrix:
+  file: processed_tomusiak2023_beta_values_normalized
+  delimiter: ","
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+populations:
+  CD8_CM:
+    description: FACS-sorted peripheral blood CD8+ central memory T cells from 16 healthy adults aged 29-77 y (EPIC).
+    filter:
+      column: cell_subset
+      equals: cd8_cm
+    chromatin: roadmap_e034_hg19
+    chromatin_match: subtype
+    chromatin_notes: Roadmap E034 (primary T cells from peripheral blood) is a subtype-level match for CD8+ central memory T cells.
+  CD8_Naive:
+    description: FACS-sorted peripheral blood CD8+ naive T cells from 15 healthy adults aged 29-73 y (EPIC; 15 shared donors with CD8_CM).
+    filter:
+      column: cell_subset
+      equals: cd8_naive
+    chromatin: roadmap_e034_hg19
+    chromatin_match: subtype
+    chromatin_notes: Roadmap E034 (primary T cells from peripheral blood) is a subtype-level match for CD8+ naive T cells.
+excluded_populations:
+  PBMC_Bulk:
+    filter:
+      column: cell_subset
+      equals: pbmc
+    reason: Unsorted PBMC samples (n=25 across 9 donors) are heterogeneous mixtures excluded from homogeneous cell-type analyses.
+  Small_Immune_Subsets:
+    filter:
+      column: cell_subset
+      in: [cd4_cm, cd4_naive, cd4_em_temra, naive, switched_memory, cd56_bright, classical, cd8_em, cd8_em_temra, cd8_temra]
+    reason: Remaining sorted subsets have only 2-9 unique donors each (insufficient for held-out reference + evaluation aging decomposition).
+notes: Small healthy adult cohort (n=16 CD8_CM, n=15 CD8_Naive); low statistical power is explicitly noted in Study Configs.

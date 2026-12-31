@@ -1,0 +1,33 @@
+# Paired Cross-Lineage Study: GSE137594 CD19+ B cells vs. GSE137593 CD4+ T cells (Newcastle Early Arthritis Clinic).
+# Cross-series pairing across 81 identical EA<n> patients (100% matching age, gender, and working diagnosis; EPIC).
+schema: itoa-paired-study/1
+id: gse137594_cd19_vs_gse137593_cd4
+title: Newcastle Early Arthritis same-donor CD19+ B vs. CD4+ T cells (C3b & I1)
+standing: prespecified_replication
+standing_notes: Fresh cross-series pairing of GSE137594 (CD19+ B) and GSE137593 (CD4+ T) across 81 identical
+  early-arthritis clinic patients (PubMed 31945409; minfi functional-normalized EPIC betas). Fixed <45 y reference
+  holds out young donors identically across both lineages to evaluate C3b (45-54 vs. 65-74 y) and I1 (ages 50-75 y).
+dataset_a: GSE137594
+population_a: CD19
+dataset_b: GSE137593
+population_b: CD4
+output: paired/gse137594_cd19_vs_gse137593_cd4
+reference:
+  rule: age_below
+  max_age_exclusive: 45
+band_contrast:
+  young: [45, 54]
+  old: [65, 74]
+age_grid: [50.0, 75.0]
+covariates: [gender, diagnosis_group]
+categorical: [gender, diagnosis_group]
+consistency_columns: [gender, diagnosis_group]
+esc_chromatin: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+clocks:
+  CLK_Hannum: biolearn_hannum_clock
+  CLK_Horvath1: biolearn_horvath1_clock
+  CLK_PhenoAge: biolearn_phenoage_clock
+panel_thresholds: [0.20, 0.30]
+n_boot: 500
+seed: 42

@@ -1,0 +1,182 @@
+# Dataset manifest (GSE56581). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE56581
+title: MESA CD4+ T-cell methylation (Illumina 450K)
+accessions:
+- repository: GEO
+  id: GSE56581
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56581
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: unknown
+  cell_type: CD4+ T cells
+  preparation: anti-CD4 magnetic beads
+  notes: Collected at MESA Exam 5. Every participant also has a GSE56046 monocyte array with the same recorded age; no CD4
+    array shares a chip with the same participant's monocyte array.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: GEO-normalized methylation matrix and raw signal intensities; derived caches hold beta values
+    scale: beta in [0, 1]
+    comparability: Array probe-level methylation of a purified cell population; comparable with GSE56046 only with the chip-series
+      confounding stated in A4. Not interchangeable with sequencing read fractions or other modalities without an explicit
+      mapping.
+design:
+  type: cross-sectional
+  description: MESA participants, one CD4 array each; the same participants have GSE56046 monocyte arrays
+  n_samples: 214
+  n_donors: 214
+  variables:
+  - age
+  - participant id
+source:
+  provider: NCBI GEO
+  citation: unknown
+  retrieved: series matrix 2026-12-07; supplementary files 2026-12-07T23:22Z
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE56581
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    dataset: GSE56046
+    file: illumina_450k_manifest
+files:
+- id: readme
+  role: documentation
+  root: dataset
+  path: raw/GSE56581_README.txt
+  kind: file
+  bytes: 1649
+  sha256: 59820e45507663fcef971d53bdf79c82959fd89fcfad0b3bf413b97bda72c670
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: metadata/GSE56581_series_matrix.txt.gz
+  kind: file
+  bytes: 18616
+  sha256: eab3dafa758ac155c706bffc041ea20c9a4be8d13dd5c09108c505253ad497a4
+  checksum_source: data/GSE56581/metadata/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56581/matrix/GSE56581_series_matrix.txt.gz
+- id: normalized_matrix
+  role: processed
+  root: dataset
+  path: raw/GSE56581_methylome_normalized.txt.gz
+  kind: file
+  bytes: 870237751
+  sha256: 38c91762269e8492effaad30e37a9e46b3bd2382b57dbf344ad7a4950d7875d7
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56581/suppl/GSE56581_methylome_normalized.txt.gz
+- id: signal_intensities
+  role: raw
+  root: dataset
+  path: raw/GSE56581_methylome_signal_intensities.txt.gz
+  kind: file
+  bytes: 1788777971
+  sha256: 0cbff259f75e5de370e722ed9ac23813d2a202a863c1b83cd488f4420a6b1be1
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56581/suppl/GSE56581_methylome_signal_intensities.txt.gz
+- id: beta_cache
+  role: derived
+  root: dataset
+  path: derived/beta_v1
+  kind: directory
+  sha256: null
+  checksum_status: directory; SHA-256 of three members below
+  derived_from:
+  - normalized_matrix
+  description: beta cache (beta.npy, probe_ids.npy, samples.npy, det_fail.npy, det_max.npy)
+- id: beta_cache_beta
+  role: derived
+  root: dataset
+  path: derived/beta_v1/beta.npy
+  kind: file
+  bytes: 415654040
+  sha256: b6b3dbbbc65369472dced400662c7fcd57bd75c247708834b27b2460e6fc7667
+  checksum_source: results/itoa_framework_final/final_robustness/MANIFEST.json
+  derived_from:
+  - normalized_matrix
+- id: beta_cache_probe_ids
+  role: derived
+  root: dataset
+  path: derived/beta_v1/probe_ids.npy
+  kind: file
+  bytes: 31077056
+  sha256: 826ed985bcaf2f3db96025a96a304bfa3ee6d6b852cfa5806230042e21a008f2
+  checksum_source: results/itoa_framework_final/final_robustness/MANIFEST.json
+  derived_from:
+  - normalized_matrix
+- id: beta_cache_samples
+  role: derived
+  root: dataset
+  path: derived/beta_v1/samples.npy
+  kind: file
+  bytes: 5264
+  sha256: ee4c27363078d54494fcdc3493503ee9923ee4bb6fbe4d5ca356e64fffe9791c
+  checksum_source: results/itoa_framework_final/final_robustness/MANIFEST.json
+  derived_from:
+  - normalized_matrix
+- id: raw_beta_cache
+  role: derived
+  root: dataset
+  path: derived/raw_beta_v1
+  kind: directory
+  sha256: null
+  checksum_status: directory; per-file checksums not recorded
+  derived_from:
+  - signal_intensities
+  rebuild: analyses/aging/mesa_loyfer_identity/scripts/s00_fetch.py
+  description: raw beta = max(M,0) / (max(M,0) + max(U,0) + 100); no background, dye-bias or quantile normalization
+samples:
+  metadata_file: series_matrix
+  key: GEO sample accession; MESA participant id
+  fields:
+  - age
+  - participant id
+processing:
+  requirements:
+  - about 0.4 GB for derived/beta_v1 and 0.4 GB for derived/raw_beta_v1
+  steps:
+  - derived/raw_beta_v1 is written by the A4 fetch stage (s00_fetch.py) from the signal intensities
+studies:
+- id: A2
+  use: paired CD4 cohort
+- id: A4
+  use: CD4 side of the identity MI
+- id: A5
+  use: paired CD4 markers
+- id: A6
+  use: series matrix (participant overlap)
+- id: R
+  use: paired CD4 robustness
+unknowns:
+- field: biosample.tissue
+  reason: the source tissue is not recorded in the repository
+- field: source.citation
+  reason: no publication for GSE56581 is recorded in the repository
+provenance:
+- fact: 214 CD4+ samples, bead isolation, Exam 5, participant and chip overlap with GSE56046
+  source: data/GSE56581/README.md
+- fact: series matrix size and SHA-256
+  source: data/GSE56581/metadata/fetch_inventory.csv
+- fact: README, normalized matrix and signal-intensity sizes, SHA-256 and URLs
+  source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+- fact: beta_v1 member sizes and SHA-256
+  source: results/itoa_framework_final/final_robustness/MANIFEST.json
+- fact: raw-beta formula and writer
+  source: data/GSE56581/derived/raw_beta_v1/README.md
+- fact: data/GSE56581/README.md still says the matrix is not on disk; it was written before the 2026-12-07T23:22Z download
+  source: download_started_utc.txt and download_finished_utc.txt in data/GSE56581/raw (research checkout)

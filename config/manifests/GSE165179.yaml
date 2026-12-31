@@ -1,0 +1,111 @@
+# Dataset manifest (GSE165179). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE165179
+title: Transient reprogramming of human dermal fibroblasts (Gill et al.)
+accessions:
+- repository: GEO
+  id: GSE165179
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165179
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: dermal fibroblasts (cultured)
+  cell_type: starting adult fibroblasts, transiently reprogrammed intermediates and recovered cells, iPSCs
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC
+  platform: unknown
+  measurement:
+    feature: CpG probe (EPIC)
+    values: authors' NOOB betas with alternating detection P columns
+    scale: beta in [0, 1]
+    comparability: Array probe-level methylation of cultured cells; adult self-fidelity only (no youthful reference). Not interchangeable with other platforms or sequencing data without an explicit mapping.
+design:
+  type: time-course
+  description: '96 arrays: 3 starting fibroblasts (donors O1, O2, O3; ages 53, 53, 38), 2 iPSCs, 91 experimental samples;
+    two repeated experiments'
+  n_samples: 96
+  n_donors: unknown
+  variables:
+  - donor
+  - experiment
+  - induction days
+  - cell population
+source:
+  provider: NCBI GEO
+  citation: Gill et al. (as cited in docs/REJUVENATION_ANALYSIS.md)
+  retrieved: unknown
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: rejuvenation
+reference:
+  genome_build: hg19 (Zhou EPIC manifest)
+  annotations: []
+files:
+- id: processed_matrix
+  role: processed
+  root: dataset
+  path: GSE165179_Matrix_processed_transient.txt.gz
+  kind: file
+  bytes: 555597752
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+  description: CSV despite the .txt suffix
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE165179_series_matrix.txt.gz
+  kind: file
+  bytes: 7691
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: zhou_epic_hg19
+  role: annotation
+  root: dataset
+  path: EPIC.hg19.manifest.tsv.gz
+  kind: file
+  bytes: 49229365
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: illumina_epic_manifest
+  role: annotation
+  root: dataset
+  path: GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz
+  kind: file
+  bytes: 169013044
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+  description: recovered from a local GSE165180 archive
+- id: qc_cache
+  role: derived
+  root: dataset
+  path: qc_filtered.npz
+  kind: file
+  bytes: 535523043
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+  derived_from:
+  - processed_matrix
+samples:
+  notes: see the study records listed under provenance
+processing: {}
+studies:
+- id: RJ-GSE165179
+  use: adult-reference fidelity (first pass)
+unknowns:
+- field: design.n_donors
+  reason: not recorded as a dataset fact
+- field: source.retrieved
+  reason: download date not recorded
+- field: modality.platform
+  reason: the GEO platform id is not recorded in the repository
+provenance:
+- fact: arrays, donors, ages, experiments, NOOB betas, file roles
+  source: results/rejuvenation/GSE165179/adult_reference/SUMMARY.md and docs/REJUVENATION_ANALYSIS.md
+- fact: file sizes
+  source: research checkout (Step 0 stat inventory, 2026-12-13)

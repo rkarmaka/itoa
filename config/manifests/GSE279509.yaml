@@ -1,0 +1,119 @@
+# Dataset manifest (GSE279509). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE279509
+title: FANS-sorted cortical nuclei (NeuN+, SOX10+, IRF8+, double- and triple-negative) and total nuclei from 237 adults
+  aged 18-108 (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE279509
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279509
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem cortex
+  cell_type: NeuN+ neurons, SOX10+ oligodendrocyte-lineage, IRF8+ microglia, NeuN-/SOX10- (double-negative), NeuN-/SOX10-/IRF8-
+    (triple-negative); unsorted total nuclei
+  preparation: fluorescence-activated nuclei sorting per the antibody combination field
+  notes: Total nuclei (218) are bulk and must be excluded. Double-negative and triple-negative populations are defined by
+    absent markers and can hold several cell types.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE279509_normalisedBetaMatrix.csv.gz: comma-separated; 752 columns; 866,529 lines after the header; per-sample
+      columns: 751 sample-named; 1 empty header field; first-row values in the sample-named columns shown range 0.186 to
+      0.484; 751 GEO samples matched by characteristic "basename". Submitter processing (GEO data_processing): Data was
+      imported using the R package bigmelon idat function. Data was then pre-processed using dasen function.'
+    comparability: dasen-normalized betas of sorted nuclei; normalization method matches GSE234520; not comparable with
+      bulk cortex.
+design:
+  type: cross-sectional
+  description: 'Several populations per individual; total (unstained) nuclei from the same people. 751 samples. Source names:
+    Total 218, NeuNPos 182, Sox10Pos 168, DoubleNeg 164, IRF8Pos 12, TripleNeg 7. Time or stage variable: age.'
+  n_samples: 751
+  n_donors: 237
+  variables:
+  - individual id
+  - age
+  - Sex
+  - cell type
+  - antibody combination
+source:
+  provider: NCBI GEO
+  citation: GEO series "Guidance for the design and analysis of cell-type specific epigenetic epidemiology studies"; PubMed
+    40838785 (from the GEO series record); GEO contributors E Hannon, E Dempster, A Franklin
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE279509
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE279509_series_matrix.txt.gz
+  kind: file
+  bytes: 36864
+  sha256: 2fd9fc20f6fec292ebf26d2ac99d63959fd86f814c6337c629e65102a6e2b430
+  checksum_source: data/GSE279509/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279509/matrix/GSE279509_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 751 samples'
+- id: processed_normalisedbetamatrix
+  role: processed
+  root: dataset
+  path: GSE279509_normalisedBetaMatrix.csv.gz
+  kind: file
+  bytes: 5266705402
+  sha256: 9b882a972b37446fabf8c4d4c136bca58f281999cc2f1221158291aff3880795
+  checksum_source: data/GSE279509/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279509/suppl/GSE279509_normalisedBetaMatrix.csv.gz
+  description: 'comma-separated; 752 columns; 866,529 lines after the header; per-sample columns: 751 sample-named; 1 empty
+    header field; first-row values in the sample-named columns shown range 0.186 to 0.484; 751 GEO samples matched by characteristic
+    "basename"'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_normalisedbetamatrix: columns matched to 751 GEO samples by characteristic "basename"'
+  fields:
+  - individual id
+  - age
+  - Sex
+  - cell type
+  - antibody combination
+  notes: 'cell type: Total 218, NeuNPos 182, Sox10Pos 168, DoubleNeg 164, IRF8Pos 12, TripleNeg 7; antibody combination:
+    unstained 218, NeuN+ 182, NeuN-/SOX10+ 168, NeuN-/SOX10- 164, NeuN-/SOX10-/IRF8+ 12, NeuN-/SOX10-/IRF8- 7; individual
+    id: 1 to 237 (751 values); age: 18 to 108 (751 values); Sex: M 461, F 290'
+processing:
+  requirements:
+  - about 5.27 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse279509-cortex
+  use: NeuNPos & Sox10Pos cortex prespecified replication (config/studies/gse279509_cortex_replication.yaml)
+- id: PAIRED-gse279509-neun-sox10
+  use: Same-donor NeuNPos vs Sox10Pos paired C3b/I1/C8 contrasts (config/paired/gse279509_neun_vs_sox10.yaml)
+- id: XC-concordance
+  use: Cross-cohort reference-free matched-slope concordance vs MESA women aged 55-80 (results/xc/XC_REPORT.md)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE279509/GSE279509_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE279509/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

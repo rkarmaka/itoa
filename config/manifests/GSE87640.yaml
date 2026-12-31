@@ -1,0 +1,123 @@
+# Dataset manifest (GSE87640). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE87640
+title: Sorted CD14+ monocytes, CD4+ and CD8+ T cells, and whole blood from newly diagnosed IBD and controls (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE87640
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE87640
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CD14+ monocytes, CD4+ T cells, CD8+ T cells or whole blood, per the GEO "cell type" field
+  preparation: separated cells per the series design; method in the cited paper
+  notes: The 65 whole-blood samples are a cell mixture; only the 175 sorted samples are in scope. The series design lists
+    seven samples the submitters excluded and technical replicates of P009050-10012014-TB-01 (_R1 to _R4); all remain in
+    the series. The series design mentions naive CD4+ T cells, but no naive cell type appears in the characteristics.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE87640_UnprocessedMethCells450kSignalIntensities.txt.gz: tab-separated; 734 columns; 485,577 lines after
+      the header; per-sample columns: 240 unmethylated signal, 240 methylated signal, 240 detection p-value; 14 identifier
+      or annotation columns (X, Index, TargetID, ProbeID_A, ...); the header has one field fewer than the data rows (the
+      leading row-label column is unnamed). Submitter processing (GEO data_processing): Data were processed using the lumi,
+      methylumi and minfi packages in R (R Foundation for Statistical Computing, Vienna). Probes were filtered out if the
+      detection p value of 0.01 or if >5% of probes failed. Probes containing single nucleotide polymorphisms (SNPs) with
+      a minor allele frequency of 0.01 in the European population in the 1000 Genomes Project were also removed. Samples
+      with >5% of probes failing and those ... (truncated; full text in the series matrix)'
+    comparability: Unprocessed array signals (processed file) and series-matrix values; whole blood is not comparable with
+      sorted cells.
+design:
+  type: case-control
+  description: 'Crohn''s disease, ulcerative colitis and controls, with several cell types per patient. 240 samples. Source
+    names: wh blood 65, monocytes 60, CD4 59, CD8 56. Time or stage variable: age at sample.'
+  n_samples: 240
+  n_donors: 63
+  variables:
+  - Sex
+  - cell type
+  - full_diagnosis
+  - simplified_diagnosis
+  - age at sample
+  - patient_number
+source:
+  provider: NCBI GEO
+  citation: GEO series "Integrative Epigenome-Wide Analysis Shows That DNA Methylation May Mediate Genetic Risk In Inflammatory
+    Bowel Disease [Cells, Methylation profiling]"; PubMed 27886173 (from the GEO series record); GEO contributors N Ventham,
+    J Satsangi
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE87640
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE87640_series_matrix.txt.gz
+  kind: file
+  bytes: 944126651
+  sha256: a7964f3d44f5ee58cd3dc52c755cf16ee2916034cc20e5267c5d04cbe3cbec2d
+  checksum_source: data/GSE87640/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87640/matrix/GSE87640_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 240 samples; also a value table of 485,577 rows x 240 sample columns'
+- id: processed_unprocessedmethcells450ksignalintensities
+  role: processed
+  root: dataset
+  path: GSE87640_UnprocessedMethCells450kSignalIntensities.txt.gz
+  kind: file
+  bytes: 579574364
+  sha256: fd9bb0eff3c19fa921d89bcf05c2cbf5f9473c869eae725ca564e192a8727b71
+  checksum_source: data/GSE87640/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87640/suppl/GSE87640_UnprocessedMethCells450kSignalIntensities.txt.gz
+  description: 'tab-separated; 734 columns; 485,577 lines after the header; per-sample columns: 240 unmethylated signal,
+    240 methylated signal, 240 detection p-value; 14 identifier or annotation columns (X, Index, TargetID, ProbeID_A, ...);
+    the header has one field fewer than the data rows (the leading row-label column is unnamed)'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - Sex
+  - cell type
+  - full_diagnosis
+  - simplified_diagnosis
+  - age at sample
+  - patient_number
+  notes: 'Sex: M 153, F 87; cell type: wh blood 65, monocytes 60, CD4 59, CD8 56; full_diagnosis: UC 79, CD 77, HL 54, IB
+    14, HC 12, OT 4; simplified_diagnosis: HC 84, UC 79, CD 77; age at sample: 18.3 to 63.7 (240 values); patient_number:
+    7821 to 9055 (240 values)'
+processing:
+  requirements:
+  - about 1.52 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse87640-leukocytes
+  use: CD14, CD4, CD8 sorted leukocytes prespecified replication (config/studies/gse87640_leukocyte_replication.yaml)
+- id: PAIRED-gse87640-cd14-cd4
+  use: Same-donor CD14 vs CD4 paired C3b/I1/C8 & I5 purity contrasts (config/paired/gse87640_cd14_vs_cd4.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE87640/GSE87640_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE87640/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

@@ -1,0 +1,121 @@
+# Dataset manifest (GSE185445). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE185445
+title: Sperm from male partners of couples in a preconception cohort (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE185445
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185445
+- repository: GEO platform
+  id: GPL29753
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: semen (sperm)
+  cell_type: sperm
+  preparation: sperm DNA per the GEO tissue field
+  notes: The GEO record has no age for the men who gave the samples; only the female partner's age is listed. An age axis
+    needs the male ages from the study (not public here).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL29753
+  measurement:
+    feature: CpG probe
+    values: 'GSE185445_processed_methylation_data_matrix.txt.gz: tab-separated; 379 columns; 794,101 lines after the header;
+      per-sample columns: 379 sample-named; the header has one field fewer than the data rows (the leading row-label column
+      is unnamed); first-row values in the sample-named columns shown range 0.0125 to 0.0168; 379 GEO samples matched by
+      characteristic "basename". Submitter processing (GEO data_processing): Sperm DNA methylation was assessed using Illumina''s
+      EPIC Infinium Methylation Beadchip. Raw idat files were imported into R and within-array normalization and dye-bias
+      equalization of Type I and Type II probes was performed using normal-exponential convolution method (Noob) via  minfi
+      package. Batch effects were corrected with the ComBat function in the sva package while cross-hybridizing probes were
+      removed using ... (truncated; full text in the series matrix)'
+    comparability: Normalized betas of sperm; sperm methylation differs from somatic cells at many loci; not comparable
+      with somatic cells.
+design:
+  type: cross-sectional
+  description: '379 sperm samples with couple-level covariates; the record lists the female partner''s age (age_f) and BMI
+    and cotinine of both partners, plus two sperm epigenetic-age scores (sea_cpg, sea_dmr). 379 samples. Source names: sperm
+    379. Time or stage variable: none on record for the men (see notes). Donors counted from: each sample is one man per
+    the series design.'
+  n_samples: 379
+  n_donors: 379
+  variables:
+  - age_f
+  - bmi_f
+  - bmi_m
+  - cotinine_f
+  - cotinine_m
+  - sea_cpg
+  - sea_dmr
+source:
+  provider: NCBI GEO
+  citation: GEO series "Sperm epigenetic clock predicts pregnancy outcomes in the general population"; PubMed 35552703 (from
+    the GEO series record); GEO contributors J Pilsner, H Saddiki, B Whitcomb
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE185445
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE185445_series_matrix.txt.gz
+  kind: file
+  bytes: 39437
+  sha256: c135f5fad848c34366bfa1bb9145e0f0e30cae6f2870273554113e631a45b406
+  checksum_source: data/GSE185445/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE185nnn/GSE185445/matrix/GSE185445_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 379 samples'
+- id: processed_processed_methylation_data_matrix
+  role: processed
+  root: dataset
+  path: GSE185445_processed_methylation_data_matrix.txt.gz
+  kind: file
+  bytes: 2391970656
+  sha256: 84875d47b5726cfbdef87d7ef714692673663ba498a8b79fe51b12f6eab4def6
+  checksum_source: data/GSE185445/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE185nnn/GSE185445/suppl/GSE185445_processed_methylation_data_matrix.txt.gz
+  description: 'tab-separated; 379 columns; 794,101 lines after the header; per-sample columns: 379 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.0125 to 0.0168; 379 GEO samples matched by characteristic "basename"'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_processed_methylation_data_matrix: columns matched to 379 GEO samples by characteristic "basename"'
+  fields:
+  - age_f
+  - bmi_f
+  - bmi_m
+  - cotinine_f
+  - cotinine_m
+  - sea_cpg
+  - sea_dmr
+  notes: 'age_f: 19 to 40 (379 values); bmi_f: 12.3688 to 58.3442 (379 values); cotinine_f: -0.005 to 347.574 (379 values);
+    bmi_m: 18.1085 to 57.7744 (379 values); cotinine_m: -0.002 to 926.064 (379 values); sea_cpg: -4.35432 to 5.77528 (379
+    values); sea_dmr: -4.42828 to 6.25113 (379 values)'
+processing:
+  requirements:
+  - about 2.39 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.time_variable
+  reason: male age is not in the GEO characteristics (only age_f, the female partner's age)
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE185445/GSE185445_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE185445/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

@@ -1,0 +1,240 @@
+{
+  "schema": "itoa-experiment-design/1",
+  "experiment_id": "osk_mouse_rrbs_polycomb",
+  "written_utc": "2026-12-18T04:54:00+00:00",
+  "status": "locked_before_category_outcomes",
+  "goal": "Test whether aging and OSK change methylation differently in mouse-native (mm10) ENCODE4 Polycomb and bivalent regions compared with matched control CpGs in the paired mouse OSK RRBS dataset (ITOA manuscript Figure 6). Exploratory; biological animals are the replicates.",
+  "inputs": {
+    "rrbs_zip": {
+      "path": "data/sun/RRBS_Bismark.zip",
+      "sha256": "71bb446a5bb56d1ebdbe2c548a01d6285ef29380275e74a9c738044350b74600",
+      "genome_build": "mm10",
+      "notes": "Unpublished raw Bismark CpG coverage files (19 samples); git-ignored and never committed."
+    },
+    "sample_sheet": {
+      "path": "data/sun/sample_sheet.csv",
+      "sha256": "c99a493cea2ad214d81d924d5b4fc331d76eb14d21cfbaa90493cbc3ec098e99"
+    },
+    "prior_analysis_reference": {
+      "archive": "~/Downloads/osk_mouse_rrbs.zip (read-only)",
+      "reference_date": "2026-12-10",
+      "files_used": [
+        "first_pass/design.json",
+        "first_pass/sample_manifest.csv",
+        "framework/FRAMEWORK_SUMMARY.md",
+        "framework/framework_design.json",
+        "framework/contrasts_quadratic.csv",
+        "framework/contrasts_fine_bins.csv",
+        "framework/group_quadratic.csv",
+        "framework/animal_quadratic.csv"
+      ]
+    },
+    "annotations": {
+      "directory": "data/annotations/mm10_encode4",
+      "inventory": "data/annotations/mm10_encode4/fetch_inventory.csv",
+      "genome_build": "mm10",
+      "liftover_used": false,
+      "primary_esc": {
+        "biosample": "E14TG2a.4",
+        "h3k27me3": {
+          "experiment": "ENCSR059MBO",
+          "accession": "ENCFF266LHB",
+          "file": "ENCFF266LHB.bed.gz",
+          "output_type": "replicated peaks",
+          "url": "https://www.encodeproject.org/files/ENCFF266LHB/@@download/ENCFF266LHB.bed.gz",
+          "sha256": "6fb6661999ea478fc9cc4e498c1d9bab7ec070e184c7d79ae47e6fd010981d69",
+          "md5_verified": "701908e2cbedcf5cebc5c6a1d84baf40"
+        },
+        "h3k4me3": {
+          "experiment": "ENCSR212KGS",
+          "accession": "ENCFF187DLC",
+          "file": "ENCFF187DLC.bed.gz",
+          "output_type": "replicated peaks",
+          "url": "https://www.encodeproject.org/files/ENCFF187DLC/@@download/ENCFF187DLC.bed.gz",
+          "sha256": "ecd5a0a3eab976086dcb66a3e4e2dbf6a14b090a1665f7d81178cdc7e9f3ae02",
+          "md5_verified": "e73e82cf9810947aa15ebbdf10be1137"
+        }
+      },
+      "check_esc": {
+        "biosample": "ES-Bruce4",
+        "h3k27me3": {
+          "experiment": "ENCSR000CFN",
+          "accession": "ENCFF105NKG",
+          "file": "ENCFF105NKG.bed.gz",
+          "output_type": "replicated peaks",
+          "url": "https://www.encodeproject.org/files/ENCFF105NKG/@@download/ENCFF105NKG.bed.gz",
+          "sha256": "9199a06dffd42ef2e704b73e5cbdfeac89db8a8179f92c2565f557b040b95563",
+          "md5_verified": "19137d05e68bce2d702d68bbc92151be"
+        },
+        "h3k4me3": {
+          "experiment": "ENCSR000CBG",
+          "accession": "ENCFF331RHM",
+          "file": "ENCFF331RHM.bed.gz",
+          "output_type": "replicated peaks",
+          "url": "https://www.encodeproject.org/files/ENCFF331RHM/@@download/ENCFF331RHM.bed.gz",
+          "sha256": "8fd2cc267eb25999db13491ad6270101f564c6b8ea5dcbc8210b76bd0f471faa",
+          "md5_verified": "627c5c3b4788606342f650e1e425030c"
+        }
+      },
+      "gencode_vM25": {
+        "file": "gencode.vM25.annotation.gtf.gz",
+        "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/gencode.vM25.annotation.gtf.gz",
+        "sha256": "e6c9704cb5832b8a1c71431ecac9ea30057377c72cdc9a12dc5d0405ab066d5a",
+        "tss_rule": "feature == 'transcript' with gene_type == 'protein_coding' and transcript_type == 'protein_coding'; + strand start, - strand end; symmetric +/-1000 bp window [max(0, tss0 - 1000), tss0 + 1001) in 0-based half-open coordinates"
+      },
+      "mm10_sequence": {
+        "file": "mm10.2bit",
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/mm10.2bit",
+        "sha256": "4de06ca0bfca5417ae3782c09cf2caf7afc97c190172f60dc07b783f1bc6f39d",
+        "md5_verified": "fcfcc276799031793a513e2e9c07adad"
+      }
+    }
+  },
+  "cohort_design": {
+    "universe": "Autosomal (chr1-chr19) CpG positions with >= 10 reads in all 19 samples; strands not merged (1,861,550 CpGs).",
+    "roles": {
+      "R": ["YR1-C", "YR2-C"],
+      "Y": ["Y1-C", "Y2-C", "Y3-C"],
+      "A": ["O1-C", "O2-C", "O3-C", "O4-C"],
+      "T": ["O1-D", "O2-D", "O3-D", "O4-D"],
+      "YT": ["Y1-D", "Y2-D", "Y3-D"],
+      "excluded": ["YR1-D*", "YR2-D*", "O5-D*"]
+    },
+    "old_pairs": [
+      {"animal_id": "O1", "control_id": "O1-C", "treated_id": "O1-D"},
+      {"animal_id": "O2", "control_id": "O2-C", "treated_id": "O2-D"},
+      {"animal_id": "O3", "control_id": "O3-C", "treated_id": "O3-D"},
+      {"animal_id": "O4", "control_id": "O4-C", "treated_id": "O4-D"}
+    ],
+    "young_pairs": [
+      {"animal_id": "Y1", "control_id": "Y1-C", "treated_id": "Y1-D"},
+      {"animal_id": "Y2", "control_id": "Y2-C", "treated_id": "Y2-D"},
+      {"animal_id": "Y3", "control_id": "Y3-C", "treated_id": "Y3-D"}
+    ],
+    "exclusions": {
+      "YR1-D*": "OSK-treated partner of reference animal YR1-C",
+      "YR2-D*": "OSK-treated partner of reference animal YR2-C",
+      "O5-D*": "Old OSK-treated animal without untreated partner"
+    },
+    "unrecorded_metadata": [
+      "cell_type",
+      "exact_animal_ages",
+      "sex",
+      "osk_induction_regime",
+      "technical_batches"
+    ]
+  },
+  "step0_reproduction_gate": {
+    "status": "passed",
+    "output": "results/osk_mouse_rrbs_polycomb/step0_reproduction.json",
+    "verified_values": {
+      "common_autosomal_cpgs": 1861550,
+      "age_dB": "4.72 (2.42 to 7.02)",
+      "osk_old_dB": "-1.10 (-2.01 to -0.18)",
+      "systematic_share_age_pct": 75,
+      "systematic_share_osk_pct": 84,
+      "largest_fine_bin_age_pp": "3.24 at 0.25-0.30",
+      "fine_bins_max_abs_diff_vs_prior": 0.0
+    }
+  },
+  "regions": {
+    "coordinate_convention": "Bismark 1-based cytosine position pos lies in 0-based half-open BED interval [start, end) iff start <= pos - 1 < end.",
+    "polycomb": "Whole H3K27me3 peaks having zero base-pair overlap with any H3K4me3 peak.",
+    "bivalent": "Unclipped intersection intervals (H3K27me3 intersect H3K4me3) overlapping a +/-1000 bp window around a GENCODE vM25 protein-coding transcript TSS; intersections far from any TSS belong to neither category.",
+    "dual_category_rule": "Drop any CpG falling in both Polycomb and Bivalent categories.",
+    "control_pool": "Universe CpGs outside every H3K27me3 peak (may overlap H3K4me3 peaks).",
+    "coverage_gate_min_cpgs_primary": 2000,
+    "step1_status": "passed",
+    "step1_output": "results/osk_mouse_rrbs_polycomb/step1_regions.json"
+  },
+  "matching": {
+    "scheme": "Independent 1:1 nearest-neighbor matching without replacement per category from the ESC-line control pool.",
+    "exact_strata": {
+      "name": "q_bin_22",
+      "n_bins": 22,
+      "definition": "Bin 0: exact q == 0.0; bins 1..20: ceil(q * 20) on 0 < q < 1 (width 0.05 right-closed interior bins matching first-pass strata); bin 21: exact q == 1.0."
+    },
+    "distance": "Euclidean distance on control-pool-SD-standardized continuous covariates within each exact q bin.",
+    "continuous_covariates": [
+      {
+        "name": "ref_sd",
+        "definition": "Sample SD (ddof=1) of methylation fraction across the two reference animals (YR1-C, YR2-C)."
+      },
+      {
+        "name": "local_cpg_density",
+        "definition": "Count of CG dinucleotides fully inside the 101-bp mm10 reference window [max(0, pos0 - 50), min(L, pos0 + 51)) from UCSC mm10.2bit."
+      },
+      {
+        "name": "mean_depth",
+        "definition": "Per-CpG mean read coverage across all 19 samples."
+      }
+    ],
+    "rng_seed": 20261218,
+    "balance_diagnostics": {
+      "covariates_reported": ["q", "ref_sd", "local_cpg_density", "mean_depth"],
+      "metrics": ["treated_mean", "control_mean", "smd", "variance_ratio", "ks"],
+      "smd_flag_threshold": 0.1
+    }
+  },
+  "outcomes": {
+    "unit_of_replication": "biological animal",
+    "contrast_target": "Per-animal category minus matched-control difference.",
+    "primary": {
+      "name": "shift_diff",
+      "definition": "Per animal i: mean_{j in category}(p_ij - q_j) - mean_{j in matched_control}(p_ij - q_j) (reported in fraction and percentage points)."
+    },
+    "secondary": [
+      {
+        "name": "D_c_diff",
+        "units": "beta^2",
+        "definition": "Per animal i: D_c,category(i) - D_c,control(i), where D_c,S(i) = mean_{j in S}[(p_ij - q_j)^2 - v_ij] - mean_{j in S}[sum_{r in R} v_rj / n_R^2]."
+      },
+      {
+        "name": "L_Dc_dB_diff",
+        "units": "dB",
+        "definition": "Per animal i: L_Dc_dB_vs_young,category(i) - L_Dc_dB_vs_young,control(i), where L_Dc_dB_vs_young,S(i) = 10 log10(D_c,S(i) / mean_{y in Y} D_c,S(y)); NaN if non-positive."
+      }
+    ],
+    "descriptive_group_quantities": {
+      "metrics": ["B_c", "N_c", "D_c", "D", "B", "N", "read_var", "shift"],
+      "groups": ["Y", "YT", "A", "T"],
+      "sets": ["category", "matched_control"],
+      "inference": "descriptive only (no CIs)"
+    }
+  },
+  "tests": {
+    "age": {
+      "comparison": "Old untreated (A, n=4) minus Young evaluation (Y, n=3)",
+      "method": "Welch two-sample t 95% CI",
+      "multiplicity": "exploratory, unadjusted"
+    },
+    "osk_old": {
+      "comparison": "Old OSK (T) minus Old untreated (A) across 4 paired animals",
+      "method": "Paired t 95% CI (df = 3), plus pairs_down / pairs_up",
+      "multiplicity": "exploratory, unadjusted"
+    },
+    "osk_young": {
+      "comparison": "Young OSK (YT) minus Young evaluation (Y) across 3 paired animals (negative check)",
+      "method": "Paired t 95% CI (df = 2), plus pairs_down / pairs_up",
+      "multiplicity": "exploratory, unadjusted"
+    }
+  },
+  "figure": {
+    "path": "results/osk_mouse_rrbs_polycomb/figure_polycomb_bivalent_profiles_and_contrasts.png",
+    "panels": [
+      "Figure 6e-style age and OSK signed-change profiles across the 22 q bins, plotting each category with its own matched-control line (never the unmatched control pool).",
+      "Primary category-minus-control estimates with 95% CIs for age, OSK in old, and OSK in young across Polycomb and Bivalent."
+    ]
+  },
+  "sensitivity_check": {
+    "esc_line": "ES-Bruce4",
+    "reporting_rule": "Repeat Steps 1-2 with ES-Bruce4 and report only whether the direction (sign) of each primary age and OSK effect agrees with E14TG2a.4."
+  },
+  "scientific_guardrails": [
+    "DNA methylation change is not automatically molecular damage.",
+    "Between-animal spread (N_c) is not cell-to-cell variability.",
+    "No cellular identity or biological function claims.",
+    "Category differences require the direct per-animal category-minus-control contrast.",
+    "Keep mathematical definitions, statistical results, and biological interpretations strictly separated."
+  ]
+}

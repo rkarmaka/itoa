@@ -1,0 +1,54 @@
+# Private / restricted collaborator data (NEVER commit)
+data/sun/
+data/sun.zip
+*RRBS_Bismark*
+*rrbs_counts_min10*
+
+# Large raw, intermediate, and cached biological datasets
+data/raw/*
+!data/raw/README.md
+!data/raw/.gitkeep
+*.idat
+*.idat.gz
+*.tar
+*.tar.gz
+*.tgz
+*.bam
+*.bai
+*.pat
+*.pat.gz
+*.bed.gz
+*.bigWig
+*.bw
+*.2bit
+*.gtf.gz
+*.npz
+*.npy
+*.rds
+*.RData
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.zip
+*.parquet
+
+# Local outputs & user configs
+validation_outputs/
+outputs/
+itoa.local.yaml
+*.local.yaml
+
+# Python / IDE / OS artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.ipynb_checkpoints/

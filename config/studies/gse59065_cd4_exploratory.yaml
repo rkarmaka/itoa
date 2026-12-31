@@ -1,0 +1,75 @@
+# Study Config: GSE59065 sorted CD4+ T cells (healthy young 22-34 y vs. old 73-84 y, 450K).
+# Marked exploratory: GSE59065 CD4 was previously analyzed in study A2 (replication_gse59065), so it is kept strictly
+# isolated from prespecified_replication tallies in the Replication Ledger.
+schema: itoa-study-config/1
+id: gse59065_cd4_exploratory
+title: GSE59065 healthy CD4+ T cells Tier 1 & Tier 2 (exploratory; previously used in A2)
+standing: exploratory
+standing_notes: GSE59065 CD4+ T cells were previously analyzed in study A2 (f00b/replication_gse59065) and are tagged
+  exploratory per ADR-0004. Uses the identical tie-free <27 y Reference Profile (n=12, same donors as CD8) leaving 37
+  young (27-34 y) and 50 old (73-84 y) evaluation donors (~47-year band span vs. MESA's 19.2-year span).
+dataset: GSE59065
+population: CD4
+output: studies/gse59065_cd4_exploratory
+reference:
+  rule: age_below
+  max_age_exclusive: 27
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+reference_sensitivities:
+  youngest_15pct:
+    rule: youngest_fraction
+    fraction: 0.15
+    min_n: 8
+    max_age_guard: 35
+    binary_threshold: 0.05
+    sd_max: 0.05
+    assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [gender, array_id]
+    categorical: [gender, array_id]
+  sensitivity_slide:
+    role: sensitivity
+    covariates: [gender, slide_id]
+    categorical: [gender, slide_id]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    young_vs_old:
+      young: [27, 34]
+      old: [73, 84]
+    oldest_band:
+      young: [27, 34]
+      old: [75, 120]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: young_vs_old
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: young_vs_old
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panel:
+    asset: loyfer_blood_lineage_panel
+    lineage: CD4_T

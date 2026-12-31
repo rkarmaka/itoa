@@ -1,0 +1,175 @@
+# Dataset manifest (GSE59065). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE59065
+title: 'Tserel et al. 2015: CD4+ and CD8+ T cells and blood, 450K (A2 uses the CD4 columns)'
+accessions:
+- repository: GEO
+  id: GSE59065
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59065
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: blood
+  cell_type: CD4+ T cells, CD8+ T cells and peripheral blood from the same donors (A2 keeps only the CD4 columns)
+  notes: Since 2026-12-14 the full processed matrix (CD4, CD8 and blood) is stored in this checkout; only A2's CD4
+    extract is used by a study.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: authors' processed betas with detection P values
+    scale: beta in [0, 1]
+    comparability: Array probe-level methylation; processed by the authors, not by the MESA pipeline. Used for within-dataset
+      replication only.
+design:
+  type: case-control
+  description: 101 donors, young (22-34 y) and old (73-84 y); 296 arrays, 99 CD4+, 100 CD8+ and 97 peripheral blood
+    (sample titles SAMPLE_<donor>[_CD4|_CD8]). A2 uses the 99 CD4 arrays for age-contrast replication
+  n_samples: 296
+  n_donors: 101
+  variables:
+  - age (yr)
+  - agegroup (Young, Old)
+  - gender
+  - cell/tissue type
+  - slide_id
+  - array_id
+source:
+  provider: NCBI GEO
+  citation: Tserel et al. 2015 (PubMed 26286994 in the GEO series record)
+  retrieved: processed matrix streamed 2026-12-08T02:00-02:06Z (research checkout); series matrix and processed matrix
+    downloaded to this checkout 2026-12-14 (fetch_inventory.csv)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE59065
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E034 15-state ChromHMM (hg19), candidate match for CD4+ and CD8+ T cells
+    file: roadmap_e034_chromhmm
+  - name: Roadmap Epigenomics E062 15-state ChromHMM (hg19), candidate match for peripheral blood
+    file: roadmap_e062_chromhmm
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: metadata/GSE59065_series_matrix.txt.gz
+  kind: file
+  bytes: 17209
+  sha256: d91faf8a8c582b338d1206871f6d4719b63cd0c9d5e3f7784b692c5f7d8a3544
+  checksum_source: data/GSE59065/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59065/matrix/GSE59065_series_matrix.txt.gz
+- id: processed_matrix
+  role: processed
+  root: dataset
+  path: GSE59065_MatrixProcessed.csv.gz
+  kind: file
+  bytes: 986583354
+  sha256: dbd30c1b2a3035c12ac012d1e0325a22f7e4cab9c8b680633fe2a0ee1c4f134d
+  checksum_source: data/GSE59065/derived/cd4_v1/fetch_log.json (research checkout)
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59065/suppl/GSE59065_MatrixProcessed.csv.gz
+  description: 'Stored in this checkout since 2026-12-14; its SHA-256 there (data/GSE59065/fetch_inventory.csv) equals
+    the one recorded when f00b streamed it once in the research checkout. 399,653 probe rows; 296 value columns, each
+    with a _DetectionPval column; column names equal the GEO sample titles'
+- id: cd4_beta
+  role: derived
+  root: dataset
+  path: derived/cd4_v1/beta.npy
+  kind: file
+  bytes: 158262716
+  sha256: b74afd72b493b562c08b7d214252e6ff3440527cb086cd3a8e9a4f43b5f78d4b
+  checksum_source: analyses/aging/functional_methylation_aging/results/dataset_inventory.csv
+  derived_from:
+  - processed_matrix
+  rebuild: analyses/aging/functional_methylation_aging/scripts/f00b_fetch_gse59065.py
+- id: cd4_cache
+  role: derived
+  root: dataset
+  path: derived/cd4_v1
+  kind: directory
+  sha256: null
+  checksum_status: directory; only beta.npy has a recorded SHA-256
+  derived_from:
+  - processed_matrix
+  description: beta.npy, detp.npy, probe_ids.npy, samples.npy, fetch_log.json
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+- id: roadmap_e034_chromhmm
+  role: annotation
+  root: data
+  path: E034_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 2506390
+  sha256: d0fda988cdd3ce0fdec15693f443d14d368d0f537368ecabbfb958fc70c3b30f
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E034 (primary T cells from peripheral blood) 15-state ChromHMM, hg19
+- id: roadmap_e062_chromhmm
+  role: annotation
+  root: data
+  path: E062_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 1913676
+  sha256: 1a0a99d97fc41f73a8acb46e1ec56d59f28ddda6bfad3375155fd2ad148ccbb7
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E062 (primary mononuclear cells from peripheral blood) 15-state ChromHMM, hg19
+samples:
+  metadata_file: series_matrix
+  key: GEO sample title = processed-matrix column name (all 296 found); donor = SAMPLE_<n>
+  fields:
+  - age (yr)
+  - agegroup
+  - gender
+  - cell/tissue type
+  - slide_id
+  - array_id
+processing:
+  steps:
+  - f00b streams the processed matrix from GEO and keeps the CD4 columns (nothing filtered or normalized)
+studies:
+- id: A2
+  use: CD4 replication (f08)
+- id: REP-gse59065-cd8
+  use: CD8+ T cells prespecified replication (config/studies/gse59065_cd8_replication.yaml)
+- id: REP-gse59065-cd4
+  use: CD4+ T cells exploratory Tier 1-2 extension (config/studies/gse59065_cd4_exploratory.yaml)
+- id: PAIRED-gse59065-cd8-cd4
+  use: Same-donor CD8 vs CD4 exploratory paired C3b/I1/C8 contrasts (config/paired/gse59065_cd8_vs_cd4.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: platform GPL13534, 296 arrays (99 CD4, 100 CD8, 97 blood), 101 donors from sample titles, sample
+    characteristics, PubMed id
+  source: data/GSE59065/metadata/GSE59065_series_matrix.txt.gz (series-matrix header, counted 2026-12-14)
+- fact: processed-matrix layout (399,653 probe rows; 296 value and 296 detection P columns; titles match)
+  source: data/GSE59065/GSE59065_MatrixProcessed.csv.gz (header and line count, read 2026-12-14)
+- fact: series-matrix and processed-matrix sizes and SHA-256 in this checkout
+  source: data/GSE59065/fetch_inventory.csv
+- fact: Roadmap epigenome names for E034 and E062
+  source: Roadmap Epigenomics consolidated epigenome list (Roadmap Epigenomics Consortium 2015, Nature 518:317); not
+    cross-checked against a stored record in this repository
+- fact: 99 CD4+ arrays, ages 22-34 and 73-84, authors processed betas, citation
+  source: analyses/aging/functional_methylation_aging/reports/MANUSCRIPT_METHODS.md
+- fact: stream URL, size and SHA-256; 399,653 probes; 99 CD4 columns
+  source: data/GSE59065/derived/cd4_v1/fetch_log.json (research checkout)
+- fact: beta.npy size and SHA-256
+  source: analyses/aging/functional_methylation_aging/results/dataset_inventory.csv
+- fact: stream-and-extract procedure
+  source: analyses/aging/functional_methylation_aging/scripts/f00b_fetch_gse59065.py

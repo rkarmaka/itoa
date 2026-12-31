@@ -1,0 +1,53 @@
+# ITOA Nature Aging publication figure style (manuscript_release)
+# Target full-width canvas: 180 mm; typography: Arial / Helvetica at 7-9 pt; STIX math.
+font.family          : sans-serif
+font.sans-serif      : Arial, Helvetica, Liberation Sans, DejaVu Sans
+font.size            : 7.5
+mathtext.fontset     : stix
+mathtext.default     : it
+axes.titlesize       : 7.5
+axes.labelsize       : 7.5
+axes.labelpad        : 2.5
+axes.linewidth       : 0.65
+axes.edgecolor       : 333333
+axes.labelcolor      : 222222
+axes.spines.top      : False
+axes.spines.right    : False
+axes.grid            : False
+axes.axisbelow       : True
+axes.facecolor       : white
+axes.titlepad        : 3.5
+xtick.labelsize      : 7.0
+ytick.labelsize      : 7.0
+xtick.major.width    : 0.6
+ytick.major.width    : 0.6
+xtick.minor.width    : 0.45
+ytick.minor.width    : 0.45
+xtick.major.size     : 2.8
+ytick.major.size     : 2.8
+xtick.minor.size     : 1.5
+ytick.minor.size     : 1.5
+xtick.major.pad      : 1.8
+ytick.major.pad      : 1.8
+xtick.color          : 333333
+ytick.color          : 333333
+lines.linewidth      : 1.2
+lines.markersize     : 4.0
+lines.markeredgewidth: 0.65
+patch.linewidth      : 0.55
+legend.fontsize      : 6.8
+legend.frameon       : False
+legend.handlelength  : 1.5
+legend.handletextpad : 0.45
+legend.borderaxespad : 0.25
+legend.labelspacing  : 0.35
+legend.columnspacing : 0.9
+figure.facecolor     : white
+savefig.facecolor    : white
+savefig.dpi          : 600
+savefig.transparent  : False
+pdf.fonttype         : 42
+ps.fonttype          : 42
+svg.fonttype         : none
+image.cmap           : cividis
+hatch.linewidth      : 0.55

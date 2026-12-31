@@ -1,0 +1,73 @@
+# Dataset manifest (GSE58885). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE58885
+title: Human fetal brain methylation (Illumina 450K)
+accessions:
+- repository: GEO
+  id: GSE58885
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE58885
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: fetal brain (bulk)
+  cell_type: not sorted
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: normalized betas (Dasen, wateRmelon)
+    scale: beta in [0, 1]
+    comparability: Bulk developing tissue; the baseline is early development, not a youthful adult reference.
+design:
+  type: cross-sectional
+  description: 179 specimens, 23-184 days post-conception; one specimen per sample
+  n_samples: 179
+  n_donors: unknown
+  variables:
+  - age (days post-conception)
+  - sex
+source:
+  provider: NCBI GEO
+  citation: unknown
+  retrieved: unknown
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: fetal_brain
+reference:
+  genome_build: hg19 (build 37 manifest coordinates; docs/VALIDATION.md)
+  annotations: []
+files:
+- id: series_matrix
+  role: processed
+  root: dataset
+  path: GSE58885_series_matrix.txt.gz
+  kind: file
+  bytes: 594752522
+  sha256: null
+  checksum_status: SHA-256 recorded only in the run manifest of the archived fetal_brain_v01 run (untracked); not transcribed
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58885/matrix/GSE58885_series_matrix.txt.gz
+samples:
+  notes: see the study records listed under provenance
+processing: {}
+studies:
+- id: DEV-fetal-brain
+  use: package adapter validation (deferred)
+unknowns:
+- field: source.citation
+  reason: no publication is recorded in the repository
+- field: design.n_donors
+  reason: not recorded as a dataset fact
+- field: source.retrieved
+  reason: download date not recorded
+provenance:
+- fact: 179 samples, GPL13534, normalized betas, ages, baseline
+  source: config/datasets/fetal_brain/README.md and docs/VALIDATION.md
+- fact: file size
+  source: research checkout (Step 0 stat inventory, 2026-12-13)

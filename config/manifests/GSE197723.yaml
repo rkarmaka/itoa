@@ -1,0 +1,117 @@
+# Dataset manifest (GSE197723). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE197723
+title: Cultured human cell types (fibroblasts, keratinocytes, endothelial cells, ESC-derived) with senescence and culture
+  conditions (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE197723
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197723
+- repository: GEO platform
+  id: GPL23976
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: mostly cell culture; 17 skin and 11 basal-cell-carcinoma tissue samples
+  cell_type: fibroblasts, keratinocytes, HUVEC, HCAEC, other endothelial cells, embryonic stem cells and derived cells
+  preparation: cell culture per the source names; skin and BCC samples are bulk tissue
+  notes: Skin (17) and basal-cell carcinoma (11) samples are bulk tissue and must be excluded. GEO provides a docx explaining
+    the characteristic variables (not downloaded).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL23976
+  measurement:
+    feature: CpG probe
+    values: 'GSE197723_datBetaNormalized.csv.gz: comma-separated; 318 columns; 865,859 lines after the header; per-sample
+      columns: 317 sample-named; 1 identifier or annotation column (CGid); first-row values in the sample-named columns
+      shown range 0.882 to 0.936; 317 GEO samples matched by description. Submitter processing (GEO data_processing): Noob
+      normalization as implemented in the minfi R package M. Aryee et al. 2014. PMID: 24478339 datBetaNormalized.csv: Comma-separated
+      text file includes Noob normalized beta values.'
+    comparability: NOOB-normalized betas of cultured cells; not comparable with primary tissue.
+design:
+  type: other
+  description: 'Donor ages from fetal (-0.6) to 82 years with passage and population-doubling levels and conditions including
+    replicative senescence, X-ray, RAS and iPSC differentiation. 317 samples. Source names: Fibroblast 165, Keratinocyte
+    35, Skin 17, HUVEC 16, EmbryonicStemCell 14, BasalCellCarcinoma 11, EndothelialCell 10, HCAEC 7, and 10 more. Time or
+    stage variable: age, passagenumber, populationdoublinglevel.'
+  n_samples: 317
+  n_donors: unknown
+  variables:
+  - cell type
+  - age
+  - Sex
+  - condition
+  - populationdoublinglevel
+  - passagenumber
+source:
+  provider: NCBI GEO
+  citation: GEO series "In vitro methylation studies in multiple human cell types [HumanMethylation850 array]"; PubMed 37688320
+    (from the GEO series record); GEO contributors S Horvath, K Raj
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE197723
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE197723_series_matrix.txt.gz
+  kind: file
+  bytes: 17410
+  sha256: 5a0d9c6d156ecd2a62d1011527f99691dd5dbf6f9293dd4dcf0ee097552ac6b9
+  checksum_source: data/GSE197723/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE197nnn/GSE197723/matrix/GSE197723_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 317 samples'
+- id: processed_datbetanormalized
+  role: processed
+  root: dataset
+  path: GSE197723_datBetaNormalized.csv.gz
+  kind: file
+  bytes: 2387340772
+  sha256: 78f912ebdf4ceefd8e3063ee43d7ee450cf5894d6982b8ab32bf83636ccf1121
+  checksum_source: data/GSE197723/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE197nnn/GSE197723/suppl/GSE197723_datBetaNormalized.csv.gz
+  description: 'comma-separated; 318 columns; 865,859 lines after the header; per-sample columns: 317 sample-named; 1 identifier
+    or annotation column (CGid); first-row values in the sample-named columns shown range 0.882 to 0.936; 317 GEO samples
+    matched by description'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_datbetanormalized: columns matched to 317 GEO samples by description'
+  fields:
+  - cell type
+  - age
+  - Sex
+  - condition
+  - populationdoublinglevel
+  - passagenumber
+  notes: 'age: -0.6 to 82 (317 values); Sex: Male 291, Female 24, not collected 2; cell type: Fibroblast 165, Keratinocyte
+    35, Skin 17, HUVEC 16, EmbryonicStemCell 14, BasalCellCarcinoma 11, and 12 more; condition: None 113, Replication 24,
+    X-ray 24, RAS 24, Radiation 24, iPSC_differentiation 16, and 15 more; populationdoublinglevel: NA 189, 0 36, 1 13, 4.4
+    3, 4.7 2, 27.53 2, and 71 more; passagenumber: NA 146, 2 53, 0 36, 1 13, 8 9, 10 7, and 24 more'
+processing:
+  requirements:
+  - about 2.39 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: no donor identifier on record
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE197723/GSE197723_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE197723/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

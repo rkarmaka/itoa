@@ -1,0 +1,130 @@
+# Dataset manifest (GSE247179). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE247179
+title: Chemical reprogramming of young and old fibroblast cultures (mammalian array)
+accessions:
+- repository: GEO
+  id: GSE247179
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247179
+organism:
+  name: unknown
+  taxon_id: unknown
+biosample:
+  tissue: fibroblasts (cultured)
+  cell_type: young and old fibroblasts; vehicle, 2c and 7c treatments; iPSCs
+modality:
+  type: dna_methylation
+  assay: mammalian methylation array (320k probes per the records)
+  platform: unknown
+  measurement:
+    feature: CpG probe
+    values: authors' SeSaMe/noob betas (RDS) converted to CSV
+    scale: beta in [0, 1]
+    comparability: Cross-species array; probe reliability and mouse mapping are unresolved. Not comparable with human Infinium
+      betas.
+design:
+  type: other
+  description: young/old cultures x vehicle/2c/7c; iPSCs; donor-to-culture pairing unverified
+  n_samples: unknown
+  n_donors: unknown
+  variables: []
+source:
+  provider: NCBI GEO
+  citation: unknown
+  retrieved: unknown
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE247179
+reference:
+  genome_build: unknown
+  annotations: []
+files:
+- id: raw_archive
+  role: raw
+  root: dataset
+  path: GSE247179_RAW.tar
+  kind: file
+  bytes: 218562560
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE247179_series_matrix.txt.gz
+  kind: file
+  bytes: 3700
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: sesame_rds
+  role: processed
+  root: dataset
+  path: GSE247179_data_sesame.RDS.gz
+  kind: file
+  bytes: 157674181
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: beta_converted
+  role: derived
+  root: dataset
+  path: GSE247179_beta_converted.csv.gz
+  kind: file
+  bytes: 98561193
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+  derived_from:
+  - sesame_rds
+  rebuild: analyses/shared/convert_methylation_rds.R
+- id: sample_key
+  role: metadata
+  root: dataset
+  path: GSE247179_sample_key.csv
+  kind: file
+  bytes: 10651
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+- id: family_soft
+  role: metadata
+  root: data
+  path: rejuvenation_validation_metadata/GSE247179_family.soft.gz
+  kind: file
+  bytes: 21101840
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+samples:
+  notes: see the study records listed under provenance
+processing: {}
+studies:
+- id: RJ-GSE247179
+  use: first-pass array analysis
+- id: RJ-tissue
+  use: inventory (blocked at the time)
+- id: EXP-rds-converter-variant
+  use: RDS conversion (earlier script variant)
+unknowns:
+- field: source.citation
+  reason: no publication is recorded in the repository
+- field: design.n_samples
+  reason: not recorded as a dataset fact
+- field: design.n_donors
+  reason: not recorded as a dataset fact
+- field: source.retrieved
+  reason: download date not recorded
+- field: reference.genome_build
+  reason: not recorded for this dataset
+- field: organism.name
+  reason: 'records disagree: archive/docs/RESEARCH_SCOPE.md says mouse fibroblasts; the first-pass summary labels samples Dermal_fibroblasts'
+- field: organism.taxon_id
+  reason: organism unresolved
+- field: modality.platform
+  reason: the GEO platform id is not recorded
+provenance:
+- fact: cultures, treatments, blocked status, 320k mask needed
+  source: archive/tissue/results/cross_dataset_first_pass/GSE247179/SUMMARY.md and docs/REJUVENATION_VALIDATION.md
+- fact: exploratory chemical reprogramming; culture heterogeneity
+  source: archive/docs/RESEARCH_SCOPE.md
+- fact: file sizes
+  source: research checkout (Step 0 stat inventory, 2026-12-13)

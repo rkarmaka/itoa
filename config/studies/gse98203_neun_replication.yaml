@@ -1,0 +1,81 @@
+# Study Config: GSE98203 FACS-sorted PFC NeuN+ neuronal nuclei (Kozlenkov & Dracheva, 450K, ages 15-65).
+# Fresh pre-specified non-blood cortical neuron replication (younger adult age span than GSE279509/MESA).
+schema: itoa-study-config/1
+id: gse98203_neun_replication
+title: GSE98203 PFC NeuN+ cortical neurons pre-specified Tier 1 & Tier 2 replication
+standing: prespecified_replication
+standing_notes: Fresh post-mortem prefrontal cortex NeuN+ neuronal cohort (minfi stratified-quantile-normalized 450K
+  betas, n=87 after submitter exclusion of OF13) never previously analyzed for ITOA. Because median age is 27 y (ages
+  15-65 y; zero donors >=66 y), a tie-free <22 y Reference Profile (n=12) leaves 75 evaluation donors (22-65 y) with
+  adult_band comparing 22-34 y (n=51) vs. 45-65 y (n=14; ~24-year span). Note strong cohort-by-age skew (HEROIN donors
+  cluster in 19-34 y); primary regression adjusts for cohort, gender, and tissue_ph, with non-heroin and controls-only
+  sensitivities. Roadmap E073 DLPFC is a documented bulk-cortex tissue proxy.
+dataset: GSE98203
+population: NeuN
+output: studies/gse98203_neun_replication
+reference:
+  rule: age_below
+  max_age_exclusive: 22
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+reference_sensitivities:
+  youngest_15pct:
+    rule: youngest_fraction
+    fraction: 0.15
+    min_n: 8
+    max_age_guard: 35
+    binary_threshold: 0.05
+    sd_max: 0.05
+    assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [cohort, gender, tissue_ph]
+    categorical: [cohort, gender]
+  controls_and_suicide:
+    role: sensitivity
+    evaluate:
+      column: cohort
+      in: [CONTROL, SUICIDE]
+    covariates: [cohort, gender, tissue_ph]
+    categorical: [cohort, gender]
+  controls_only:
+    role: sensitivity
+    evaluate:
+      column: cohort
+      equals: CONTROL
+    covariates: [gender, tissue_ph]
+    categorical: [gender]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    adult_band:
+      young: [22, 34]
+      old: [45, 65]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: adult_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: adult_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock

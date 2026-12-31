@@ -1,0 +1,144 @@
+# Dataset manifest (GSE184269). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE184269
+title: Roy et al. sorted immune cells, GESTALT phase 1 (Illumina EPIC)
+accessions:
+- repository: GEO
+  id: GSE184269
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184269
+- repository: OSF
+  id: rxw6h
+  url: https://osf.io/rxw6h/
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: blood
+  cell_type: whole blood, PBMC and six FACS/MACS-sorted cell types (analyses use monocyte, NK, naive B, naive CD4 T)
+  notes: Healthy GESTALT donors
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC
+  platform: GPL21145
+  measurement:
+    feature: CpG probe (EPIC v1.0)
+    values: raw IDAT intensities; derived beta = M/(M+U+100) with a validity mask
+    scale: beta in [0, 1]
+    comparability: EPIC probe-level methylation reprocessed from IDATs without background or dye correction; not interchangeable
+      with GEO-normalized 450K values or sequencing read fractions.
+design:
+  type: cross-sectional
+  description: 'GEO: 167 EPIC arrays from 24 phase-1 donors; OSF: 272 sorted-cell arrays (phase 1 and 2) without donor ids'
+  n_samples: 167
+  n_donors: 24
+  variables:
+  - cell type
+  - processing experiment
+  - phase
+  - donor
+  - age
+  - sex
+source:
+  provider: NCBI GEO; OSF project rxw6h
+  citation: Roy et al. 2021 Immunity; Roy et al. 2023 eLife
+  retrieved: 2026-12-07 (metadata)
+  terms: public GEO series and OSF project
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE184269
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina EPIC manifest (GPL21145), outside the repository
+  - name: Zhou EPIC hg38 manifest (data/annotations/infinium)
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: metadata/GSE184269_series_matrix.txt.gz
+  kind: file
+  bytes: 8341
+  sha256: 3b15cc099ee1445a396085a35fa8534803b6a1ed8d1ddc36f8b3b14f2534b2f5
+  checksum_source: data/GSE184269/README.md
+- id: osf_demography
+  role: metadata
+  root: dataset
+  path: metadata/osf_rxw6h_demography.txt
+  kind: file
+  bytes: 43897
+  sha256: 574c855c363de2a12ea49531e3c0428cf98a32943b79431d14d0a828278957c9
+  checksum_source: data/GSE184269/README.md
+  source_url: https://osf.io/download/4x89r/
+- id: osf_readme
+  role: documentation
+  root: dataset
+  path: metadata/osf_rxw6h_README.pdf
+  kind: file
+  bytes: 29085
+  sha256: d06470e3a7995b3d9e187283ba8df4f60f03c84b688694e1ce9c22643f61ce26
+  checksum_source: data/GSE184269/README.md
+  source_url: https://osf.io/download/zmyrn/
+- id: osf_listing
+  role: metadata
+  root: dataset
+  path: metadata/osf_rxw6h_files.json
+  kind: file
+  bytes: 40589
+  sha256: 9116ae82a68e1aa4e8efb6f7bf1b97696d83dadeab9dfe95aafa7e1ef5f7d3bd
+  checksum_source: data/GSE184269/README.md
+- id: idats
+  role: raw
+  root: external
+  path: gse184269_idats
+  kind: directory
+  sha256: null
+  checksum_status: directory outside the repository; no checksums recorded
+  description: GEO IDATs (about 2.4 GB). Frozen code reads them at a fixed home-directory location of an earlier project (Step
+    0 EXTERNAL_INPUTS)
+- id: epic_qc_cache
+  role: derived
+  root: dataset
+  path: derived/epic_qc_v1
+  kind: directory
+  sha256: null
+  checksum_status: directory; per-file checksums not recorded
+  derived_from:
+  - idats
+  rebuild: analyses/identity_decoding/roy_lodo_decoding.py --rebuild-cache
+  description: beta, validity mask, SNP-probe beta and per-array QC
+samples:
+  metadata_file: series_matrix
+  key: GSM; title encodes cell type, experiment, phase and donor
+  fields:
+  - cell type
+  - processing experiment
+  - phase
+  - donor
+  - age
+  - sex
+  notes: Array-inferred sex disagrees with recorded sex for one donor (feasibility report)
+processing:
+  steps:
+  - roy_lodo_decoding.py reads the IDATs and writes derived/epic_qc_v1
+studies:
+- id: A6
+  use: transfer check (stage 03)
+- id: ID-feasibility
+  use: cohort screen
+- id: ID-decoding
+  use: donor-held-out decoding
+- id: ID-MI
+  use: age-stratified identity MI
+unknowns: []
+provenance:
+- fact: file origins, sizes context, SHA-256; 167 arrays from 24 phase-1 donors; OSF 272 arrays without donor ids
+  source: data/GSE184269/README.md
+- fact: cache contents and writer
+  source: data/GSE184269/derived/epic_qc_v1/README.md
+- fact: IDAT location and size outside the repository
+  source: docs/development/step1-portable-inputs.md (from the Step 0 external-input record)
+- fact: file sizes
+  source: research checkout (Step 0 stat inventory, 2026-12-13)

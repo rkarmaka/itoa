@@ -1,0 +1,113 @@
+{
+  "n_universe": 360284,
+  "n_lineage_identity": 8577,
+  "n_paired_only": 12408,
+  "n_subtype_variable": 2643,
+  "n_invariant": 19611,
+  "primary_panel_label": "all",
+  "primary_panel_n": 8577,
+  "primary_panel_sha256": "41b929b93b477acb3e6f242d638c6ed06c38d50dc7b9020982bf9311fc55abb5",
+  "lodo_min_retention": {
+    "100": 1.0,
+    "500": 1.0,
+    "1000": 1.0,
+    "5000": 0.9986,
+    "all": 0.9917181978798587
+  },
+  "n_mono_hyper": 2091,
+  "n_mono_hypo": 6486,
+  "existing_locked_overlap": 272,
+  "loyfer_profiles": [
+    {
+      "group": "CD4_central_memory",
+      "donor": "other:Z00000417",
+      "gsm": "GSM5652285",
+      "age_num": "30.0",
+      "sex": "F"
+    },
+    {
+      "group": "CD4_central_memory",
+      "donor": "other:Z0000041D",
+      "gsm": "GSM5652286",
+      "age_num": "29.0",
+      "sex": "F"
+    },
+    {
+      "group": "CD4_central_memory",
+      "donor": "other:Z0000041N",
+      "gsm": "GSM5652287",
+      "age_num": "69.0",
+      "sex": "M"
+    },
+    {
+      "group": "CD4_effector_memory",
+      "donor": "other:Z00000416",
+      "gsm": "GSM5652291",
+      "age_num": "30.0",
+      "sex": "F"
+    },
+    {
+      "group": "CD4_effector_memory",
+      "donor": "other:Z0000041C",
+      "gsm": "GSM5652292",
+      "age_num": "29.0",
+      "sex": "F"
+    },
+    {
+      "group": "CD4_effector_memory",
+      "donor": "other:Z0000041M",
+      "gsm": "GSM5652293",
+      "age_num": "69.0",
+      "sex": "M"
+    },
+    {
+      "group": "CD4_naive",
+      "donor": "other:Z0000041E",
+      "gsm": "GSM5652296",
+      "age_num": "29.0",
+      "sex": "F"
+    },
+    {
+      "group": "CD4_total",
+      "donor": "49",
+      "gsm": "GSM5652281",
+      "age_num": "55.0",
+      "sex": "F"
+    },
+    {
+      "group": "CD4_total",
+      "donor": "51",
+      "gsm": "GSM5652280",
+      "age_num": "50.0",
+      "sex": "M"
+    },
+    {
+      "group": "CD4_total",
+      "donor": "54",
+      "gsm": "GSM5652279",
+      "age_num": "56.0",
+      "sex": "F"
+    },
+    {
+      "group": "Monocyte",
+      "donor": "49",
+      "gsm": "GSM5652304",
+      "age_num": "55.0",
+      "sex": "F"
+    },
+    {
+      "group": "Monocyte",
+      "donor": "51",
+      "gsm": "GSM5652303",
+      "age_num": "50.0",
+      "sex": "M"
+    },
+    {
+      "group": "Monocyte",
+      "donor": "54",
+      "gsm": "GSM5652302",
+      "age_num": "56.0",
+      "sex": "F"
+    }
+  ]
+}

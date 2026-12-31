@@ -1,0 +1,74 @@
+# Verified Dataset Recipe for GSE52112 (Cultured human mesenchymal stem cells from 34 healthy donors aged 2-92 y,
+# Infinium 450K). Uses the submitter beta table embedded in GSE52112_series_matrix.txt.gz (485,512 probes x 34 GSMs).
+schema: itoa-dataset-recipe/1
+dataset: GSE52112
+review:
+  status: verified
+  reviewed_by: layer1-homogeneous-onboarding
+  reviewed_at: '2026-12-16'
+  notes: >-
+    Confirmed 34/34 GSM columns in GSE52112_series_matrix.txt.gz (485,512 probes, betas in [0, 1]), 34 healthy donors
+    spanning ages 2-92 y (14 pediatric 2-14 y, 8 young adult 18-29 y, 12 older adult 61-92 y), numeric age_years
+    extracted from '<N> years', clean gender (21 female, 13 male), 450K hg19 manifest + Zhou HM450 probe mask, and
+    Roadmap E055 mesenchymal fibroblast tissue proxy. Cultured-primary guardrail and adult >=18 y cutoff enforced in Study Configs.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age_years
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: gsm
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - gender
+    notes: Each GSM represents an independent healthy donor MSC culture (34 unique donors).
+  derived_fields:
+    age_years:
+      op: regex_extract
+      from: age
+      pattern: ^(\d+(?:\.\d+)?)
+  assertions:
+  - kind: values_in
+    column: disease state
+    allowed: [healthy]
+    reason: Confirm all 34 MSC donors are healthy controls.
+  - kind: values_in
+    column: gender
+    allowed: [female, male]
+    reason: Confirm clean binary gender coding.
+  keep_columns:
+  - gsm
+  - title
+  - age
+  - age_years
+  - gender
+  - disease state
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: illumina_450k_hg19
+  probe_mask: zhou_hm450_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: MSC
+populations:
+  MSC:
+    description: Cultured primary human mesenchymal stem cells (MSCs) from 34 healthy donors aged 2-92 y (20 adult >=18 y; 450K).
+    chromatin: roadmap_e055_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E055 (mesenchymal foreskin fibroblast) used as mesenchymal tissue proxy for cultured MSCs; C3/C4 Polycomb/bivalent claims use H1-hESC E003.
+excluded_populations: {}
+notes: Cultured primary mesenchymal stem cells; in vitro culture/passaging shifts methylation independently of in vivo aging and must be kept strictly distinct from uncultured ex vivo cohorts.

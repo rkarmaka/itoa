@@ -1,0 +1,256 @@
+# Dataset manifest (GSE56046). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE56046
+title: Transcriptomics and methylomics of human Monocytes and T cells (MESA; methylation of purified CD14+ monocytes)
+accessions:
+- repository: GEO
+  id: GSE56046
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56046
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: unknown
+  cell_type: CD14+ monocytes (purified)
+  preparation: Residual contamination estimated per sample by GSEA enrichment scores (bcell, mono, nkcell, neutro, Tcell)
+  notes: Age is the recorded MESA Exam 1 age; cells were collected at Exam 5.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K; 485,577 probes)
+    values: GEO-normalized M-values with detection P-values; the derived cache stores beta = 2^M / (1 + 2^M)
+    scale: M-value (log2 ratio); beta in [0, 1]
+    comparability: Array probe-level methylation of a purified cell population. Not interchangeable with sequencing read fractions,
+      other array platforms or other molecular modalities without an explicit, validated mapping.
+design:
+  type: cross-sectional
+  description: MESA participants; one array per participant sample; age from Exam 1, cells from Exam 5
+  n_samples: 1202
+  n_donors: unknown
+  variables:
+  - age
+  - raceGenderSite
+  - bcell
+  - mono
+  - nkcell
+  - neutro
+  - Tcell
+source:
+  provider: NCBI GEO
+  citation: unknown
+  retrieved: 2026-12-04 (file modification times recorded as retrieval times)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: mesa
+reference:
+  genome_build: hg19
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E029 15-state ChromHMM (hg19)
+    file: roadmap_e029_chromhmm
+files:
+- id: readme
+  role: documentation
+  root: dataset
+  path: GSE56046_README.txt
+  kind: file
+  bytes: 1649
+  sha256: 59820e45507663fcef971d53bdf79c82959fd89fcfad0b3bf413b97bda72c670
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56046/suppl/GSE56046_README.txt
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE56046_series_matrix.txt.gz
+  kind: file
+  bytes: 69341
+  sha256: 4f76770971f0ea7b21af7f0d526ea414c503817e32467f06ff7e4c88a5ee73ad
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56046/matrix/GSE56046_series_matrix.txt.gz
+- id: normalized_matrix
+  role: processed
+  root: dataset
+  path: GSE56046_methylome_normalized.txt.gz
+  kind: file
+  bytes: 4767511671
+  sha256: 15879abd302b251ae01a251dde89228339edfaad110089b28ff7f8ced853cae3
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56046/suppl/GSE56046_methylome_normalized.txt.gz
+  description: GEO-normalized methylation matrix (M-values) with detection P-values
+- id: signal_intensities
+  role: raw
+  root: dataset
+  path: GSE56046_methylome_signal_intensities.txt.gz
+  kind: file
+  bytes: null
+  sha256: null
+  checksum_status: 'not stored locally: streamed from GEO for the paired-participant raw-beta sensitivity (A4)'
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56046/suppl/GSE56046_methylome_signal_intensities.txt.gz
+- id: beta_cache_beta
+  role: derived
+  root: dataset
+  path: derived/beta_v1/beta.npy
+  kind: file
+  bytes: 2334654344
+  sha256: 67877aff0808f8fabd2acefc421fbd2e7ce93eada39d139c4954c87bd525f3e9
+  checksum_source: results/itoa_framework_final/final_robustness/MANIFEST.json
+  derived_from:
+  - normalized_matrix
+  rebuild: itoa.io.mesa.build_beta_cache(<normalized_matrix>, <dataset>/derived/beta_v1)
+- id: beta_cache_probe_ids
+  role: derived
+  root: dataset
+  path: derived/beta_v1/probe_ids.npy
+  kind: file
+  bytes: 31077056
+  sha256: 826ed985bcaf2f3db96025a96a304bfa3ee6d6b852cfa5806230042e21a008f2
+  checksum_source: results/itoa_framework_final/final_robustness/MANIFEST.json
+  derived_from:
+  - normalized_matrix
+  rebuild: itoa.io.mesa.build_beta_cache(<normalized_matrix>, <dataset>/derived/beta_v1)
+- id: beta_cache_samples
+  role: derived
+  root: dataset
+  path: derived/beta_v1/samples.npy
+  kind: file
+  bytes: 28976
+  sha256: 3b81a6f7e1bb2e056bb0f034aab0a5cae93aabf7f607ef02074dd294d58211ab
+  checksum_source: results/itoa_framework_final/final_robustness/MANIFEST.json
+  derived_from:
+  - normalized_matrix
+  rebuild: itoa.io.mesa.build_beta_cache(<normalized_matrix>, <dataset>/derived/beta_v1)
+- id: beta_cache_det_fail
+  role: derived
+  root: dataset
+  path: derived/beta_v1/det_fail.npy
+  kind: file
+  bytes: null
+  sha256: null
+  checksum_status: not recorded
+  derived_from:
+  - normalized_matrix
+  rebuild: itoa.io.mesa.build_beta_cache(<normalized_matrix>, <dataset>/derived/beta_v1)
+- id: beta_cache_det_max
+  role: derived
+  root: dataset
+  path: derived/beta_v1/det_max.npy
+  kind: file
+  bytes: null
+  sha256: null
+  checksum_status: not recorded
+  derived_from:
+  - normalized_matrix
+  rebuild: itoa.io.mesa.build_beta_cache(<normalized_matrix>, <dataset>/derived/beta_v1)
+- id: raw_beta_paired
+  role: derived
+  root: dataset
+  path: derived/raw_beta_paired_v1
+  kind: directory
+  bytes: null
+  sha256: null
+  checksum_status: directory; per-file checksums not recorded
+  derived_from:
+  - signal_intensities
+  description: raw-intensity beta for the paired monocyte-CD4 participants (A4 sensitivity)
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+- id: roadmap_e029_chromhmm
+  role: annotation
+  root: data
+  path: E029_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 2858789
+  sha256: f00443cee8276ae7ebb853effdc470f8d655123c1ebc3976a2cc18516c932fb4
+  checksum_source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+  description: Roadmap Epigenomics E029 (monocytes) 15-state ChromHMM, hg19
+samples:
+  metadata_file: series_matrix
+  key: GEO sample accession; the MESA participant id is the matrix column prefix
+  fields:
+  - age
+  - raceGenderSite
+  - bcell
+  - mono
+  - nkcell
+  - neutro
+  - Tcell
+processing:
+  requirements:
+  - about 2.3 GB of disk for derived/beta_v1 (beta.npy is 2,334,654,344 bytes)
+  steps:
+  - derived/beta_v1 is written in one pass by itoa.io.mesa.build_beta_cache from the normalized matrix; nothing is filtered
+studies:
+- id: A1
+  use: MESA regional ITOA (analyses/aging/GSE56046)
+- id: A2
+  use: functional methylation aging (locked)
+- id: A3
+  use: category matching features
+- id: A4
+  use: MESA-Loyfer identity MI (locked)
+- id: A5
+  use: published identity markers (locked)
+- id: A6
+  use: identity fidelity (locked)
+- id: FW
+  use: framework analyses
+- id: R
+  use: final robustness (locked)
+- id: FW-figures
+  use: Fig. 3d donor betas
+- id: package-validation
+  use: results/mesa_v01 (config/datasets/mesa/config.yaml)
+- id: EXP-mesa-donor-distributions
+  use: donor mismatch distributions
+- id: EXP-mesa-pooled-legacy
+  use: earlier pooled analysis
+- id: EXP-math-representation
+  use: optional pass over the beta cache
+- id: EXP-gse131989-mesa-cd14-comparison
+  use: women, matched slopes vs GSE131989 CD14 (experiments/gse131989_mesa_cd14_comparison)
+- id: REP-gse56046-cd14-benchmark
+  use: Layer 1 standardized CD14+ monocyte benchmark & figures (discovery anchor; results/studies/gse56046_cd14_benchmark)
+- id: XC-concordance
+  use: Cross-cohort reference-free matched-slope concordance vs MESA women aged 55-80 (results/xc/XC_REPORT.md)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns:
+- field: biosample.tissue
+  reason: repository records name the cell type (purified CD14+ monocytes) but not the source tissue
+- field: design.n_donors
+  reason: the number of distinct participants is not recorded as a dataset fact; studies use subsets (for example 1,200 monocyte
+    donors in A4)
+- field: source.citation
+  reason: no publication for GSE56046 is recorded in the repository
+provenance:
+- fact: series title, contamination covariates and their definition
+  source: data/mesa/GSE56046_README.txt
+- fact: 485,577 probes x 1,202 samples; beta transform; cache contents
+  source: data/mesa/derived/README.md
+- fact: file sizes, SHA-256 and URLs of README, series matrix and normalized matrix
+  source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+- fact: SHA-256 of beta_v1 beta.npy, probe_ids.npy, samples.npy
+  source: results/itoa_framework_final/final_robustness/MANIFEST.json
+- fact: annotation file SHA-256
+  source: analyses/aging/functional_methylation_aging/reference/annotation_inventory.csv
+- fact: platform GPL13534, hg19 annotation, E029 intervals, M-value scale
+  source: config/datasets/mesa/config.yaml
+- fact: cross-sectional design; Exam 1 age, Exam 5 cells
+  source: results/claims_consolidation/CLAIMS_REGISTER_PART_I_SANITIZED.md
+- fact: purified CD14+ monocytes
+  source: archive/docs/RESEARCH_SCOPE.md

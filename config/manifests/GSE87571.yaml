@@ -1,0 +1,148 @@
+# Dataset manifest (GSE87571). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE87571
+title: Whole blood across the lifespan, 450K (GEO title "Continuous Aging of the Human DNA Methylome Throughout the Human
+  Lifespan")
+accessions:
+- repository: GEO
+  id: GSE87571
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE87571
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: whole blood
+  cell_type: mixed blood cells (not purified)
+  notes: Bulk tissue; the GEO summary calls the material white blood cells. Cell-type proportions are not in the GEO
+    sample characteristics; the supplementary xlsx has not been inspected yet.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: submitter-processed betas (GEO processing note "IDAT files were preprocessed and converted into beta value
+      by minfi"); each sample has a value column and a detection P column (suffix .1); NA betas occur
+    scale: beta in [0, 1]
+    comparability: Array probe-level methylation of bulk whole blood, processed by the submitters. Not comparable with
+      purified-cell arrays without accounting for cell composition, and not interchangeable with sequencing read
+      fractions.
+design:
+  type: cross-sectional
+  description: 732 whole-blood samples, ages 14-94 years (3 without a numeric age); the GEO summary describes a
+    population cohort of 421 people, and the relation of that cohort to the 732 deposited samples is not stated
+  n_samples: 732
+  n_donors: unknown
+  variables:
+  - age
+  - gender
+  - disease state (all normal)
+source:
+  provider: NCBI GEO
+  citation: PubMed 23826282 (from the GEO series record; GEO contributor Å Johansson)
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE87571
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E062 15-state ChromHMM (hg19), candidate match for blood
+    file: roadmap_e062_chromhmm
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE87571_series_matrix.txt.gz
+  kind: file
+  bytes: 29218
+  sha256: 4409fe0068511d0b22e501145cefa2fd978fadd74fe2b1d68e64fa63fed84fe6
+  checksum_source: data/GSE87571/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87571/matrix/GSE87571_series_matrix.txt.gz
+  description: GEO series matrix (sample metadata; no value rows)
+- id: matrix_part1
+  role: processed
+  root: dataset
+  path: GSE87571_matrix1of2.txt.gz
+  kind: file
+  bytes: 1465794128
+  sha256: bf657e5f22117c2b88e54def34723a7c8c121338b5185b9c9494b4733602909b
+  checksum_source: data/GSE87571/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87571/suppl/GSE87571_matrix1of2.txt.gz
+  description: tab-separated; 485,512 probe rows; 366 samples (X<n> beta and X<n>.1 detection P)
+- id: matrix_part2
+  role: processed
+  root: dataset
+  path: GSE87571_matrix2of2.txt.gz
+  kind: file
+  bytes: 1469849555
+  sha256: ac465847a7da32e2f362e9035a7cd6e915504e0a2dc266c45191897a0e8244c9
+  checksum_source: data/GSE87571/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87571/suppl/GSE87571_matrix2of2.txt.gz
+  description: tab-separated; 485,512 probe rows; the other 366 samples, same layout as part 1
+- id: additional_characteristics
+  role: metadata
+  root: dataset
+  path: GSE87571_additional_sample_chararcteristics.xlsx
+  kind: file
+  bytes: 1071409
+  sha256: 829e6c484feb44188d4bb9eaf682f95f1f86a87f94510ba41e1866c26d327d90
+  checksum_source: data/GSE87571/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87571/suppl/GSE87571_additional_sample_chararcteristics.xlsx
+  description: submitters' additional sample characteristics (file name spelled as on GEO); contents not yet inspected
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+- id: roadmap_e062_chromhmm
+  role: annotation
+  root: data
+  path: E062_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 1913676
+  sha256: 1a0a99d97fc41f73a8acb46e1ec56d59f28ddda6bfad3375155fd2ad148ccbb7
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E062 (primary mononuclear cells from peripheral blood) 15-state ChromHMM, hg19
+samples:
+  metadata_file: series_matrix
+  key: GEO sample title prefix X<n> = matrix column X<n> (all 732 titles found across the two matrices)
+  fields:
+  - age
+  - gender
+  - tissue
+  - disease state
+processing:
+  requirements:
+  - about 2.9 GB of disk for the two matrices
+  steps:
+  - none; the files are stored as downloaded
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: the GEO summary gives a cohort of 421 but 732 samples are deposited; whether some people contribute more than
+    one sample is not recorded
+provenance:
+- fact: title, platform, 732 samples, sample characteristics (age 14-94, sex, tissue, disease state), processing note,
+    PubMed id, contributor
+  source: data/GSE87571/GSE87571_series_matrix.txt.gz (series-matrix header)
+- fact: cohort of 421 people; white blood cells
+  source: GEO series summary for GSE87571 (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE87571)
+- fact: matrix layout, 485,512 probe rows per file, title-to-column match
+  source: data/GSE87571/GSE87571_matrix1of2.txt.gz and matrix2of2 (headers and line counts, read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE87571/fetch_inventory.csv
+- fact: Roadmap epigenome name for E062
+  source: Roadmap Epigenomics consolidated epigenome list (Roadmap Epigenomics Consortium 2015, Nature 518:317); not
+    cross-checked against a stored record in this repository

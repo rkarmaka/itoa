@@ -1,0 +1,82 @@
+# Verified Dataset Recipe for GSE137594 (Newcastle Early Arthritis Clinic sorted CD19+ B cells, EPIC, ages 20-92).
+# Matrix uses GenomeStudio repeated "Detection Pval" headers alongside unique EA<n> sample columns (119/119 matched).
+schema: itoa-dataset-recipe/1
+dataset: GSE137594
+review:
+  status: verified
+  reviewed_by: wave2-onboarding
+  reviewed_at: '2026-12-15'
+  notes: Confirmed 119/119 EA<n> clinic ID matches in GSE137594_norm_avg_beta_pval.txt.gz (minfi functional-normalized
+    EPIC betas), clean binary RA vs. disease_control mapping from source_name, zero missing ages (20-92 y), and exact
+    Roadmap E032 primary B-cell hg19 ChromHMM segmentation.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: clinic_id
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: clinic_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - gender
+    - diagnosis_group
+    notes: Newcastle Early Arthritis Clinic ID (EA<n>) uniquely identifies each patient (81 overlap with GSE137593 CD4 T).
+  derived_fields:
+    clinic_id:
+      op: regex_extract
+      from: title
+      pattern: ^(EA\d+)
+    diagnosis_group:
+      op: map
+      from: source_name
+      mapping:
+        Rheumatoid Arthritis B cells: RA
+        Disease control, B cells: disease_control
+  assertions:
+  - kind: values_in
+    column: gender
+    allowed: [Female, Male]
+    reason: Confirm clean binary sex coding across all 119 B-cell samples.
+  - kind: values_in
+    column: cell type
+    allowed: [CD19+ B cells]
+    reason: Confirm every sample in GSE137594 is sorted CD19+ B cells.
+  keep_columns:
+  - gsm
+  - title
+  - clinic_id
+  - gender
+  - age
+  - diagnosis_group
+  - first_diagnosis
+  - working_diagnosis
+  - cell type
+matrix:
+  file: processed_norm_avg_beta_pval
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  detection_suffix: Detection Pval
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: CD19
+populations:
+  CD19:
+    description: Freshly isolated peripheral CD19+ B cells from early arthritis clinic patients (46 RA, 73 disease controls; ages 20-92).
+    filter:
+      column: cell type
+      equals: CD19+ B cells
+    chromatin: roadmap_e032_hg19
+    chromatin_match: exact

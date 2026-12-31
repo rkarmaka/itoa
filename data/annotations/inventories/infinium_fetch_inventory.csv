@@ -1,0 +1,5 @@
+file,url,bytes,sha256
+HM450.hg38.manifest.tsv.gz,https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/HM450/HM450.hg38.manifest.tsv.gz,22611851,b14f51ee6a80fb98d2d8485807ffcb2af1f7471d156c99c192211dc98b29817b
+EPIC.hg38.manifest.tsv.gz,https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/EPIC/EPIC.hg38.manifest.tsv.gz,38478317,93fc4de126c9ad8bcfba3d16f2fddb8a2e2a6695a49c7cd1ce1de7198ac7ee56
+HM450.hg38.mask.tsv.gz,https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/HM450/HM450.hg38.mask.tsv.gz,1592024,5de40616d0f6b400204663583bdadfc2cdbe8c57b9c619195f385f258e48c416
+EPIC.hg38.mask.tsv.gz,https://github.com/zhou-lab/InfiniumAnnotationV1/raw/main/Anno/EPIC/EPIC.hg38.mask.tsv.gz,2824393,4095b0a64f6dcb1795278792244ba572280a0639248423f616121876bd372f56

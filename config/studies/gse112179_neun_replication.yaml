@@ -1,0 +1,68 @@
+# Study Config: GSE112179 FACS-sorted NeuN+ frontal cortex neurons (Pai et al. 2019, EPIC, 82 unique donors, ages 23-77).
+# Third independent human cortical NeuN+ replication cohort (alongside GSE279509 and GSE98203).
+schema: itoa-study-config/1
+id: gse112179_neun_replication
+title: GSE112179 FACS-sorted NeuN+ cortical neurons pre-specified Tier 1 & Tier 2 replication
+standing: prespecified_replication
+standing_notes: Fresh FACS-sorted frontal cortex NeuN+ neuronal cohort (Pai et al. 2019, PubMed 31053723, minfi noob+quantile
+  normalized EPIC betas, 82 unique donors aggregated from 100 arrays, ages 23-77 y) never previously analyzed for ITOA.
+  Primary model adjusts for Sex, dist.dx (Control/Schizophrenia/Bipolar), and post-mortem interval (pmi), with a controls-only
+  sensitivity model specification.
+dataset: GSE112179
+population: NeuNPos
+output: studies/gse112179_neun_replication
+reference:
+  rule: youngest_fraction
+  fraction: 0.15
+  min_n: 12
+  max_age_guard: 40
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [Sex, dist.dx, pmi]
+    categorical: [Sex, dist.dx]
+  controls_only:
+    role: sensitivity
+    evaluate:
+      column: dist.dx
+      equals: Control
+    covariates: [Sex, pmi]
+    categorical: [Sex]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    cohort_band:
+      young: [38, 54]
+      old: [55, 80]
+    mesa_band:
+      young: [45, 54]
+      old: [65, 74]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: cohort_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: cohort_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock

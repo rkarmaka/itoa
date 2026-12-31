@@ -1,0 +1,44 @@
+# Paired Cross-Lineage Study: GSE87640 same-donor CD14+ monocytes vs. CD4+ T cells (Ventham et al. 2016, 450K).
+# Directly tests C3b, I1, C8 (CD4 vs. monocyte paired departure in dB), and I5 (CD4 directional shift toward
+# monocyte state before and after non-circular Loyfer NNLS sort-purity adjustment).
+schema: itoa-paired-study/1
+id: gse87640_cd14_vs_cd4
+title: GSE87640 same-donor CD14+ monocytes vs. CD4+ T cells (C3b, I1, C8, & I5)
+standing: prespecified_replication
+standing_notes: Pairs 55 independent IBD and control donors with both sorted CD14+ monocytes and CD4+ T cells
+  (after excluding the 7 submitter-flagged QC arrays; ages 18.3-63.7 y). Fresh pre-specified test of C8
+  (CD4 minus monocyte paired departure), I5 (CD4 shift toward monocyte vs. sort-purity spillover), C3b, and I1.
+dataset_a: GSE87640
+population_a: CD14
+dataset_b: GSE87640
+population_b: CD4
+output: paired/gse87640_cd14_vs_cd4
+reference:
+  rule: youngest_fraction
+  fraction: 0.15
+  min_n: 8
+  max_age_guard: 30
+band_contrast:
+  young: [25, 39]
+  old: [40, 65]
+age_grid: [25.0, 55.0]
+covariates: [Sex, simplified_diagnosis]
+categorical: [Sex, simplified_diagnosis]
+consistency_columns: [Sex, simplified_diagnosis]
+esc_chromatin: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+clocks:
+  CLK_Hannum: biolearn_hannum_clock
+  CLK_Horvath1: biolearn_horvath1_clock
+  CLK_PhenoAge: biolearn_phenoage_clock
+purity_i5:
+  enabled: true
+  deconvolution_asset: loyfer_blood_lineage_panel
+  contaminant_atlas_col: atlas_Monocyte
+  published_asset: loyfer_published_blood_markers
+  published_lineage: primary_mono_t
+  monocyte_asset: loyfer_monocyte_identity_320
+  n_perm: 2000
+panel_thresholds: [0.20, 0.30]
+n_boot: 500
+seed: 42

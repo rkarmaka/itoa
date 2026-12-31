@@ -1,0 +1,25 @@
+# Example local path configuration for ITOA.
+#
+# Copy to `itoa.local.yaml` in the repository root and edit. That file is git-ignored (`*.local.yaml`); keep
+# machine-specific paths only there, never in tracked files. Every setting is optional.
+#
+# Precedence (lowest to highest): built-in defaults < this file < environment variables (ITOA_DATA_ROOT,
+# ITOA_RESULTS_ROOT, ITOA_EXTERNAL_ROOT) < command-line arguments. Relative paths are resolved against the
+# directory that contains this file; "~" is expanded.
+#
+# Check the result with:   python -m itoa.cli paths
+
+# Raw and processed datasets. Default: <repository>/data
+data_root: /path/to/itoa-data
+
+# Generated outputs. Default: <repository>/results
+results_root: /path/to/itoa-results
+
+# Reference data kept outside the repository (for example the Loyfer atlas .beta files). Default: not set.
+# Paths in study requirements that start from the external root (root: external) are resolved under it.
+external_root: /path/to/external-references
+
+# Optional per-dataset directory overrides. Without an override a dataset lives in
+# <data_root>/<local.default_dir> as declared in its manifest (config/manifests/<ID>.yaml).
+datasets:
+  GSE309680: /path/to/large-volume/GSE309680

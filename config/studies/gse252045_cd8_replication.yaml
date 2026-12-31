@@ -1,0 +1,72 @@
+# Study Config: GSE252045 FACS-sorted healthy adult CD8+ central memory and CD8+ naive T cells (EPIC, ages 29-77 y).
+schema: itoa-study-config/1
+id: gse252045_cd8_replication
+title: GSE252045 FACS-sorted healthy adult CD8+ central memory and naive T cells Tier 1 & Tier 2 study
+standing: prespecified_replication
+standing_notes: >-
+  Fresh healthy-adult sorted immune cohort (Tomusiak et al. 2023, EPIC, ages 29-77 y) never previously analyzed for
+  ITOA. Evaluates the two sufficiently sampled sorted subsets CD8_CM (n=16 donors) and CD8_Naive (n=15 donors) using
+  a tie-free <45 y young-adult Reference Profile (n=6 aged 29-35 y), leaving n=10 (CD8_CM, 47-77 y) and n=9
+  (CD8_Naive, 47-73 y) evaluation donors. Low statistical power due to small sample size and age-chip-batch confounding
+  are explicitly documented: samples span 13 EPIC Sentrix slides with 10/13 (CD8_CM) and 11/13 (CD8_Naive) singleton
+  slides (unadjustable by slide fixed effects), 2022 Sentrix slide serial numbers correlate with age (Spearman
+  rho=+0.828, p=0.0058), 2021 slides segregate young (29, 34 y) vs old (70, 73, 77 y) donors, and adult_band 47-60 y
+  is 4/5 from 2022 vs 66-77 y 3/5 (CD8_CM) / 2/4 (CD8_Naive) from 2021. Band contrast compares 47-60 y vs 66-77 y
+  (n=5 vs n=5 in CD8_CM; n=5 vs n=4 in CD8_Naive with min_band_n=4).
+dataset: GSE252045
+populations: [CD8_CM, CD8_Naive]
+output: studies/gse252045_cd8_replication
+reference:
+  rule: age_below
+  max_age_exclusive: 45
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [sex]
+    categorical: [sex]
+band_contrasts:
+  min_band_n: 4
+  n_boot: 500
+  seed: 42
+  pairs:
+    adult_band:
+      young: [47, 60]
+      old: [66, 78]
+paired_contrast:
+  population_a: CD8_CM
+  population_b: CD8_Naive
+  covariates: [sex]
+  categorical: [sex]
+  n_boot: 500
+  seed: 42
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: adult_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: adult_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panel:
+    asset: loyfer_blood_lineage_panel
+    lineage: CD8_T
+notes: Small healthy adult cohort (n=16 CD8_CM, n=15 CD8_Naive; 6 young ref 29-35 y); tests Loyfer CD8T lineage panel (C5/I4).

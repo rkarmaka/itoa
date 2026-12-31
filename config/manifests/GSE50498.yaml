@@ -1,0 +1,113 @@
+# Dataset manifest (GSE50498). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE50498
+title: Skeletal muscle (vastus lateralis) of young and older healthy men, 450K
+accessions:
+- repository: GEO
+  id: GSE50498
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50498
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: skeletal muscle (vastus lateralis, non-exercised)
+  cell_type: bulk muscle tissue (not sorted)
+  notes: All donors male; BMI recorded per sample.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: submitter-processed values in the series-matrix table; 485,577 probe rows x 48 samples. The GEO processing
+      note says lumi/methylumi quantile-normalized beta values, but the stored table ranges from about -7.09 to 7.47 in
+      its first 50,000 rows
+    scale: log2-ratio (M-value-like) as stored, despite the GEO note; a beta conversion would be an explicit processing
+      step
+    comparability: Array probe-level methylation of bulk muscle tissue. Not comparable with blood or other tissues
+      without accounting for tissue composition, and not interchangeable with sequencing read fractions.
+design:
+  type: case-control
+  description: 48 men; 24 young (ages 18.0-27.0, titles Y01-Y24) and 24 older (ages 68.0-89.1). The GEO design also
+    says "There were 4 replicates per group", which the sample records do not explain
+  n_samples: 48
+  n_donors: unknown
+  variables:
+  - age
+  - gender (all male)
+  - bmi
+source:
+  provider: NCBI GEO
+  citation: PubMed 24304487 (from the GEO series record; first GEO contributor A Zykovich)
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE50498
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E107 15-state ChromHMM (hg19), candidate match for male skeletal muscle
+    file: roadmap_e107_chromhmm
+files:
+- id: series_matrix
+  role: processed
+  root: dataset
+  path: GSE50498_series_matrix.txt.gz
+  kind: file
+  bytes: 133921383
+  sha256: b59843c381e1e11f15ee57783189d992c40436fd052dcdfd0374ec7e8a61c3f3
+  checksum_source: data/GSE50498/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE50nnn/GSE50498/matrix/GSE50498_series_matrix.txt.gz
+  description: GEO series matrix; sample metadata header plus the value table (one column per GSM)
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+- id: roadmap_e107_chromhmm
+  role: annotation
+  root: data
+  path: E107_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 2765301
+  sha256: c0e6009a4c9c39fa2664fa5455635aa37b1c101b537552053cdd784f51bad717
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E107 (skeletal muscle, male) 15-state ChromHMM, hg19
+samples:
+  metadata_file: series_matrix
+  key: GEO sample accession (value-table column header)
+  fields:
+  - gender
+  - age
+  - bmi
+processing:
+  requirements:
+  - about 134 MB of disk for the series matrix
+  steps:
+  - none; the file is stored as downloaded
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: 48 samples with distinct titles, but the GEO design mentions replicates without saying which samples they are
+provenance:
+- fact: title, platform, 48 samples, sample characteristics (male, age, BMI, tissue), titles, processing note,
+    replicate sentence, PubMed id, contributors
+  source: data/GSE50498/GSE50498_series_matrix.txt.gz (series-matrix header)
+- fact: 485,577 probe rows; value range -7.09 to 7.47 in the first 50,000 rows; age split
+  source: data/GSE50498/GSE50498_series_matrix.txt.gz (value table and characteristics, read 2026-12-14)
+- fact: download URL, size and SHA-256
+  source: data/GSE50498/fetch_inventory.csv
+- fact: Roadmap epigenome name for E107
+  source: Roadmap Epigenomics consolidated epigenome list (Roadmap Epigenomics Consortium 2015, Nature 518:317); not
+    cross-checked against a stored record in this repository

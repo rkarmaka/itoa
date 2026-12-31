@@ -1,0 +1,31 @@
+# Pre-specified Developmental Remodeling Study (Claim V1): GSE159526 FACS-sorted placental stromal cells.
+# Tests Claim V1 across First Trimester (n=9) vs Third Trimester term (n=19) placentas (EPIC).
+# Strictly isolated from adult-aging tallies by design.
+schema: itoa-developmental-study/1
+id: gse159526_stromal_v1
+title: Human FACS-sorted placental stromal cell maturation (First vs Third trimester; Claim V1)
+standing: prespecified_replication
+standing_notes: >-
+  Fresh FACS-sorted human placental stromal cohort (Yuan et al. 2021, EPIC, n=28 unique placentas: 9 First trimester
+  vs 19 Third trimester) never previously analyzed for ITOA. Two-stage gestational remodeling contrast testing large
+  departure, systematic dominance (Bc/(Bc+s^2) and KL_mu/E[KL]), and held-out reference-split reversal. Strictly
+  isolated from adult-aging tallies under Guardrail 8.
+dataset: GSE159526
+population: Stromal
+output: developmental/gse159526_stromal_v1
+stage_source: categorical
+stage_order: [First, Third]
+stage_labels:
+  First: First trimester (6-13 wk, n=9)
+  Third: Third trimester (term, n=19)
+developmental_stages: [First, Third]
+forward_ref: First
+reversed_ref: Third
+v1_thresholds:
+  adult_benchmark_D: 0.001436
+  min_fold_over_adult: 5.0
+  min_systematic_share: 0.50
+n_boot: 500
+seed: 42
+epsilon: 1.0e-06
+notes: Two-stage gestational contrast in FACS-sorted placental stromal cells; note 2-stage Spearman rank trivially equals -1 whenever endpoint departure exceeds within-stage LOO MSE, so systematic dominance, magnitude over adult aging, and held-out reference-split endpoint symmetry carry the primary diagnostic weight.

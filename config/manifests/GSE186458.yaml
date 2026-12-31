@@ -1,0 +1,389 @@
+# Dataset manifest (GSE186458). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE186458
+title: Human WGBS methylation atlas (Loyfer et al. 2023)
+accessions:
+- repository: GEO
+  id: GSE186458
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186458
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: multiple human tissues and sorted cell populations (atlas)
+  cell_type: 'used here: core blood profiles (monocyte, granulocyte, B, NK, CD4 T, CD8 T) and CD4 T subtypes'
+  notes: 'GEO holds 253 records: 207 atlas samples plus 46 plasma cfDNA / bulk WBC records (23 donors, Table S8).'
+modality:
+  type: dna_methylation
+  assay: whole-genome bisulfite sequencing (WGBS)
+  platform: unknown
+  measurement:
+    feature: CpG site in the wgbstools hg38 index (29,401,795 CpGs, numbered in chromosome order)
+    values: '.beta files: per-CpG methylated and covered read counts (uint8, capped at 255); .pat read-level files are not
+      stored'
+    scale: counts; methylation fraction = methylated / covered
+    comparability: Sequencing per-CpG read fractions of sorted populations. Not interchangeable with array beta values (different
+      chemistry, probe design and normalization) or with other modalities without an explicit mapping.
+design:
+  type: atlas
+  description: Reference atlas of purified cell types and tissues; atlas records carry no donor id (donor ids come from Table
+    S1 PatientID)
+  n_samples: 207
+  n_donors: unknown
+  variables:
+  - PatientID
+  - age
+  - sex
+  - source lab
+  - procedure
+  - diagnosis
+  - sequencing QC
+  - estimated purity
+source:
+  provider: NCBI GEO; Nature electronic supplementary material
+  citation: Loyfer et al. 2023, Nature
+  doi: 10.1038/s41586-022-05580-6
+  retrieved: SOFT 2026-10-13; supplementary tables 2026-12-07
+  terms: public GEO series and journal supplement
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE186458
+reference:
+  genome_build: hg38
+  annotations:
+  - name: wgbstools hg38 CpG index
+    file: hg38_cpg_index
+files:
+- id: family_soft
+  role: metadata
+  root: dataset
+  path: metadata/GSE186458_family.soft.gz
+  kind: file
+  bytes: 33559
+  sha256: 2a698d24bed062e09e99dc4189520f1cf402e1b4f61eb69c77e446ddfe0783bf
+  checksum_source: data/GSE186458/README.md; results/identity_feasibility/source_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186458/soft/GSE186458_family.soft.gz
+- id: supplementary_tables
+  role: metadata
+  root: dataset
+  path: metadata/41586_2022_5580_MOESM4_ESM.xlsx
+  kind: file
+  bytes: 14697012
+  sha256: b29ff29097f6bc990c81516c5b1fa0b461bff257dbe57c78dca6a622e88a5e7a
+  checksum_source: data/GSE186458/README.md; results/identity_feasibility/source_inventory.csv
+  description: Nature ESM Supplementary Tables 1-17 (Table S1 sample metadata; Table S12 published markers)
+- id: hg38_cpg_index
+  role: derived
+  root: dataset
+  path: derived/hg38_cpg_index
+  kind: directory
+  bytes: null
+  sha256: null
+  checksum_status: directory; per-file checksums not recorded
+  rebuild: itoa.io.loyfer.build_cpg_index(<hg38 FASTA>, ...)
+  description: wgbstools hg38 CpG index (29,401,795 CpGs) rebuilt from a local hg38 FASTA
+- id: blood_panel
+  role: derived
+  root: dataset
+  path: derived/blood_panel_v1
+  kind: directory
+  bytes: null
+  sha256: null
+  checksum_status: directory; per-file checksums not recorded
+  derived_from:
+  - core_blood_beta
+  rebuild: analyses/identity_fidelity/02_panel.py
+  description: counts.npz (methylated/covered reads of the 18 core blood profiles at array-mapped CpGs) and site_universe.parquet
+- id: core_blood_beta
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta
+  kind: directory
+  bytes: null
+  sha256: null
+  checksum_status: directory; per-file SHA-256 are in a fetch_inventory.csv outside the repository (not verified here)
+  description: hg38 .beta files of the 18 core blood profiles (monocyte, granulocyte, B, NK, CD4 T, CD8 T; PatientIDs 49,
+    51, 54)
+- id: beta_GSM5652285
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652285_Blood-T-CenMem-CD4-Z00000417.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: af82a60aff5b8ab805f932e87f6a59ec3c30c5482d28bcc9e7f2bc4d57406d7b
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652285/suppl/GSM5652285_Blood-T-CenMem-CD4-Z00000417.hg38.beta
+- id: beta_GSM5652286
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652286_Blood-T-CenMem-CD4-Z0000041D.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 7e69e1b39e0f7fc32106e1a7440ebba58f6cbecff430c67f41f5cbb188efcdbb
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652286/suppl/GSM5652286_Blood-T-CenMem-CD4-Z0000041D.hg38.beta
+- id: beta_GSM5652287
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652287_Blood-T-CenMem-CD4-Z0000041N.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: e4c9682a36175fff87986e3ca533c2fffbe620047c40961732f770b2dbb7156f
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652287/suppl/GSM5652287_Blood-T-CenMem-CD4-Z0000041N.hg38.beta
+- id: beta_GSM5652291
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652291_Blood-T-EffMem-CD4-Z00000416.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: acc90de1d69931798121a2259bb59ed9e97be1a7d1997a9518e6f5ce340328aa
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652291/suppl/GSM5652291_Blood-T-EffMem-CD4-Z00000416.hg38.beta
+- id: beta_GSM5652292
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652292_Blood-T-EffMem-CD4-Z0000041C.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: fedaac03111242f117ce5d6598bd7579b63b5ea19acab972f57c1fe43d939c57
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652292/suppl/GSM5652292_Blood-T-EffMem-CD4-Z0000041C.hg38.beta
+- id: beta_GSM5652293
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652293_Blood-T-EffMem-CD4-Z0000041M.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 3ba563ed691ec95a2ce4061839f3cf237e19dc011ee090027f2b827a13adec83
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652293/suppl/GSM5652293_Blood-T-EffMem-CD4-Z0000041M.hg38.beta
+- id: beta_GSM5652296
+  role: raw
+  root: external
+  path: loyfer/cd4_subtypes_hg38_beta/GSM5652296_Blood-T-Naive-CD4-Z0000041E.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 11a82deae29b65bc78b75241fe020d85ebacdc8e27e7df8a8c379b1663bfe4f8
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5652nnn/GSM5652296/suppl/GSM5652296_Blood-T-Naive-CD4-Z0000041E.hg38.beta
+- id: beta_GSM5652279
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652279_Blood-T-CD4-Z000000TT.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: d24c796a33da52954baf3fb2c79df312be9bfe6578a5241d85207be3f8740016
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652280
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652280_Blood-T-CD4-Z000000U7.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 1dcd833c989f7245d88cbed2aedf59c9abb8c5a21b8c6ab589337673d895c3d3
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652281
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652281_Blood-T-CD4-Z000000UM.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 0ff19598f99e2229c95d4be4c404758d144965fa83b4bb67521a8773ca333091
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652282
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652282_Blood-T-CD8-Z000000TR.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 94834822a3e561165a7cba0335782950f2efaebac1fa40dc1f33675f283f8f35
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652283
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652283_Blood-T-CD8-Z000000U5.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 78049cdc82afb047d4614acdc55e687dc452f70a3cbf0467410f13ff5a5f453d
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652284
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652284_Blood-T-CD8-Z000000UK.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: a65ded0d90c4ae2ee49c30662ca961e5e0f581553463278774427d9cc90d9716
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652299
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652299_Blood-NK-Z000000TM.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 98b62c29444267ee35be9c8e43a4e8d2c496ed5111f4110dcb394607bb6f45d1
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652300
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652300_Blood-NK-Z000000U1.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 890abc8a88b9dd51c7562bd3657ac0ee6234f3c2eaafdd3eed48242cc6ebf9aa
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652301
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652301_Blood-NK-Z000000UF.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 52ef8b21e9da7ac4f9203f44cf0e17a5a30c701f09d5b0c999d36d2ae5b77718
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652302
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652302_Blood-Monocytes-Z000000TP.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: f2c33f9e58081d3a17744371b9a3f38a6b731aa63ef69f97a85f2b4616106d4a
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652303
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652303_Blood-Monocytes-Z000000U3.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 4939997686b3e508bd2e6767cfeacfdf611e3ac51cda5b31eae1564959e29d33
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652304
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652304_Blood-Monocytes-Z000000UH.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: da477abdbcccf4d86cb5b355ca147dc60ee260e22d721a9498c2a0500978e61f
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652313
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652313_Blood-Granulocytes-Z000000TZ.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 7e782a8526c0be55e8c5f7d138b34f3b41e8c2fad7b57c7d9c5098a5a3d9831a
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652314
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652314_Blood-Granulocytes-Z000000UD.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 0e23fe9bd101bb57ab755ba866b29e8c8539d7ad53c10b8795f8bfde6b0584a4
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652315
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652315_Blood-Granulocytes-Z000000UT.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: e419bf0536c1d309f8dd6ae09f9bd4f75e2ab1244dfcc0c93f0c04171551a47a
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652316
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652316_Blood-B-Z000000TX.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 1997c3a6eccac3804b6418566f2ed982f8fc661a1eb97ac47fea944872acb21b
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652317
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652317_Blood-B-Z000000UB.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 108e2d78c06c0eb84e920d43d1861a09f6e5abb0a6e358461be9758e1682f8ef
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+- id: beta_GSM5652318
+  role: raw
+  root: external
+  path: loyfer/blood_hg38_beta/GSM5652318_Blood-B-Z000000UR.hg38.beta
+  kind: file
+  bytes: 58803590
+  sha256: 60b48d4fe5a85d20ef50aeb29a4e3132ebea19f8e60faf35e2af55299e21b574
+  checksum_source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+  source_url: see loyfer/manifest.csv under the external root
+samples:
+  metadata_file: supplementary_tables
+  key: Table S1 "Sample name" = GEO Sample_title
+  fields:
+  - PatientID
+  - age
+  - sex
+  - source lab
+  - procedure
+  - diagnosis
+  - sequencing QC
+  - estimated purity
+  notes: Table S1 lists 205 atlas samples; two GEO atlas records (Heart-Cardiomyocyte-Z0000044N, -Z0000044P) are not in Table
+    S1.
+processing:
+  requirements:
+  - the external root must contain loyfer/blood_hg38_beta (and loyfer/cd4_subtypes_hg38_beta for A4)
+  steps:
+  - derived/hg38_cpg_index is rebuilt from a local hg38 FASTA (itoa.io.loyfer)
+  - derived/blood_panel_v1 is written by analyses/identity_fidelity/02_panel.py
+studies:
+- id: A4
+  use: lineage identity panels and CD4 subtype references (locked)
+- id: A5
+  use: Table S12 published markers (locked)
+- id: A6
+  use: monocyte identity panel from core blood profiles (locked)
+- id: ID-feasibility
+  use: Table S1 sample manifest
+- id: A7
+  use: read-level v4 metrics (outside the repository)
+- id: A8
+  use: illustrative read-level figure
+- id: FW
+  use: Stage 4 joint organization (read-level tables)
+- id: FW-figures
+  use: Fig. 5b and Supp. 12 displayed reads
+- id: EXP-loyfer-v4-slope-table
+  use: five-CpG slope table
+- id: EXP-math-representation
+  use: joint-information figures
+unknowns:
+- field: modality.platform
+  reason: the sequencing instrument is not recorded in the repository
+- field: design.n_donors
+  reason: the number of distinct atlas donors is not recorded in the repository
+provenance:
+- fact: record counts, Table S1 contents, metadata file SHA-256 and origins, derived directories
+  source: data/GSE186458/README.md
+- fact: .beta format and CpG index numbering
+  source: src/itoa/io/loyfer.py
+- fact: sizes, SHA-256 and URLs of the downloaded .beta files
+  source: analyses/aging/mesa_loyfer_identity/metadata/download_inventory.csv
+- fact: SOFT and Table S1 file sizes
+  source: results/identity_feasibility/source_inventory.csv

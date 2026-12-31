@@ -1,0 +1,80 @@
+# Dataset manifest (GSE84235). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE84235
+title: Mouse ICM and epiblast methylation libraries
+accessions:
+- repository: GEO
+  id: GSE84235
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84235
+organism:
+  name: Mus musculus
+  taxon_id: 10090
+biosample:
+  tissue: preimplantation and early postimplantation embryo
+  cell_type: inner cell mass and epiblast
+modality:
+  type: dna_methylation
+  assay: bisulfite sequencing (library type not recorded)
+  platform: unknown
+  measurement:
+    feature: CpG site (BED keys retained exactly)
+    values: methylation rates per site; counts reconstructed only where compatible
+    scale: rates
+    comparability: Two deposited libraries per group; descriptive only. Not comparable with array betas.
+design:
+  type: other
+  description: two deposited libraries per group (ICM, epiblast)
+  n_samples: unknown
+  n_donors: unknown
+  variables: []
+source:
+  provider: NCBI GEO
+  citation: unknown
+  retrieved: unknown
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: .
+reference:
+  genome_build: unknown
+  annotations: []
+files:
+- id: raw_archive
+  role: raw
+  root: data
+  path: GSE84235_RAW.tar
+  kind: file
+  bytes: 1347348480
+  sha256: null
+  checksum_status: size observed in the research checkout (Step 0 stat inventory, 2026-12-13); no checksum recorded
+samples:
+  notes: see the study records listed under provenance
+processing: {}
+studies:
+- id: DEV-GSE84235
+  use: ICM to epiblast (deferred)
+- id: A9
+  use: development figure (reuse)
+unknowns:
+- field: source.citation
+  reason: no publication is recorded in the repository
+- field: design.n_samples
+  reason: not recorded as a dataset fact
+- field: design.n_donors
+  reason: not recorded as a dataset fact
+- field: source.retrieved
+  reason: download date not recorded
+- field: reference.genome_build
+  reason: not recorded for this dataset
+- field: modality.platform
+  reason: not recorded
+provenance:
+- fact: libraries per group, descriptive scope, unverified assembly
+  source: archive/deferred/results/gse84235_itoa/README.txt and run_config.json
+- fact: mouse developmental dataset
+  source: results/itoa_framework_final/ANALYSIS_AUDIT.md (A9)
+- fact: file size
+  source: research checkout (Step 0 stat inventory, 2026-12-13)

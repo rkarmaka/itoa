@@ -1,0 +1,34 @@
+# Paired Cross-Lineage Study: GSE66351 occipital cortex Neuron vs. Glia nuclei.
+# Same-donor FANS-sorted occipital cortex nuclei (n=31 paired donors; 8 ref <74 y, 23 eval 75-94 y).
+schema: itoa-paired-study/1
+id: gse66351_neuron_vs_glia
+title: GSE66351 same-donor occipital cortex Neuron vs. Glia nuclei (C3b, I1 & C8; late-life)
+standing: prespecified_replication
+standing_notes: >-
+  Fresh independent occipital cortex cohort pairing FANS-sorted Neuron and Glia nuclei from the exact
+  same 31 post-mortem donors (450K; 16 CTRL, 15 AD). Late-life reference caveat - 8 held-out youngest donors span
+  18-73 y (median 66.5 y) and 23 evaluation donors span 75-94 y.
+dataset_a: GSE66351
+population_a: Neuron
+dataset_b: GSE66351
+population_b: Glia
+output: paired/gse66351_neuron_vs_glia
+reference:
+  rule: age_below
+  max_age_exclusive: 74
+band_contrast:
+  young: [75, 78]
+  old: [81, 94]
+age_grid: [75.0, 88.0]
+covariates: [diagnosis, Sex]
+categorical: [diagnosis, Sex]
+consistency_columns: [diagnosis, Sex]
+esc_chromatin: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+clocks:
+  CLK_Hannum: biolearn_hannum_clock
+  CLK_Horvath1: biolearn_horvath1_clock
+  CLK_PhenoAge: biolearn_phenoage_clock
+panel_thresholds: [0.20, 0.30]
+n_boot: 500
+seed: 42

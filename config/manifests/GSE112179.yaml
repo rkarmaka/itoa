@@ -1,0 +1,129 @@
+# Dataset manifest (GSE112179). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE112179
+title: NeuN+ neuronal nuclei from post-mortem frontal cortex in schizophrenia, bipolar disorder and controls (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE112179
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112179
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem frontal cortex
+  cell_type: neurons (NeuN+), per the GEO "cell.type" field
+  preparation: neuronal nuclei isolated by flow cytometry (series summary)
+  notes: Some individuals have several arrays (sampleID 95 has five); repeat arrays are not independent donors. The GEO
+    processing note says one sample labelled NeuN+ clustered with NeuN- samples and was left out of the submitters' analyses;
+    the characteristics do not say which. The series-matrix value table holds the 812,663 probes kept after the submitters'
+    filtering.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE112179_matrix_signal_intensities.txt.gz: tab-separated; 300 columns; 866,836 lines after the header; per-sample
+      columns: 100 methylated signal, 100 unmethylated signal, 100 detection p-value; the header has one field fewer than
+      the data rows (the leading row-label column is unnamed); 100 GEO samples matched by title. Submitter processing (GEO
+      data_processing): Data generated from the microarrays were preprocessed with Minfi v1.19.12. Normalization was performed
+      with noob, followed by quantile normalization. All samples had sex matching that predicted from the methylome.  Probes
+      that overlapping SNPs (MAF > 5%) on the CpG or single-base extension were excluded (11,812 probes), as were probes
+      known to be cross-reactive (42,558 probes; PMID: 27330998) and those that failed ... (truncated; full text in the
+      series matrix)'
+    comparability: Array methylation of sorted neuronal nuclei; not comparable with bulk cortex.
+design:
+  type: case-control
+  description: 'Schizophrenia, bipolar disorder and controls (series summary, 29, 26 and 28 individuals); some individuals
+    have several arrays. 100 samples. Source names: FACS-sorted neurons from the frontal cortex of the human brain 100.
+    Time or stage variable: age. Donors counted from: counted from "sampleID"; "tissuebank.id" gives one more because sampleID
+    95 is spelled HCtYT on two samples and HCTYT on three, and the series summary says 83 individuals.'
+  n_samples: 100
+  n_donors: 82
+  variables:
+  - age
+  - Sex
+  - race
+  - dist.dx
+  - tissuebank
+  - pmi
+  - sampleID
+  - tissuebank.id
+source:
+  provider: NCBI GEO
+  citation: GEO series "DNA methylation in neurons from post-mortem brains in schizophrenia and bipolar disorder (Methylation)";
+    PubMed 31053723 (from the GEO series record); GEO contributors S Pai, V Labrie
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE112179
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE112179_series_matrix.txt.gz
+  kind: file
+  bytes: 656719102
+  sha256: 22d9fe94fae30cbdf69097d530e463c361b623d3b8da3ea312d33a455fe95529
+  checksum_source: data/GSE112179/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE112nnn/GSE112179/matrix/GSE112179_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 100 samples; also a value table of 812,663 rows x 100 sample columns'
+- id: processed_matrix_signal_intensities
+  role: processed
+  root: dataset
+  path: GSE112179_matrix_signal_intensities.txt.gz
+  kind: file
+  bytes: 385987578
+  sha256: f854515a5e1d307f3f6361f7ccab3a29007b755a51deca723ab85faf10334f74
+  checksum_source: data/GSE112179/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE112nnn/GSE112179/suppl/GSE112179_matrix_signal_intensities.txt.gz
+  description: 'tab-separated; 300 columns; 866,836 lines after the header; per-sample columns: 100 methylated signal, 100
+    unmethylated signal, 100 detection p-value; the header has one field fewer than the data rows (the leading row-label
+    column is unnamed); 100 GEO samples matched by title'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_matrix_signal_intensities: columns matched to 100 GEO samples by title'
+  fields:
+  - age
+  - Sex
+  - race
+  - dist.dx
+  - tissuebank
+  - pmi
+  - sampleID
+  - tissuebank.id
+  notes: 'sampleID: 1 to 100 (100 values); tissuebank.id: AN10477 3, AN15441 3, HGR 3, HTO 3, HIJ 3, HQQ 3, and 77 more;
+    age: 23 to 77 (100 values); Sex: Male 75, Female 25; race: White 89, Black 4, Hispanic 4, ? 3; dist.dx: Schizophrenia
+    35, Control 33, Bipolar 32; tissuebank: UM Brain Endowment Bank 48, Harvard HBTRC 27, Sepulveda 24, U Pittsburgh 1;
+    pmi: 4 to 39 (100 values)'
+processing:
+  requirements:
+  - about 1.04 GB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse112179-neun
+  use: NeuN+ frontal cortex neurons prespecified EPIC replication (config/studies/gse112179_neun_replication.yaml)
+- id: XC-concordance
+  use: Cross-cohort reference-free matched-slope concordance vs MESA women aged 55-80 (results/xc/XC_REPORT.md)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE112179/GSE112179_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE112179/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

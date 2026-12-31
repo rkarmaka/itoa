@@ -1,0 +1,4 @@
+include LICENSE README.md CITATION.cff
+recursive-include config *.yaml *.py *.json *.txt
+recursive-include docs/examples *.py *.yaml
+recursive-include framework *.py *.md

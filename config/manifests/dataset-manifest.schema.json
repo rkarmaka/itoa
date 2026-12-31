@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "itoa-dataset-manifest/1",
+  "title": "ITOA dataset manifest",
+  "description": "Describes one dataset (identity, biology, modality, design, source, access, files, checksums, processing, associated studies) independently of any analysis. Facts must come from existing records (see provenance); unknown values are the string 'unknown' and must be listed in 'unknowns' with a reason. itoa.manifests.validate_manifest enforces these rules plus cross-field checks.",
+  "type": "object",
+  "required": ["schema", "id", "title", "accessions", "organism", "biosample", "modality", "design", "source", "access",
+               "local", "reference", "files", "samples", "processing", "studies", "unknowns", "provenance"],
+  "additionalProperties": false,
+  "$defs": {
+    "unknownable_string": {"type": "string"},
+    "count": {"oneOf": [{"type": "integer", "minimum": 0}, {"const": "unknown"}]},
+    "relative_path": {"type": "string", "minLength": 1, "pattern": "^(?![/~])(?!.*(^|/)\\.\\.(/|$)).*$"},
+    "file": {
+      "type": "object",
+      "required": ["id", "role", "root", "path", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+        "role": {"enum": ["raw", "processed", "derived", "metadata", "annotation", "documentation"]},
+        "root": {"enum": ["dataset", "data", "external", "results", "repo"],
+                 "description": "dataset = the dataset directory (local override or <data_root>/<local.default_dir>)"},
+        "path": {"$ref": "#/$defs/relative_path"},
+        "kind": {"enum": ["file", "directory"]},
+        "description": {"type": "string"},
+        "bytes": {"type": ["integer", "null"], "minimum": 0},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "checksum_source": {"type": ["string", "null"], "description": "Repository record where the checksum was verified"},
+        "checksum_status": {"type": "string", "description": "Required when sha256 is null: why there is no checksum"},
+        "source_url": {"type": "string"},
+        "derived_from": {"type": "array", "items": {"type": "string"}},
+        "rebuild": {"type": "string", "description": "Command or procedure that regenerates a derived file"},
+        "access": {"enum": ["public", "controlled", "restricted", "unpublished"]},
+        "members": {"type": "array", "items": {"type": "object"}, "description": "Archive members (name, bytes, offset)"}
+      }
+    }
+  },
+  "properties": {
+    "schema": {"const": "itoa-dataset-manifest/1"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "title": {"type": "string"},
+    "accessions": {"type": "array", "items": {"type": "object", "required": ["repository", "id"],
+                   "properties": {"repository": {"type": "string"}, "id": {"type": "string"}, "url": {"type": "string"}}}},
+    "organism": {"type": "object", "required": ["name"],
+                 "properties": {"name": {"type": "string"}, "taxon_id": {"oneOf": [{"type": "integer"}, {"const": "unknown"}]}}},
+    "biosample": {"type": "object", "properties": {"tissue": {"type": "string"}, "cell_type": {"type": "string"},
+                  "preparation": {"type": "string"}, "notes": {"type": "string"}}},
+    "modality": {
+      "type": "object", "required": ["type", "assay", "measurement"],
+      "properties": {
+        "type": {"enum": ["dna_methylation", "transcriptomics", "proteomics", "chromatin_accessibility", "genotype", "other"]},
+        "assay": {"type": "string"}, "platform": {"type": "string"},
+        "measurement": {"type": "object", "required": ["feature", "values", "comparability"],
+                        "properties": {"feature": {"type": "string"}, "values": {"type": "string"}, "scale": {"type": "string"},
+                                       "comparability": {"type": "string", "description": "What these values may and may not be compared with"}}}
+      }
+    },
+    "design": {"type": "object", "required": ["type"],
+               "properties": {"type": {"enum": ["cross-sectional", "paired", "longitudinal", "case-control", "atlas", "time-course", "other", "unknown"]},
+                              "description": {"type": "string"}, "n_samples": {"$ref": "#/$defs/count"},
+                              "n_donors": {"$ref": "#/$defs/count"}, "variables": {"type": "array", "items": {"type": "string"}}}},
+    "source": {"type": "object", "properties": {"provider": {"type": "string"}, "citation": {"type": "string"},
+               "doi": {"type": "string"}, "retrieved": {"type": "string"}, "terms": {"type": "string"}}},
+    "access": {"type": "object", "required": ["class"],
+               "properties": {"class": {"enum": ["public", "controlled", "restricted", "unpublished"]}, "notes": {"type": "string"}}},
+    "local": {"type": "object", "required": ["default_dir"], "properties": {"default_dir": {"$ref": "#/$defs/relative_path"}}},
+    "reference": {"type": "object", "properties": {"genome_build": {"type": "string"},
+                  "annotations": {"type": "array", "items": {"type": "object"}}}},
+    "files": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/file"}},
+    "samples": {"type": "object", "properties": {"metadata_file": {"type": "string"}, "key": {"type": "string"},
+                "fields": {"type": "array", "items": {"type": "string"}}, "notes": {"type": "string"}}},
+    "processing": {"type": "object", "properties": {"requirements": {"type": "array", "items": {"type": "string"}},
+                   "steps": {"type": "array", "items": {"type": "string"}}}},
+    "studies": {"type": "array", "items": {"type": "object", "required": ["id"],
+                "properties": {"id": {"type": "string"}, "use": {"type": "string"}}}},
+    "unknowns": {"type": "array", "items": {"type": "object", "required": ["field", "reason"],
+                 "properties": {"field": {"type": "string"}, "reason": {"type": "string"}}}},
+    "provenance": {"type": "array", "items": {"type": "object", "required": ["fact", "source"],
+                   "properties": {"fact": {"type": "string"}, "source": {"type": "string"}}}}
+  }
+}

@@ -1,0 +1,69 @@
+# Study Config: GSE222595 isolated subcutaneous and visceral adipocytes across discovery (450K) and replication (EPIC).
+# Fresh pre-specified non-blood somatic replication across 4 arms (SubQ_450K, Visc_450K, SubQ_EPIC, Visc_EPIC; n=48 each).
+schema: itoa-study-config/1
+id: gse222595_adipocyte_replication
+title: GSE222595 isolated subcutaneous and visceral adipocytes pre-specified Tier 1 & Tier 2 replication (450K + EPIC)
+standing: prespecified_replication
+standing_notes: >-
+  Fresh isolated human adipocyte cohort never previously analyzed for ITOA, spanning two adipose depots (subcutaneous
+  and visceral) across two array platforms (450K discovery, n=48 each; EPIC replication, n=48 each; ages 20.2-70.3 y;
+  24 control and 24 obese per arm). Uses youngest_fraction (15%, min n=8) Reference Profile leaving n=40 evaluation
+  donors per arm, with adult_band comparing 30-44 y vs 50-71 y and obesity_group + Sex covariates (plus controls_only
+  sensitivity). Roadmap E055 mesenchymal fibroblast is a documented tissue proxy; all C3/C4 Polycomb/bivalent claims
+  use universal H1-hESC E003.
+dataset: GSE222595
+populations: [SubQ_450K, Visc_450K, SubQ_EPIC, Visc_EPIC]
+output: studies/gse222595_adipocyte_replication
+reference:
+  rule: youngest_fraction
+  fraction: 0.15
+  min_n: 8
+  max_age_guard: 42
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [obesity_group, Sex]
+    categorical: [obesity_group, Sex]
+  controls_only:
+    role: sensitivity
+    evaluate:
+      column: obesity_group
+      equals: control
+    covariates: [Sex]
+    categorical: [Sex]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    adult_band:
+      young: [30, 44.999]
+      old: [50, 72]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: adult_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: adult_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+notes: Brand-new non-blood somatic lineage (isolated mature adipocytes) tested independently across 2 depots x 2 platforms.

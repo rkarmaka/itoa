@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "ITOA: An information-theoretic framework for epigenetic aging"
+type: software
+version: "1.0.0"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/rkarmaka/itoa"
+authors:
+  - family-names: "Karmakar"
+    given-names: "Ranit"
+  - family-names: "Maybury-Lewis"
+    given-names: "Sun"
+  - family-names: "Sinclair"
+    given-names: "David A."
+abstract: >
+  Reference-based information-theoretic framework and analysis codebase for
+  quantifying epigenetic aging across purified human cell populations,
+  developmental trajectories, single-molecule sequencing cohorts, partial
+  reprogramming experiments, and clinical benchmarking studies.
+keywords:
+  - epigenetic aging
+  - DNA methylation
+  - information theory
+  - mutual information
+  - Kullback-Leibler divergence
+  - reproducibility

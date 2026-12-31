@@ -1,0 +1,67 @@
+category,family,tier,evidence,definition,n_monocyte,n_cd4,cell_specific
+ID_published,identity,primary,published atlas markers (Loyfer 2023 Table S12),Table S12 Blood-Mono+Macro and Blood-T markers passing base QC (42),42,42,False
+ID_published_mono,identity,secondary,published atlas markers,Table S12 Blood-Mono+Macro (23),23,23,False
+ID_published_T,identity,secondary,published atlas markers,Table S12 Blood-T (broad T; 19),19,19,False
+ID_locked,identity,primary,"atlas-derived custom panel (Loyfer WGBS, donor-robust)","base locked lineage-identity panel (8,577)",8577,8577,False
+ID_LI_top5,identity,secondary,atlas-derived continuous score (no donor-robustness requirement),"top 5% of Loyfer monocyte-vs-CD4 lineage information JSD(q_mono, q_CD4)",18015,18015,False
+PC_PRC2_ESC_bound,polycomb,primary,"experimental binding (ChIP-seq, ESC)","EZH2 (ENCFF414CAB) or SUZ12 (ENCFF671SZQ, ENCFF938PCI) peak in H1 hESC",40187,40187,False
+PC_PRC2_lymphoid_bound,polycomb,secondary,"experimental binding (ChIP-seq, lymphoid lines/B cells)","EZH2 peak in GM12878, primary B cells or DND-41, or SUZ12 peak in GM12878",10372,10372,False
+PC_H3K27me3_own,polycomb,primary,direct histone ChIP-seq (own cell type),H3K27me3 replicated peak in the own cell type (ENCODE CD14 monocytes / CD4 T cells),72892,46943,True
+PC_ReprPC_own,polycomb,primary,inferred chromatin state (Roadmap 15-state),13_ReprPC in the own Roadmap epigenome (E029 / E043),39814,19911,True
+PC_ReprPCWk_own,polycomb,secondary,inferred chromatin state,14_ReprPCWk in the own epigenome,23456,38327,True
+PC_ReprPC_ESC,polycomb,secondary,inferred chromatin state (ESC),13_ReprPC in E003 (H1),11028,11028,False
+BIV_ESC,bivalent,primary,inferred chromatin state (ESC; developmental bivalency),10_TssBiv or 11_BivFlnk in E003 (H1),38345,38345,False
+BIV_own,bivalent,primary,inferred chromatin state (adult own cell type),10_TssBiv or 11_BivFlnk in the own epigenome,11891,10991,True
+BIV_K4K27_ESC,bivalent,secondary,direct histone ChIP-seq co-occupancy (ESC; population level),H3K4me3 and H3K27me3 replicated peaks both overlapping the CpG in H1,14823,14823,False
+BIV_K4K27_own,bivalent,secondary,direct histone ChIP-seq co-occupancy (own cell type),H3K4me3 and H3K27me3 peaks both overlapping the CpG in the own cell type,25048,12509,True
+BIV_ESC_persistent,bivalent,secondary,inferred states (ESC and adult),bivalent in E003 and in the own epigenome,6792,7132,True
+BIV_ESC_resolved_active,bivalent,secondary,inferred states (ESC and adult),bivalent in E003; 1_TssA or 2_TssAFlnk in the own epigenome,7851,12278,True
+BIV_ESC_resolved_repressed,bivalent,secondary,inferred states (ESC and adult),"bivalent in E003; 13_ReprPC, 14_ReprPCWk or 15_Quies in the own epigenome",13300,9776,True
+BIV_adult_specific,bivalent,secondary,inferred states (ESC and adult),bivalent in the own epigenome; no bivalent state (10-12) in E003,4770,3255,True
+CLK_Horvath2013,clock,primary,age-predictive selection (published clock),Horvath2013 clock CpGs (cg probes),296,296,False
+CLK_Hannum2013,clock,primary,age-predictive selection (published clock),Hannum2013 clock CpGs (cg probes),58,58,False
+CLK_PhenoAge2018,clock,primary,age-predictive selection (published clock),PhenoAge2018 clock CpGs (cg probes),433,433,False
+CLK_SkinBlood2018,clock,secondary,age-predictive selection (published clock),SkinBlood2018 clock CpGs (cg probes),327,327,False
+CLK_DunedinPACE2022,clock,secondary,age-predictive selection (published clock),DunedinPACE2022 clock CpGs (cg probes),145,145,False
+CLK_Zhang2019,clock,secondary,age-predictive selection (published clock),Zhang2019 clock CpGs (cg probes),441,441,False
+CLK_EpiTOC2016,clock,secondary,age-predictive selection (published clock),EpiTOC2016 clock CpGs (cg probes),211,211,False
+CLK_CausAge2024,clock,secondary,age-predictive selection (published clock),CausAge2024 clock CpGs (cg probes),479,479,False
+CLK_DamAge2024,clock,secondary,age-predictive selection (published clock),DamAge2024 clock CpGs (cg probes),959,959,False
+CLK_AdaptAge2024,clock,secondary,age-predictive selection (published clock),AdaptAge2024 clock CpGs (cg probes),878,878,False
+CLK_union3,clock,secondary,age-predictive selection,"union of Horvath 2013, Hannum 2013, PhenoAge 2018",745,745,False
+CLK_union3_poscoef,clock,secondary,age-predictive selection,union-3 CpGs with only positive published coefficients,375,375,False
+CLK_union3_negcoef,clock,secondary,age-predictive selection,union-3 CpGs with only negative published coefficients,370,370,False
+REG_TssA_own,regulatory,primary,inferred chromatin state,1_TssA in the own epigenome,46769,42587,True
+REG_TssFlnk_own,regulatory,secondary,inferred chromatin state,2_TssAFlnk in the own epigenome,35170,53446,True
+REG_Enh_own,regulatory,primary,inferred chromatin state (H3K4me1-defined; activity not resolved),6_EnhG or 7_Enh in the own epigenome,32605,27979,True
+REG_EnhActive_own,regulatory,secondary,"inferred chromatin state (H3K27ac-defined, EpiMap 18-state)",EnhA1 or EnhA2 in the EpiMap 18-state model of the own cell type (different donors),8497,3458,True
+REG_Tx_own,regulatory,primary,inferred chromatin state,4_Tx or 5_TxWk (transcribed gene body),55827,54951,True
+REG_Het_own,regulatory,primary,inferred chromatin state,9_Het (H3K9me3 constitutive heterochromatin),14107,1848,True
+REG_ZNF_own,regulatory,secondary,inferred chromatin state,8_ZNF/Rpts,2107,645,True
+REG_Quies_own,regulatory,primary,inferred chromatin state,15_Quies (quiescent),80203,95070,True
+REG_CTCF_own,regulatory,primary,"experimental binding (CTCF ChIP-seq, own cell type)",CTCF IDR peak in the own cell type (ENCODE4),23866,20147,True
+ALT18_ReprPC_own,polycomb,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),ReprPC in the EpiMap 18-state model of the own cell type,42808,21396,True
+ALT18_Biv_own,bivalent,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),TssBiv in the EpiMap 18-state model of the own cell type,19484,10761,True
+ALT18_TssA_own,regulatory,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),TssA in the EpiMap 18-state model of the own cell type,46310,33840,True
+ALT18_Enh_own,regulatory,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),EnhG1/EnhG2/EnhA1/EnhA2/EnhWk in the EpiMap 18-state model of the own cell type,26630,28271,True
+ALT18_Tx_own,regulatory,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),Tx/TxWk in the EpiMap 18-state model of the own cell type,54741,54877,True
+ALT18_Het_own,regulatory,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),Het in the EpiMap 18-state model of the own cell type,5877,2695,True
+ALT18_Quies_own,regulatory,sensitivity,inferred chromatin state (EpiMap 18-state; alternative annotation),Quies in the EpiMap 18-state model of the own cell type,81623,92185,True
+ALT_BIV_ESC_E008,bivalent,sensitivity,inferred chromatin state (H9 ESC; alternative annotation),10_TssBiv or 11_BivFlnk in E008 (H9),21365,21365,False
+EXCL_identity_only,exclusive,sensitivity,derived,mutually exclusive subset,7427,7796,True
+EXCL_clock_only,exclusive,sensitivity,derived,mutually exclusive subset,432,492,True
+EXCL_bivalent_only,exclusive,sensitivity,derived,mutually exclusive subset,5228,8118,True
+EXCL_polycomb_only,exclusive,sensitivity,derived,mutually exclusive subset,45214,29905,True
+EXCL_clock_and_pcgbiv,exclusive,sensitivity,derived,mutually exclusive subset,296,235,True
+EXCL_identity_and_pcgbiv,exclusive,sensitivity,derived,mutually exclusive subset,1143,773,True
+EXCL_none_of_four,exclusive,sensitivity,derived,mutually exclusive subset,262894,279404,True
+LI_decile_01,lineage_information,secondary,derived,decile of Loyfer lineage information,36029,36029,False
+LI_decile_02,lineage_information,secondary,derived,decile of Loyfer lineage information,36028,36028,False
+LI_decile_03,lineage_information,secondary,derived,decile of Loyfer lineage information,36028,36028,False
+LI_decile_04,lineage_information,secondary,derived,decile of Loyfer lineage information,36029,36029,False
+LI_decile_05,lineage_information,secondary,derived,decile of Loyfer lineage information,36028,36028,False
+LI_decile_06,lineage_information,secondary,derived,decile of Loyfer lineage information,36028,36028,False
+LI_decile_07,lineage_information,secondary,derived,decile of Loyfer lineage information,36029,36029,False
+LI_decile_08,lineage_information,secondary,derived,decile of Loyfer lineage information,36028,36028,False
+LI_decile_09,lineage_information,secondary,derived,decile of Loyfer lineage information,36028,36028,False
+LI_decile_10,lineage_information,secondary,derived,decile of Loyfer lineage information,36029,36029,False

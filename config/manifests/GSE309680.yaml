@@ -1,0 +1,157 @@
+# Dataset manifest (GSE309680). Facts come only from the repository records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE309680
+title: Neuronal coupling of CG and non-CG DNA methylation (NeuN+ frontal cortex EM-seq; González-Ramón et al. 2026)
+accessions:
+- repository: GEO
+  id: GSE309680
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309680
+- repository: BioProject
+  id: PRJNA1336752
+- repository: SRA
+  id: SRX30739485-SRX30739491
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: grey-matter frontal cortex
+  cell_type: NeuN+ nuclei
+  notes: 7 male controls; no replicates, females, disease samples or other cell types
+modality:
+  type: dna_methylation
+  assay: EM-seq (NEBNext E7120)
+  platform: NovaSeq 6000, paired-end 150
+  measurement:
+    feature: stranded cytosine in CG and CA contexts (hg38 autosomes; sites with >= 1 read)
+    values: per-cytosine methylated and unmethylated read counts pooled across reads and nuclei (Bismark v0.22.3 CX reports)
+    scale: counts; methylation fraction = methylated / (methylated + unmethylated)
+    comparability: Per-cytosine count data, not read-level, regional or single-cell. CA (non-CG) methylation has no array
+      counterpart; values are not interchangeable with array beta values or other modalities.
+design:
+  type: cross-sectional
+  description: one donor per age; ages 35, 43, 55, 67, 78, 85 and 103 years
+  n_samples: 7
+  n_donors: 7
+  variables:
+  - age
+  - sex
+source:
+  provider: NCBI GEO
+  citation: González-Ramón et al., Nat. Commun. (2026)
+  doi: 10.1038/s41467-026-79948-x
+  retrieved: unknown
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE309680
+reference:
+  genome_build: hg38
+  annotations: []
+files:
+- id: raw_cx_reports
+  role: raw
+  root: data
+  path: GSE309680_RAW.tar
+  kind: file
+  bytes: 15465461760
+  sha256: null
+  checksum_status: SHA-256 not recorded; size and all member sizes match GEO filelist.txt; per-member coordinate MD5 scans
+    in results/aging/GSE309680/inventory
+  description: 14 gzip Bismark CX reports (one CG and one CA file per donor), read by seeking within the tar
+  members:
+  - name: GSM9271962_35y_CAH.txt.gz
+    offset: 512
+    bytes: 1934512592
+  - name: GSM9271962_35y_CGH.txt.gz
+    offset: 1934513664
+    bytes: 273340815
+  - name: GSM9271963_43y_CAH.txt.gz
+    offset: 2207855104
+    bytes: 1906745240
+  - name: GSM9271963_43y_CGH.txt.gz
+    offset: 4114600960
+    bytes: 271579508
+  - name: GSM9271964_55y_CAH.txt.gz
+    offset: 4386181120
+    bytes: 1937233436
+  - name: GSM9271964_55y_CGH.txt.gz
+    offset: 6323415552
+    bytes: 273332259
+  - name: GSM9271965_67y_CAH.txt.gz
+    offset: 6596748800
+    bytes: 1930311055
+  - name: GSM9271965_67y_CGH.txt.gz
+    offset: 8527060480
+    bytes: 274001465
+  - name: GSM9271966_78y_CAH.txt.gz
+    offset: 8801062912
+    bytes: 1964252609
+  - name: GSM9271966_78y_CGH.txt.gz
+    offset: 10765316096
+    bytes: 278949143
+  - name: GSM9271967_85y_CAH.txt.gz
+    offset: 11044265984
+    bytes: 1966677412
+  - name: GSM9271967_85y_CGH.txt.gz
+    offset: 13010944000
+    bytes: 276645984
+  - name: GSM9271968_103y_CAH.txt.gz
+    offset: 13287590912
+    bytes: 1907785678
+  - name: GSM9271968_103y_CGH.txt.gz
+    offset: 15195377152
+    bytes: 270082422
+- id: compact_cx
+  role: derived
+  root: dataset
+  path: compact_cx
+  kind: directory
+  bytes: null
+  sha256: null
+  checksum_status: directory; per-member integrity counts in each meta.json, no SHA-256
+  derived_from:
+  - raw_cx_reports
+  rebuild: analyses/aging/GSE309680/inventory_scripts/cache_cx.py (reads the tar directly; about 28 GB output)
+  description: lossless per-chromosome binary copy of the 14 CX reports; read with itoa.io.cx_compact.load_sites
+samples:
+  metadata_file: unknown
+  key: GEO sample accession (GSM9271962-GSM9271968)
+  fields:
+  - age
+  - sex
+  - tissue
+  - cell type
+  notes: GEO metadata copies are kept under results/aging/GSE309680/inventory/geo_metadata
+processing:
+  requirements:
+  - about 28 GB of disk for compact_cx
+  - 'Experiment 1 aggregation: up to about 8 GB of memory per process'
+  steps:
+  - cache_cx.py builds compact_cx from the tar (lossless)
+  - experiments read compact_cx through itoa.io.cx_compact
+studies:
+- id: A10
+  use: Experiments 1-5 (analyses/aging/GSE309680)
+- id: EXP-neuronal-domains
+  use: domain analysis on Experiment 1 windows
+- id: EXP-neuronal-functional
+  use: functional-region extension
+- id: EXP-neuronal-highlights
+  use: highlight figures
+unknowns:
+- field: source.retrieved
+  reason: the download date is not recorded; the inventory was written on 2026-12-06
+- field: samples.metadata_file
+  reason: no dataset-level sample sheet is tracked; GEO metadata copies are not described file by file
+provenance:
+- fact: paper, accessions, donors, tissue, assay, file format, hg38 check, read depths
+  source: results/aging/GSE309680/inventory/INVENTORY.md
+- fact: archive size, member sizes match GEO filelist.txt, compact_cx layout and reader
+  source: data/GSE309680/README.md
+- fact: member offsets and sizes
+  source: results/aging/GSE309680/inventory/tar_member_offsets.tsv
+- fact: memory per aggregation process
+  source: analyses/aging/GSE309680/README.md

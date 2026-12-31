@@ -1,0 +1,118 @@
+# Dataset manifest (E-MTAB-5463). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: E-MTAB-5463
+title: Purified intestinal epithelial cells from children with Crohn's disease, ulcerative colitis and controls (Infinium
+  450K and EPIC)
+accessions:
+- repository: ArrayExpress
+  id: E-MTAB-5463
+  url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5463
+- repository: ArrayExpress array design
+  id: A-MEXP-2255
+- repository: ArrayExpress array design
+  id: A-GEOD-21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: intestinal mucosal biopsies (terminal ileum, ascending colon, sigmoid colon)
+  cell_type: epithelial cells (SDRF Description "Purified" or repeat-endoscopy "RE1"); 24 samples are organoid cultures
+  preparation: purified from biopsies per the SDRF "Purified" label; the purification method is in the ArrayExpress protocols
+    (P-MTAB-53920), not restated here
+  notes: Two array types; 450K and EPIC samples need separate processing or restriction to shared probes. Organoid-culture
+    samples (24) and repeat-endoscopy samples (45) differ from the 146 purified samples at diagnosis. The same child can
+    contribute several samples (segments, time points, organoids).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 (A-MEXP-2255) and MethylationEPIC (A-GEOD-21145) BeadChips
+  platform: A-MEXP-2255, A-GEOD-21145
+  measurement:
+    feature: CpG probe
+    values: raw per-sample files only (430 IDAT files (Grn and Red for 215 arrays), 450K and EPIC)
+    comparability: Array probe-level methylation of purified epithelial cells; not comparable with bulk mucosa or blood.
+design:
+  type: case-control
+  description: 'Paediatric inflammatory bowel disease (Crohn''s disease, ulcerative colitis) and controls at diagnosis,
+    with repeat-endoscopy samples for some children and organoids derived from some biopsies. 215 samples. Source names
+    are per-sample identifiers. Time or stage variable: age (years).'
+  n_samples: 215
+  n_donors: 78
+  variables:
+  - age
+  - sex
+  - disease
+  - clinical history (inflammation)
+  - organism part
+  - growth condition
+  - sampling time point
+source:
+  provider: EBI ArrayExpress / BioStudies
+  citation: no PubMed id in the GEO series record
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: E-MTAB-5463
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: idf
+  role: documentation
+  root: dataset
+  path: E-MTAB-5463.idf.txt
+  kind: file
+  bytes: 5111
+  sha256: 1b826ef123eef049f4f916467a9ec43b595144af47a451d3e32b04482832e5c0
+  checksum_source: data/E-MTAB-5463/fetch_inventory.csv
+  source_url: https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/463/E-MTAB-5463/Files/E-MTAB-5463.idf.txt
+  description: ArrayExpress investigation description (IDF)
+- id: sdrf
+  role: metadata
+  root: dataset
+  path: E-MTAB-5463.sdrf.txt
+  kind: file
+  bytes: 231788
+  sha256: b6e45cfa2bfe24e3257aa0aa4918c967da1efd10879d9d2ebe88e5ddb8647fd6
+  checksum_source: data/E-MTAB-5463/fetch_inventory.csv
+  source_url: https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/463/E-MTAB-5463/Files/E-MTAB-5463.sdrf.txt
+  description: submitter metadata file
+- id: idat
+  role: raw
+  root: dataset
+  path: idat
+  kind: directory
+  sha256: null
+  checksum_status: directory of 430 IDAT files; per-file SHA-256 in data/E-MTAB-5463/fetch_inventory.csv
+  description: 430 IDAT files (Grn and Red for 215 arrays), 450K and EPIC
+samples:
+  metadata_file: sdrf
+  key: SDRF Array Data File = IDAT file name
+  fields:
+  - age
+  - sex
+  - disease
+  - clinical history (inflammation)
+  - organism part
+  - growth condition
+  - sampling time point
+  notes: 'sex: male 147, female 68; age: 3 to 17 (215 values); disease: Crohn''s disease 103, ulcerative colitis 59, normal
+    53; organism part: sigmoid colon 101, terminal ileum 99, ascending colon 15; growth condition: not cultured 191, organoid
+    culture 24; sampling time point: at diagnosis 170, repeat endoscopy 45'
+processing:
+  requirements:
+  - about 237 KB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/E-MTAB-5463/E-MTAB-5463.sdrf.txt (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/E-MTAB-5463/fetch_inventory.csv
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

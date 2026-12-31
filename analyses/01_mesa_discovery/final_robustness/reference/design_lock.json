@@ -1,0 +1,245 @@
+{
+  "written_utc": "2026-12-10T01:25:47+00:00",
+  "statement": "Written before any covariate-adjusted methylation statistic was computed. Only covariates (GEO characteristics) were examined. Unadjusted results were already known from the manuscript.",
+  "target": "pooled covariate distribution of all 1,200 monocyte donors (REF + 1,003 evaluation donors)",
+  "specs": {
+    "R0": [],
+    "R1": [
+      "rgs"
+    ],
+    "R2": [
+      "rgs",
+      "row",
+      "lot"
+    ],
+    "R3": [
+      "rgs",
+      "row",
+      "lot",
+      "contam"
+    ]
+  },
+  "final_spec": "R3",
+  "pool_rule": {
+    "min": 10,
+    "groups": [
+      "REF",
+      "45-54",
+      "55-64",
+      "65-74"
+    ]
+  },
+  "stability_criteria": {
+    "min_ess_frac": 0.5,
+    "max_weight_ratio": 10.0,
+    "max_boot_fail_frac": 0.05
+  },
+  "stability": [
+    {
+      "spec": "R0",
+      "group": "REF",
+      "stable": true
+    },
+    {
+      "spec": "R0",
+      "group": "45-54",
+      "stable": true
+    },
+    {
+      "spec": "R0",
+      "group": "55-64",
+      "stable": true
+    },
+    {
+      "spec": "R0",
+      "group": "65-74",
+      "stable": true
+    },
+    {
+      "spec": "R0",
+      "group": "75+",
+      "stable": true
+    },
+    {
+      "spec": "R1",
+      "group": "REF",
+      "stable": true
+    },
+    {
+      "spec": "R1",
+      "group": "45-54",
+      "stable": true
+    },
+    {
+      "spec": "R1",
+      "group": "55-64",
+      "stable": true
+    },
+    {
+      "spec": "R1",
+      "group": "65-74",
+      "stable": true
+    },
+    {
+      "spec": "R1",
+      "group": "75+",
+      "stable": false
+    },
+    {
+      "spec": "R2",
+      "group": "REF",
+      "stable": true
+    },
+    {
+      "spec": "R2",
+      "group": "45-54",
+      "stable": true
+    },
+    {
+      "spec": "R2",
+      "group": "55-64",
+      "stable": true
+    },
+    {
+      "spec": "R2",
+      "group": "65-74",
+      "stable": true
+    },
+    {
+      "spec": "R2",
+      "group": "75+",
+      "stable": false
+    },
+    {
+      "spec": "R3",
+      "group": "REF",
+      "stable": true
+    },
+    {
+      "spec": "R3",
+      "group": "45-54",
+      "stable": true
+    },
+    {
+      "spec": "R3",
+      "group": "55-64",
+      "stable": true
+    },
+    {
+      "spec": "R3",
+      "group": "65-74",
+      "stable": true
+    },
+    {
+      "spec": "R3",
+      "group": "75+",
+      "stable": false
+    }
+  ],
+  "constraint_names": {
+    "R0": [],
+    "R1": [
+      "rgs=16",
+      "rgs=17",
+      "rgs=18",
+      "rgs=3",
+      "rgs=4",
+      "rgs=7",
+      "rgs=8",
+      "rgs=other_F",
+      "rgs=other_M"
+    ],
+    "R2": [
+      "rgs=16",
+      "rgs=17",
+      "rgs=18",
+      "rgs=3",
+      "rgs=4",
+      "rgs=7",
+      "rgs=8",
+      "rgs=other_F",
+      "rgs=other_M",
+      "row=R02",
+      "row=R03",
+      "row=R04",
+      "row=R05",
+      "row=R06",
+      "lot=5854945",
+      "lot=6190773",
+      "lot=6229017",
+      "lot=6229025",
+      "lot=6229076",
+      "lot=7810920",
+      "lot=8221916",
+      "lot=8221924",
+      "lot=other"
+    ],
+    "R3": [
+      "rgs=16",
+      "rgs=17",
+      "rgs=18",
+      "rgs=3",
+      "rgs=4",
+      "rgs=7",
+      "rgs=8",
+      "rgs=other_F",
+      "rgs=other_M",
+      "row=R02",
+      "row=R03",
+      "row=R04",
+      "row=R05",
+      "row=R06",
+      "lot=5854945",
+      "lot=6190773",
+      "lot=6229017",
+      "lot=6229025",
+      "lot=6229076",
+      "lot=7810920",
+      "lot=8221916",
+      "lot=8221924",
+      "lot=other",
+      "bcell",
+      "bcell^2",
+      "tcell",
+      "tcell^2",
+      "nkcell",
+      "nkcell^2",
+      "neutro",
+      "neutro^2"
+    ]
+  },
+  "reg": {
+    "n_covariate_columns": 125,
+    "n_rgs_row": 14,
+    "n_chip": 107,
+    "n_contam": 4,
+    "design_rank": 130,
+    "design_columns": 130,
+    "z_star": "mean over 1,200 donors"
+  },
+  "n_boot": 500,
+  "seeds": {
+    "outcome": 20261208,
+    "reference": 20261209,
+    "block": 20261210
+  },
+  "hashes": {
+    "analyses/aging/final_robustness/scripts/rcommon.py": "02d749cf4172353d3238f787b6a1ed71948b0432bc09aea3e3074f0b141b0b2c",
+    "analyses/aging/final_robustness/scripts/r01_design_lock.py": "c996d004771cb197f6f36b2f85c9f6a65c24eac424f7a36927832747ffa3c836",
+    "results/itoa_framework_final/final_robustness/_cache/weights_v1.npz": "a52931081b973fc04942a70fd198cc8017cf761bbc7fab9d44613a1d8244453b",
+    "analyses/aging/functional_methylation_aging/reference/lock.json": "2b8e9fe3d2664dcd3c937bec0f9b26d25350a38d3e8612e4f42997984d5137cc",
+    "analyses/aging/functional_methylation_aging/metadata/cohorts_with_ids.csv": "4bf4f9b25dd191df138d79594d9dab9dd919c0e146df44d8d164ecf7a7d4fedb",
+    "analyses/aging/functional_methylation_aging/reference/categories.json": "3f974a666a54d9423021b03ec179e62a1c6596067002390ff5a890a8c836e2be",
+    "analyses/aging/functional_methylation_aging/reference/matched_controls.csv.gz": "8a3ecfdedfeb453b0493af95f675c5399b45a38fbd87bb4e188074124552e96b",
+    "analyses/aging/functional_methylation_aging/reference/cpg_features.csv.gz": "68d0f5cc7d0dc44c49302c6fa4668a26686bf00c7226d9803a35ef6cee7f4549",
+    "analyses/aging/functional_methylation_aging/reference/baseline_features.csv.gz": "861226091dc5279933a57daa2e138f9b1e7c70eaa6d84f124dbcf4cb0268c1b6",
+    "analyses/aging/functional_methylation_aging/reference/category_definitions.csv": "72e90c131832ac9513aa6785b7e926c6d1efaaf0a5a2e63d34032d2bfa10deb6",
+    "analyses/aging/mesa_loyfer_identity/metadata/sample_metadata_harmonized_with_ids.csv": "37cd978013e78d83b266ad02807b7d19531519816093cbbb154e5b9687fb78ee",
+    "analyses/aging/mesa_loyfer_identity/metadata/matched_donors_with_ids.csv": "248f84789e53e1f867fd7fdf297c9d06370341a15acf15e5a0f91bc1ca3b67df",
+    "analyses/itoa_framework_final/s01_compute_moments.py": "0d34c5e8c88a99806a5bddcc2baa351d74f1364aa919556da05822ff12d67ece",
+    "analyses/itoa_framework_final/common.py": "3643197ccaab8110cc489f971ca4da45c4684229335c49b6c58c3930de30210a",
+    "results/itoa_framework_final/_cache/stage1_category_replicates_primary.npz": "b063f6d79ea29ba351bc82b2525773589c3f222d06aee0f7e346d8f6666b5e00",
+    "src/itoa/statistics/balancing.py": "0e9d0f6b8922153c774e907c575b35495f35924d739100502047703724a10f02",
+    "src/itoa/statistics/framework.py": "9c9e5bb9c1096ee4810b3cbea4335861f5dd79bce76bf87bfbed250eb0e7221c"
+  }
+}

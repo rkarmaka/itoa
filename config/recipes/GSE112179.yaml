@@ -1,0 +1,79 @@
+# Verified Dataset Recipe for GSE112179 (Pai et al. 2019: FACS-sorted NeuN+ frontal cortex neuronal nuclei
+# in schizophrenia, bipolar disorder, and controls, Infinium EPIC).
+# Uses the submitter's minfi noob + quantile normalized beta table embedded in GSE112179_series_matrix.txt.gz
+# (812,663 QC-filtered probes x 100 GSM arrays across 82 unique sampleID donors).
+schema: itoa-dataset-recipe/1
+dataset: GSE112179
+review:
+  status: verified
+  reviewed_by: wave3b-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 100/100 GSM matches in GSE112179_series_matrix.txt.gz (minfi noob + quantile normalized betas,
+    812,663 probes), 82 unique donors keyed by sampleID (unifying case-variant tissuebank.id HCtYT/HCTYT under
+    sampleID=95) with 0 age/Sex/dist.dx contradictions across repeated arrays, float64 aggregate_mean technical
+    replicate aggregation, EPIC hg19 coordinates via Zhou InfiniumAnnotationV1, and Roadmap E073 DLPFC tissue proxy.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: gsm
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: sampleID
+    duplicate_policy: aggregate_mean
+    consistency_columns:
+    - time
+    - Sex
+    - dist.dx
+    notes: sampleID identifies the 82 unique post-mortem brain donors (including sampleID=95 across 5 arrays spelled HCtYT/HCTYT); clean technical replicates are averaged in float64 per donor.
+  assertions:
+  - kind: values_in
+    column: cell.type
+    allowed: [NeuN+]
+    reason: Confirm all 100 arrays represent NeuN+ sorted frontal cortex neuronal nuclei.
+  - kind: values_in
+    column: Sex
+    allowed: [Male, Female]
+    reason: Confirm clean binary Sex coding.
+  - kind: values_in
+    column: dist.dx
+    allowed: [Control, Schizophrenia, Bipolar]
+    reason: Confirm clean three-level psychiatric diagnosis covariate.
+  keep_columns:
+  - gsm
+  - title
+  - sampleID
+  - tissuebank.id
+  - age
+  - Sex
+  - race
+  - dist.dx
+  - tissuebank
+  - pmi
+matrix:
+  file: series_matrix
+  format: geo_series_matrix_table
+  delimiter: "\t"
+  quotechar: '"'
+  probe_column: ID_REF
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: NeuNPos
+populations:
+  NeuNPos:
+    description: FACS-sorted NeuN+ frontal cortex neuronal nuclei (minfi noob + quantile normalized EPIC betas; 82 unique donors across 100 arrays).
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted NeuN+ neuronal nuclei (matching GSE279509 and GSE98203).
+excluded_populations: {}
+notes: Third independent human cortical NeuN+ neuronal cohort (alongside GSE279509 and GSE98203). Note that GEO processing mentions one NeuN+ sample clustering with NeuN- without naming which sample; kept verbatim per manifest transparency without post-hoc dropping.

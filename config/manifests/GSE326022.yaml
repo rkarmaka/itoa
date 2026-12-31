@@ -1,0 +1,143 @@
+# Dataset manifest (GSE326022). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE326022
+title: Human fibroblasts with rapamycin or SRSF1 expression, and mouse liver (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE326022
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326022
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: fibroblast culture (human); liver (mouse)
+  cell_type: dermal fibroblast lines (AG...); mouse liver is bulk tissue
+  preparation: cell culture; mouse liver as tissue
+  notes: 'The 10 mouse liver samples are bulk tissue on a human array and must be excluded. S1-S8 are GenomeStudio exports
+    without normalization; S9-S30 are minfi-normalized. Samples by organism: Homo sapiens 20, Mus musculus 10.'
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE326022_S1-S8_Processed.txt.gz: tab-separated; 129 columns; 865,918 lines after the header; 8 preamble lines
+      (submitter comments or a GenomeStudio [Header] block) precede the column header; per-sample columns: 16 bead count,
+      16 bead standard error, 8 beta, 8 unmethylated signal, 8 methylated signal, 8 detection p-value, 8 intensity; 56 identifier
+      or annotation columns (TargetID, ProbeID_A, ProbeID_B, ILMNID, ...); 1 empty header field; first beta value shown:
+      0.489; GSE326022_S21-S30_Processed.txt.gz: tab-separated; 10 columns; 37,554 lines after the header; per-sample columns:
+      10 sample-named; the header has one field fewer than the data rows (the leading row-label column is unnamed); first-row
+      values in the sample-named columns shown range 0.848 to 0.918; GSE326022_S9-S20_Processed.txt.gz: tab-separated; 12
+      columns; 938,387 lines after the header; per-sample columns: 12 sample-named; the header has one field fewer than
+      the data rows (the leading row-label column is unnamed); first-row values in the sample-named columns shown range
+      0.0169 to 0.0283. Submitter processing (GEO data_processing): For EPIC v1 experiments (S1-S8), data was exported using
+      Illumina GenomeStudio without normalization or background subtraction. For the other experiments (S9-S30), raw intensity
+      data were processed and normalized using the minfi v1.48.0 R package. Average Beta'
+    comparability: Mixed processing across the three processed files; values are not comparable across files without reprocessing.
+design:
+  type: other
+  description: 'Fibroblast lines from donors aged 36-92 (per the survey) treated with rapamycin or doxycycline-induced SRSF1;
+    mouse liver samples from an in vivo SRSF1 experiment run on the human EPIC array. 30 samples. Source names: Liver 10,
+    AG12657 4, AG13369 4, AG16359 4, AG11557A 2, AG05192B 2, AG05271B 2, AG04064B 2. Time or stage variable: treatment.
+    Donors counted from: Coriell line codes; lines are from different donors per the codes (10 samples without an identifier).'
+  n_samples: 30
+  n_donors: 7
+  variables:
+  - cell line
+  - cell type
+  - genotype
+  - treatment
+  - tissue
+source:
+  provider: NCBI GEO
+  citation: GEO series "Transcriptomic reprogramming screen identifies SRSF1 as a regulator of aging - EPIC"; PubMed 42875585
+    (from the GEO series record); GEO contributors A Plesa, S Jung, H Wang
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE326022
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE326022_series_matrix.txt.gz
+  kind: file
+  bytes: 4168
+  sha256: 375ce622031cc158c1d889c9e87ec4e64d6a7d444de61f4a5966674eb92cf6f8
+  checksum_source: data/GSE326022/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE326nnn/GSE326022/matrix/GSE326022_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 30 samples'
+- id: processed_s1_s8_processed
+  role: processed
+  root: dataset
+  path: GSE326022_S1-S8_Processed.txt.gz
+  kind: file
+  bytes: 309147041
+  sha256: e53cd7fc217ad20a1240c721ad009afb73286728d1138ddca098873f64f4f305
+  checksum_source: data/GSE326022/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE326nnn/GSE326022/suppl/GSE326022_S1-S8_Processed.txt.gz
+  description: 'tab-separated; 129 columns; 865,918 lines after the header; 8 preamble lines (submitter comments or a GenomeStudio
+    [Header] block) precede the column header; per-sample columns: 16 bead count, 16 bead standard error, 8 beta, 8 unmethylated
+    signal, 8 methylated signal, 8 detection p-value, 8 intensity; 56 identifier or annotation columns (TargetID, ProbeID_A,
+    ProbeID_B, ILMNID, ...); 1 empty header field; first beta value shown: 0.489'
+- id: processed_s21_s30_processed
+  role: processed
+  root: dataset
+  path: GSE326022_S21-S30_Processed.txt.gz
+  kind: file
+  bytes: 2442504
+  sha256: 2e52a22288ab1e1f306f190340cf2ba79a5403de5a8f8cff97cc7cff54f714cc
+  checksum_source: data/GSE326022/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE326nnn/GSE326022/suppl/GSE326022_S21-S30_Processed.txt.gz
+  description: 'tab-separated; 10 columns; 37,554 lines after the header; per-sample columns: 10 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.848 to 0.918'
+- id: processed_s9_s20_processed
+  role: processed
+  root: dataset
+  path: GSE326022_S9-S20_Processed.txt.gz
+  kind: file
+  bytes: 97026625
+  sha256: 790cab72a755946e1d8b81b321177a3336797237f026e14144d6580c028700f0
+  checksum_source: data/GSE326022/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE326nnn/GSE326022/suppl/GSE326022_S9-S20_Processed.txt.gz
+  description: 'tab-separated; 12 columns; 938,387 lines after the header; per-sample columns: 12 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.0169 to 0.0283'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - cell line
+  - cell type
+  - genotype
+  - treatment
+  - tissue
+  notes: 'cell line: AG12657 4, AG13369 4, AG16359 4, AG11557A 2, AG05192B 2, AG05271B 2, and 1 more; cell type: Fibroblast
+    20; genotype: SRSF1 11, WT 8, mTagBFP2 6, GFP 5; treatment: Dox_1000ng/mL, 5d-ON/2d-OFF 12, Dox_200mg/kg, 1wk-ON/1wk-OFF
+    10, NT 4, Rapa_100ng/mL_72h 4; tissue: Liver 10'
+processing:
+  requirements:
+  - about 409 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE326022/GSE326022_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE326022/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

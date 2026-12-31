@@ -1,0 +1,46 @@
+# MESA–Loyfer cellular-identity information analysis: pipeline configuration.
+# Scientific constants (thresholds, ages, seeds, bootstrap sizes) live in scripts/common.py and are hashed
+# into reference/lock.json; editing them invalidates the lock. This file controls execution only.
+python: ../../../.venv/bin/python        # relative to this file's analysis root
+python_flags: ["-I"]                     # isolated mode (downloaded data are untrusted input)
+blas_threads: 6
+stages:                                  # executed in order; a stage is skipped when all its sentinels exist
+  - name: s00_fetch
+    script: scripts/s00_fetch.py
+    sentinels: [metadata/download_inventory.csv]
+  - name: s01_metadata
+    script: scripts/s01_metadata.py
+    sentinels: [metadata/feasibility_summary.json, results/matched_donors.csv]
+  - name: s02_reference_panel
+    script: scripts/s02_reference_panel.py
+    sentinels: [results/locked_mesa_identity_cpgs.csv, reference/panels.json]
+  - name: s03_lock                       # never re-run automatically once written
+    script: scripts/s03_lock.py
+    sentinels: [reference/lock.json]
+  - name: s04_identity_mi
+    script: scripts/s04_identity_mi.py
+    sentinels: [results/identity_mi_by_age.csv, results/bootstrap_summary.csv]
+  - name: s05_metrics
+    script: scripts/s05_metrics.py
+    sentinels: [results/donor_metrics.csv, results/noise_by_age.csv]
+  - name: s06_decoding
+    script: scripts/s06_decoding.py
+    sentinels: [results/decoder_performance.csv]
+  - name: s07_sensitivity
+    script: scripts/s07_sensitivity.py
+    sentinels: [results/sensitivity_analysis.csv]
+  - name: s07b_posthoc                   # post hoc, outside the lock
+    script: scripts/s07b_posthoc.py
+    sentinels: [results/posthoc_contrasts.csv]
+  - name: s08_synthetic
+    script: scripts/s08_synthetic.py
+    sentinels: [results/synthetic_validation.csv]
+  - name: s09_figures
+    script: scripts/s09_figures.py
+    sentinels: [figures/Figure3_identity_information.pdf]
+  - name: s10_summary
+    script: scripts/s10_summary.py
+    sentinels: [results/statistical_summary.csv, results/dataset_inventory.csv]
+  - name: s11_packet
+    script: scripts/s11_packet.py
+    sentinels: [ITOA_MESA_LOYFER_REVIEW_PACKET.zip]

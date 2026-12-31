@@ -1,0 +1,127 @@
+# Dataset manifest (GSE51954). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE51954
+title: Epidermis and dermis from sun-exposed and sun-protected skin of younger and older people, 450K
+accessions:
+- repository: GEO
+  id: GSE51954
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE51954
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: skin (epidermis and dermis, separately)
+  cell_type: bulk skin layers (not sorted)
+  notes: Sun exposure (exposed or protected body site) is recorded per sample. Sample titles do not link an epidermis
+    sample to a dermis sample from the same person.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe (Infinium 450K)
+    values: submitter-processed values in the series-matrix table (GEO processing note "Minfi Package"); 485,512 probe
+      rows x 78 samples; a few missing values
+    scale: beta in [0, 1] (observed range 0 to 1 in the first 50,000 rows)
+    comparability: Array probe-level methylation of bulk skin layers. Epidermis and dermis are different tissues and are
+      not pooled; not comparable with blood without accounting for tissue composition, and not interchangeable with
+      sequencing read fractions.
+design:
+  type: case-control
+  description: 78 samples in eight groups (young or old x sun exposed or protected x dermis or epidermis), 9-10 per
+    group; ages 20-84 where numeric, and 4 samples recorded as ">90"
+  n_samples: 78
+  n_donors: unknown
+  variables:
+  - age
+  - gender
+  - exposure (sun exposed, sun protected)
+  - tissue (dermis, epidermis)
+source:
+  provider: NCBI GEO
+  citation: PubMed 25886480 (from the GEO series record; GEO contributor AR Vandiver)
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public GEO series
+access:
+  class: public
+  notes: Public repository data. Participant characteristics are as published by the submitters.
+local:
+  default_dir: GSE51954
+reference:
+  genome_build: not applicable (array probes; coordinates come from the probe annotation used)
+  annotations:
+  - name: Illumina HumanMethylation450 manifest v1.1 (GPL13534)
+    file: illumina_450k_manifest
+  - name: Roadmap Epigenomics E057 15-state ChromHMM (hg19), candidate match for epidermis
+    file: roadmap_e057_chromhmm
+  - name: Roadmap Epigenomics E055 15-state ChromHMM (hg19), candidate match for dermis
+    file: roadmap_e055_chromhmm
+files:
+- id: series_matrix
+  role: processed
+  root: dataset
+  path: GSE51954_series_matrix.txt.gz
+  kind: file
+  bytes: 310614949
+  sha256: 96a150de8cfdd0be69c89745c7f3413f5a44b541f2db5a828abad0ad39160b49
+  checksum_source: data/GSE51954/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE51nnn/GSE51954/matrix/GSE51954_series_matrix.txt.gz
+  description: GEO series matrix; sample metadata header plus the value table (one column per GSM)
+- id: illumina_450k_manifest
+  role: annotation
+  root: data
+  path: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  kind: file
+  bytes: 63979757
+  sha256: df3d5009d9b5b878507ba330bbcd7d2012455f6d0aa92c2df897f53a28452c33
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+- id: roadmap_e057_chromhmm
+  role: annotation
+  root: data
+  path: E057_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 3003814
+  sha256: 1a2d42881e48c7588ee0e377b3e8252ce40ae7ca112fd6db97b7450979786e81
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E057 (foreskin keratinocyte primary cells) 15-state ChromHMM, hg19
+- id: roadmap_e055_chromhmm
+  role: annotation
+  root: data
+  path: E055_15_coreMarks_mnemonics.bed.gz
+  kind: file
+  bytes: 3817211
+  sha256: f6da629d43a233670d8fdaf0059baebd6c79706a2308384b3fd3f683112d4d5c
+  checksum_source: data/annotations/hg19_array_annotations/fetch_inventory.csv
+  description: Roadmap Epigenomics E055 (foreskin fibroblast primary cells) 15-state ChromHMM, hg19
+samples:
+  metadata_file: series_matrix
+  key: GEO sample accession (value-table column header)
+  fields:
+  - gender
+  - age
+  - exposure
+  - tissue
+processing:
+  requirements:
+  - about 311 MB of disk for the series matrix
+  steps:
+  - none; the file is stored as downloaded
+studies: []
+unknowns:
+- field: design.n_donors
+  reason: sample titles number samples within each group and do not identify donors, so how many people contributed
+    both layers or both sites is not recorded
+provenance:
+- fact: title, platform, 78 samples, group sizes, sample characteristics (age, sex, exposure, tissue, four ">90" ages),
+    processing note, PubMed id, contributor
+  source: data/GSE51954/GSE51954_series_matrix.txt.gz (series-matrix header)
+- fact: 485,512 probe rows; value range and missing values in the first 50,000 rows
+  source: data/GSE51954/GSE51954_series_matrix.txt.gz (value table, read 2026-12-14)
+- fact: download URL, size and SHA-256
+  source: data/GSE51954/fetch_inventory.csv
+- fact: Roadmap epigenome names for E055 and E057
+  source: Roadmap Epigenomics consolidated epigenome list (Roadmap Epigenomics Consortium 2015, Nature 518:317); not
+    cross-checked against a stored record in this repository

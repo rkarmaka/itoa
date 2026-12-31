@@ -1,0 +1,248 @@
+{
+  "written_utc": "2026-12-08T02:17:57+00:00",
+  "note": "written before any age-dependent statistic of this analysis was computed",
+  "constants_sha256": "089d883c3635eee5d8a11f18aa40d95cc82ec6e3c5a2aa27efdf5314fa9ad401",
+  "constants": {
+    "OWN_EPIGENOME": {
+      "Monocyte": "E029",
+      "CD4": "E043"
+    },
+    "ESC_EPIGENOME": "E003",
+    "ALT_ESC_EPIGENOME": "E008",
+    "ALT_CD4_EPIGENOMES": [
+      "E038",
+      "E040"
+    ],
+    "ENCODE_FILES": {
+      "ENCFF946MXS": [
+        "H3K27me3",
+        "Monocyte"
+      ],
+      "ENCFF310UPS": [
+        "H3K27me3",
+        "CD4"
+      ],
+      "ENCFF156RHD": [
+        "H3K27me3",
+        "H1"
+      ],
+      "ENCFF112PES": [
+        "H3K4me3",
+        "Monocyte"
+      ],
+      "ENCFF093RDC": [
+        "H3K4me3",
+        "CD4"
+      ],
+      "ENCFF744ORJ": [
+        "H3K4me3",
+        "H1"
+      ],
+      "ENCFF414CAB": [
+        "EZH2",
+        "H1"
+      ],
+      "ENCFF615NYO": [
+        "EZH2",
+        "GM12878"
+      ],
+      "ENCFF434OEY": [
+        "EZH2",
+        "B_cell"
+      ],
+      "ENCFF508TID": [
+        "EZH2",
+        "DND-41"
+      ],
+      "ENCFF671SZQ": [
+        "SUZ12",
+        "H1"
+      ],
+      "ENCFF938PCI": [
+        "SUZ12",
+        "H1_USC"
+      ],
+      "ENCFF894BBO": [
+        "SUZ12",
+        "GM12878"
+      ],
+      "ENCFF476EKR": [
+        "CTCF",
+        "Monocyte"
+      ],
+      "ENCFF858TLX": [
+        "CTCF",
+        "CD4"
+      ],
+      "ENCFF825NNH": [
+        "EpiMap18",
+        "Monocyte"
+      ],
+      "ENCFF862CYU": [
+        "EpiMap18",
+        "CD4"
+      ]
+    },
+    "CLOCKS_PRIMARY": {
+      "Horvath2013": "Horvath1",
+      "Hannum2013": "Hannum",
+      "PhenoAge2018": "PhenoAge"
+    },
+    "CLOCKS_SECONDARY": {
+      "SkinBlood2018": "Horvath2",
+      "DunedinPACE2022": "DunedinPACE",
+      "Zhang2019": "Zhang2019",
+      "EpiTOC2016": "EpiTOC1",
+      "CausAge2024": "YingCausAge",
+      "DamAge2024": "YingDamAge",
+      "AdaptAge2024": "YingAdaptAge"
+    },
+    "DENSITY_HALF_WINDOW": 500,
+    "BLOCK_SIZE": 1000000,
+    "LI_TOP_QUANTILE": 0.95,
+    "N_LI_BINS": 10,
+    "NONID_MAX_DIFF": 0.1,
+    "NONID_MAX_SUBTYPE_DIFF": 0.2,
+    "LARGE_CATEGORY_SUBSAMPLE": 20000,
+    "SUBSAMPLE_SEED": 31,
+    "REF_AGE": 50.0,
+    "OLD_AGE": 75.0,
+    "DECADE": 10.0,
+    "YOUNG_BAND": [
+      45,
+      54
+    ],
+    "REFERENCE_FRACTION": 0.5,
+    "REFERENCE_SEED": 20261210,
+    "OLDEST_EXCLUSION_AGE": 75,
+    "AGE_BANDS": [
+      [
+        45,
+        54
+      ],
+      [
+        55,
+        64
+      ],
+      [
+        65,
+        74
+      ],
+      [
+        75,
+        120
+      ]
+    ],
+    "MATCH_SPECS": {
+      "primary": [
+        [
+          "probe_class",
+          "cgi_class"
+        ],
+        [
+          "young_mean",
+          "young_log_sd",
+          "log2_density"
+        ],
+        [
+          0.03,
+          0.25,
+          0.5
+        ]
+      ],
+      "minimal": [
+        [
+          "probe_class",
+          "cgi_class"
+        ],
+        [
+          "young_mean"
+        ],
+        [
+          0.03
+        ]
+      ],
+      "context": [
+        [
+          "probe_class",
+          "cgi_class",
+          "gene_region",
+          "pmd"
+        ],
+        [
+          "young_mean",
+          "young_log_sd",
+          "log2_density"
+        ],
+        [
+          0.03,
+          0.25,
+          0.5
+        ]
+      ],
+      "tight": [
+        [
+          "probe_class",
+          "cgi_class"
+        ],
+        [
+          "young_mean",
+          "young_log_sd",
+          "log2_density"
+        ],
+        [
+          0.015,
+          0.125,
+          0.25
+        ]
+      ]
+    },
+    "K_RULE": [
+      [
+        200,
+        10
+      ],
+      [
+        2000,
+        4
+      ],
+      [
+        1000000000,
+        1
+      ]
+    ],
+    "MATCH_SEED": 20261211,
+    "N_BOOT": 2000,
+    "BOOT_SEED": 41,
+    "REF_BOOT_SEED": 42,
+    "BLOCK_BOOT_SEED": 43,
+    "N_BOOT_SENS": 500,
+    "KL_EPS": 1e-06,
+    "CHUNK": 4000,
+    "FDR_CPG": 0.05,
+    "ALPHA": 0.05,
+    "POWER": 0.8,
+    "MI_MIN_BASELINE": 0.01,
+    "MAINTAINED_BOUND": 0.1,
+    "Q7_SPLINE_KNOTS": 5,
+    "PRIMARY_RULE": "Primary contrast per category and cell type: noise-corrected mean squared age effect S2 = mean_j (b_j^2 - v_j) of the category minus its matched non-category controls (controls weight 1/k within a matched set), with b_j the OLS age slope (beta per decade; beta ~ 1 + (age-50)/10 + sex) on outcome donors and v_j its HC3 variance. A category ages faster (slower) than matched background when the 95% basic donor-bootstrap interval excludes 0 AND the Holm-adjusted p (family: all primary categories x cell types within a cohort) is < 0.05; the donor x genomic-block interval is reported as the generalization interval. A non-significant contrast is reported as unresolved, never as equal."
+  },
+  "files_sha256": {
+    "reference/cpg_features.csv.gz": "68d0f5cc7d0dc44c49302c6fa4668a26686bf00c7226d9803a35ef6cee7f4549",
+    "reference/categories.json": "3f974a666a54d9423021b03ec179e62a1c6596067002390ff5a890a8c836e2be",
+    "reference/category_definitions.csv": "72e90c131832ac9513aa6785b7e926c6d1efaaf0a5a2e63d34032d2bfa10deb6",
+    "reference/cohorts.csv": "ebf52683fc00a3c5799c9b7d05281c074f5ee876eae8ab1a65d02b6466e81661",
+    "reference/matched_controls.csv.gz": "8a3ecfdedfeb453b0493af95f675c5399b45a38fbd87bb4e188074124552e96b",
+    "reference/analysis_plan.md": "7dee36eeb1e97847036248281eed37552f77bc1d1e00204b9e6bff29fdd107cf"
+  },
+  "scripts_sha256": {
+    "f00_fetch_annotations.py": "67d3970a37c9591cecdac8014e2c2cf5f98a7df5c078f2aa830c024580c64417",
+    "f00b_fetch_gse59065.py": "6371447b3969dd61ab7ebdc12bb6fbfb06718b19a443f26639e7e69f0cd71df2",
+    "f01_features.py": "a780c7c633f3b34b4b38722d2e264398b86fc76e26884b21a90f45e108906033",
+    "f02_cohorts.py": "90a73c88f02290f426928671e41d167edb3332dfc549f4b3e7b2da7b307832db",
+    "f03_panels.py": "667103be4aa4ed824524c4ec7fdac100cfe5a95f3863577d3565cb2627ebd39b",
+    "fcommon.py": "3da4ded146516d87ffbff97a923a299de36cee54d5c7a8f1a70c67c35b1ae543"
+  },
+  "base_lock_sha256": "9d14c5a6323ef98faf6c563a6d05ab4157bbb9f0556f08a5d83101fb6f194230",
+  "published_markers_lock_sha256": "80400da6943013302a0b15b790c6c6bddf1a5209a2b771c4b001d71cc9010041"
+}

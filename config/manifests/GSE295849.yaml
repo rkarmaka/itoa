@@ -1,0 +1,141 @@
+# Dataset manifest (GSE295849). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE295849
+title: Blood-derived erythroid progenitors directly converted to induced neural stem cells (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE295849
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295849
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: not applicable (cell culture from blood)
+  cell_type: erythroid progenitor cells (EPC), induced neural stem cells (iNSC), small-molecule NPC (smNPC)
+  preparation: cell culture
+  notes: Identity change during conversion is not an ageing measure by itself (guardrails 8, 9).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE295849_Berg_et_al_beta_values_1.txt.gz: tab-separated; 40 columns; 866,090 lines after the header; per-sample
+      columns: 39 sample-named; 1 empty header field; the header has one field fewer than the data rows (the leading row-label
+      column is unnamed); first-row values in the sample-named columns shown range 0.408 to 0.895; 39 GEO samples matched
+      by Sentrix ID (array_position); GSE295849_Berg_et_al_beta_values_2.txt.gz: tab-separated; 13 columns; 866,238 lines
+      after the header; per-sample columns: 13 sample-named; the header has one field fewer than the data rows (the leading
+      row-label column is unnamed); first-row values in the sample-named columns shown range 0.789 to 0.976; 13 GEO samples
+      matched by Sentrix ID (array_position); GSE295849_Berg_et_al_beta_values_3.txt.gz: tab-separated; 8 columns; 866,091
+      lines after the header; per-sample columns: 8 sample-named; the header has one field fewer than the data rows (the
+      leading row-label column is unnamed); first-row values in the sample-named columns shown range 0.564 to 0.776; 8 GEO
+      samples matched by Sentrix ID (array_position). Submitter processing (GEO data_processing): Raw data were processed
+      using the minfi package (Aryee et al., 2014) in R'
+    comparability: minfi betas of cultured cells; three beta files on GEO; not comparable with primary tissue.
+design:
+  type: time-course
+  description: 'EPC at day 0, conversion at days 14 and 26, iNSC at low and high passage, and some treated iNSC. 60 samples.
+    Source names: DNA 60. Time or stage variable: harvested at (D0, D14, D26, low and high passage). Donors counted from:
+    the "genotype" field holds a number that also appears in the titles (e.g. EPC 216); read here as the line or donor code,
+    which the record does not state.'
+  n_samples: 60
+  n_donors: 12
+  variables:
+  - cell type
+  - harvested at
+  - treatment
+  - Sex
+  - genotype
+source:
+  provider: NCBI GEO
+  citation: GEO series "Protracted fate acquisition and epigenetic de-aging during induced neural stem cell conversion of
+    human blood cells"; PubMed 42829448 (from the GEO series record); GEO contributors L Berg, J Franzen, A Buness
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE295849
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE295849_series_matrix.txt.gz
+  kind: file
+  bytes: 5013
+  sha256: bd9db492534f976076544ce121af7e0a57d4bb88bcf6c6b51b53e2b10d21fc03
+  checksum_source: data/GSE295849/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295849/matrix/GSE295849_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 60 samples'
+- id: processed_berg_et_al_beta_values_1
+  role: processed
+  root: dataset
+  path: GSE295849_Berg_et_al_beta_values_1.txt.gz
+  kind: file
+  bytes: 175548486
+  sha256: c13d9efcb094e57d8f69f819440620de671bd398b45e8c24c29194aa7f228d32
+  checksum_source: data/GSE295849/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295849/suppl/GSE295849_Berg_et_al_beta_values_1.txt.gz
+  description: 'tab-separated; 40 columns; 866,090 lines after the header; per-sample columns: 39 sample-named; 1 empty
+    header field; the header has one field fewer than the data rows (the leading row-label column is unnamed); first-row
+    values in the sample-named columns shown range 0.408 to 0.895; 39 GEO samples matched by Sentrix ID (array_position)'
+- id: processed_berg_et_al_beta_values_2
+  role: processed
+  root: dataset
+  path: GSE295849_Berg_et_al_beta_values_2.txt.gz
+  kind: file
+  bytes: 97189030
+  sha256: 4ca091cef1128ddcea24e6c2b349c038ae1de8dc4eb302f7f218304e17479fcd
+  checksum_source: data/GSE295849/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295849/suppl/GSE295849_Berg_et_al_beta_values_2.txt.gz
+  description: 'tab-separated; 13 columns; 866,238 lines after the header; per-sample columns: 13 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.789 to 0.976; 13 GEO samples matched by Sentrix ID (array_position)'
+- id: processed_berg_et_al_beta_values_3
+  role: processed
+  root: dataset
+  path: GSE295849_Berg_et_al_beta_values_3.txt.gz
+  kind: file
+  bytes: 61426506
+  sha256: fa92b4124a5bd7c69a878ae4557d2def91b1698203fc975fe63003de27640f2d
+  checksum_source: data/GSE295849/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295849/suppl/GSE295849_Berg_et_al_beta_values_3.txt.gz
+  description: 'tab-separated; 8 columns; 866,091 lines after the header; per-sample columns: 8 sample-named; the header
+    has one field fewer than the data rows (the leading row-label column is unnamed); first-row values in the sample-named
+    columns shown range 0.564 to 0.776; 8 GEO samples matched by Sentrix ID (array_position)'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_berg_et_al_beta_values_1: columns matched to 39 GEO samples by Sentrix ID (array_position); processed_berg_et_al_beta_values_2:
+    columns matched to 13 GEO samples by Sentrix ID (array_position); processed_berg_et_al_beta_values_3: columns matched
+    to 8 GEO samples by Sentrix ID (array_position)'
+  fields:
+  - cell type
+  - harvested at
+  - treatment
+  - Sex
+  - genotype
+  notes: 'genotype: 33 to 288 (60 values); cell type: iNSC 39, EPC 12, smNPC 9; Sex: male 44, female 16; harvested at: LP
+    35, D0 12, D14 6, D26 4, HP 3; treatment: None 51, NGN2 3, Glycerol 3, Thymidine 3'
+processing:
+  requirements:
+  - about 334 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE295849/GSE295849_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE295849/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

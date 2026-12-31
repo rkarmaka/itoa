@@ -1,0 +1,2407 @@
+# ITOA research registry: studies, experiments and canonical results (schema itoa-study-registry/2).
+#
+# Manually maintained. Validate with `python -m itoa.cli registry`; the rules are in src/itoa/registry.py and the field
+# guide in docs/REGISTRY.md. Human-readable entry point: STUDIES.md (checked against this file by tests/test_registry.py).
+# Datasets are described by their manifests (config/manifests/<ID>.yaml); studies refer to them by id.
+#
+# Three status fields, kept apart (none implies another):
+#   research_status    Locked | Validated | Active | Exploratory | Superseded | Deferred | Unresolved
+#   data_availability  public | public-with-local-derivatives | requires-unpublished | incomplete | none-required
+#   reproducibility    not-assessed | blocked | inputs-ready | outputs-checked | reproduced   (+ evidence)
+# status_review: unreviewed marks a recorded status that the records do not settle and the author has not yet reviewed
+# (2026-12-13 decision); the recorded status is kept as it is.
+# A completed analysis is not "Validated" unless status_basis cites recorded validation evidence. A Locked study is
+# not thereby reproducible. Validation of computations is not validation of biological mechanisms.
+#
+# Claims are the ids of results/claims_consolidation/CLAIMS_REGISTER_PART_I_SANITIZED.md whose evidence includes the
+# study's outputs; that register, not this file, states each claim and its support.
+#
+# Preflight requirements (environment tier, Step 1), where curated: working_directory, software, inputs, symlinks.
+# Each input says where today's code reads it: root repo|data|results|external (through itoa.paths), root home (fixed
+# in frozen code), or a dataset manifest entry (dataset + file). access restricted|unpublished marks inputs that are
+# intentionally not distributed. Frozen studies keep their code and fixed locations (ADR-0001): run their preflight
+# against the research checkout (ITOA_REPO_ROOT). Locks are checked by tools/check_locks.py, never here.
+#
+# Unpublished collaborator studies are not represented in this shared registry.
+schema: itoa-study-registry/2
+studies:
+
+  # ------------------------------------------------------------------------------------------------ MESA monocytes
+  A1:
+    title: MESA regional ITOA (GSE56046 monocytes)
+    kind: study
+    question: Do purified-monocyte methylomes depart further from a fixed younger reference with age, and how does the
+      departure split into systematic shift and between-donor dispersion by chromatin compartment?
+    purpose: First regional application of the reference-departure decomposition to one purified cell type in a large
+      cross-sectional cohort.
+    datasets: [GSE56046]
+    entrypoints: [analyses/aging/GSE56046/mesa_itoa.py, analyses/aging/GSE56046/mesa_itoa_followup.py,
+                  analyses/aging/GSE56046/figure_divergence_decomposition.py]
+    methods: ['D = B + V by 5-year bracket and E029 compartment', 'KL(P_s||Q) = KL(P-bar||Q) + I_het over the cohort',
+              'KL(Q||P_s) and marginal-entropy HC3 slopes', 'corrected drift']
+    input_summary: ['GSE56046 normalized matrix and series matrix', 'GPL13534 manifest',
+                    'Roadmap E029 ChromHMM (downloaded by the script if absent)']
+    locations: {code: [analyses/aging/GSE56046], outputs: [results/aging/GSE56046]}
+    claims: []
+    depends_on: []
+    research_status: Superseded
+    status_review: unreviewed
+    status_basis: "results/itoa_framework_final/ANALYSIS_AUDIT.md (2026-12-08): complete (regional), superseded for
+      Stage 1 by the A2-based per-CpG recomputation (FW). The earlier archive/docs/RESEARCH_SCOPE.md (2026-12-06) calls these
+      outputs active, with sensitivities still to review."
+    data_availability: public
+    reproducibility:
+      level: reproduced
+      evidence: "docs/VALIDATION.md: the package engine (package-validation) reproduces this run: 94 reference + 1,106
+        evaluation donor ids exactly, 25 metric comparisons within 7.1e-15, 200 follow-up coefficients within 5.7e-12.
+        Preflight READY in the research checkout (Step 1)."
+    sharing: {suitable: partly-shareable, notes: 'Code and figure legend are shared; result tables and figures are not tracked. GSE56046 is public.'}
+    documentation: [results/itoa_framework_final/ANALYSIS_AUDIT.md, archive/docs/RESEARCH_SCOPE.md, docs/VALIDATION.md]
+    limitations: ['Regional compartments only; no per-CpG decomposition, matched controls or clock/identity categories (ANALYSIS_AUDIT).',
+                  'Reference: 94 donors aged 45-49; A2 and FW use 197 donors aged 45-54. Numbers from the two are not mixed.',
+                  'Cross-sectional (age at Exam 1, cells at Exam 5); between-donor dispersion is not cell-to-cell variability.']
+    results:
+      status: established
+      primary: [results/aging/GSE56046/regional, results/aging/GSE56046/followup]
+      sensitivity: ['bootstrap and KL epsilon checks within results/aging/GSE56046/followup (ANALYSIS_AUDIT)']
+      replication: []
+      historical: ['archive/legacy/results/mesa_pooled (earlier pooled run; EXP-mesa-pooled-legacy)']
+      staged: []
+      conflicts: []
+      notes: Not cited by the framework-paper claims register. Its frozen 45-49 split (regional/donor_manifest.csv) is
+        hashed by the A6 locks, so it is a locked input of A6.
+    working_directory: repo_root
+    software:
+      python: ['numpy>=1.24', 'pandas>=2', 'scipy>=1.10', 'matplotlib>=3.7', 'statsmodels>=0.14']
+    inputs:
+      - {root: repo, path: data/mesa/GSE56046_methylome_normalized.txt.gz, dataset: GSE56046, file: normalized_matrix}
+      - {root: repo, path: data/mesa/GSE56046_series_matrix.txt.gz, dataset: GSE56046, file: series_matrix}
+      - {root: repo, path: data/E029_15_coreMarks_mnemonics.bed.gz, dataset: GSE56046, file: roadmap_e029_chromhmm, optional: true,
+         label: 'E029 ChromHMM (downloaded by the script if absent)'}
+
+  A2:
+    title: Functional methylation aging (locked)
+    kind: study
+    question: Do functionally distinct CpG categories (clock, Polycomb and bivalent, lineage identity, active and
+      repressed chromatin) change differently with age than matched control CpGs, in purified monocytes and CD4+ T cells?
+    purpose: Test whether age-associated methylation change is concentrated in particular functional architectures
+      rather than spread uniformly.
+    datasets: [GSE56046, GSE56581, GSE59065]
+    entrypoints: [analyses/aging/functional_methylation_aging/run_functional_aging.py]
+    methods: ['per-CpG age slope (OLS per decade; HC3 and donor-bootstrap SE; BH q)', 'noise-corrected S2',
+              'residual dispersion L_N (dB)', 'excess BCE slope = KL(Q||P_s)', 'marginal entropy and Jensen gap',
+              'category minus matched-control contrasts (itoa.statistics.category_aging)']
+    input_summary: ['MESA monocyte beta cache (GSE56046)', 'GSE56581 CD4 beta cache (read through A4)',
+                    'GSE59065 CD4 betas (stage f00b)', 'functional annotations (ENCODE, Zhou REMC/KYCG, biolearn and original clock lists)',
+                    'GPL13534 manifest and E029 ChromHMM', 'A4 and A5 locks (hashed by this lock)']
+    locations: {code: [analyses/aging/functional_methylation_aging]}
+    claims: [C2, C5]
+    depends_on: [A4, A5]
+    lock: analyses/aging/functional_methylation_aging/reference/lock.json
+    lock_ids: [A2]
+    research_status: Locked
+    status_basis: Design locked 2026-12-08 02:17 UTC before outcome statistics; tools/check_locks.py PASS 12/12 with
+      constants and A4/A5 cross-lock hashes matching (2026-12-13); 26/26 synthetic checks (ANALYSIS_AUDIT).
+    data_availability: public-with-local-derivatives
+    reproducibility:
+      level: outputs-checked
+      evidence: Lock PASS and tests/test_outputs.py (8 checks) pass in the research checkout (Step 0 PROTECTED_STUDIES);
+        not re-run.
+    sharing: {suitable: partly-shareable, notes: 'Code, plan, reports and design tables are shared; participant-level metadata (*_with_ids.csv), result tables and caches are withheld or untracked.'}
+    documentation: [analyses/aging/functional_methylation_aging/README.md, analyses/aging/functional_methylation_aging/reference/analysis_plan.md,
+                    analyses/aging/functional_methylation_aging/reference/plan_amendments.md, analyses/aging/functional_methylation_aging/reports/REPORT.md]
+    limitations: ['Cross-sectional; one cohort for the primary monocyte analysis.', 'Clock CpGs were selected for age association.',
+                  'Replication is CD4 only (GSE59065, ages 22-34 vs 73-84).']
+    results:
+      status: established
+      primary: [analyses/aging/functional_methylation_aging/results/monocyte_normalized_primary, analyses/aging/functional_methylation_aging/results/paired_normalized_primary,
+                analyses/aging/functional_methylation_aging/reports/REPORT.md]
+      sensitivity: ['analyses/aging/functional_methylation_aging/results/{monocyte,paired}_normalized_{adjusted,batch_chip,batch_rows,no_oldest,quadratic,samesample}',
+                    analyses/aging/functional_methylation_aging/results/paired_raw_primary, analyses/aging/functional_methylation_aging/reports/SENSITIVITY_REPORT.md]
+      replication: [analyses/aging/functional_methylation_aging/results/replication_gse59065]
+      historical: []
+      staged: []
+      conflicts: []
+      notes: Amendments to the locked plan are in reference/plan_amendments.md. FW recomputes per-CpG decompositions on
+        this locked design.
+
+  A3:
+    title: Functional categories and annotations (component of A2)
+    kind: study
+    part_of: A2
+    question: Which CpGs belong to each functional category, and which matched controls are comparable to them?
+    purpose: Define the clock, Polycomb, bivalent, lineage-identity and chromatin-state categories and their matched
+      controls used by A2, FW and R.
+    datasets: [GSE56046]
+    entrypoints: [analyses/aging/functional_methylation_aging/scripts/f00_fetch_annotations.py, analyses/aging/functional_methylation_aging/scripts/f01_features.py,
+                  analyses/aging/functional_methylation_aging/scripts/f03_panels.py]
+    methods: ['annotation mapping and category overlap', 'matched controls: probe class x CGI exact; calipers on held-out mean, log SD and CpG density']
+    input_summary: ['annotation files under data/annotations/functional_methylation_aging (annotation_inventory.csv)', 'A4 and A5 identity panels']
+    locations:
+      code: [analyses/aging/functional_methylation_aging/scripts/f00_fetch_annotations.py, analyses/aging/functional_methylation_aging/scripts/f01_features.py,
+             analyses/aging/functional_methylation_aging/scripts/f03_panels.py]
+    claims: []
+    depends_on: [A4, A5]
+    lock: analyses/aging/functional_methylation_aging/reference/lock.json
+    lock_ids: [A2]
+    research_status: Locked
+    status_basis: Its outputs (categories.json, category_definitions.csv, cpg_features.csv.gz, matched_controls.csv.gz)
+      are hashed by the A2 and R locks (PASS 2026-12-13). Established id from ANALYSIS_AUDIT.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: outputs-checked, evidence: 'A2 and R locks PASS; reference/clock_verification.csv; not re-run.'}
+    sharing: {suitable: shareable, notes: Category definitions and the annotation inventory are shared.}
+    documentation: [analyses/aging/functional_methylation_aging/reports/ANNOTATION_PROVENANCE.md]
+    limitations: ['Annotations come from other cell types for some categories (ESC PRC2, ESC bivalent).']
+    results:
+      status: established
+      primary: [analyses/aging/functional_methylation_aging/reference/categories.json, analyses/aging/functional_methylation_aging/reference/matched_controls.csv.gz]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+      notes: Same code folder and lock as A2; registered separately because A3 is an established identifier.
+
+  # ------------------------------------------------------------------------------------ cell identity (A4-A6, Roy)
+  A4:
+    title: MESA-Loyfer identity MI (locked)
+    kind: study
+    question: Does lineage-identity information between monocytes and CD4+ T cells (MI between cell type and
+      methylation at Loyfer-defined identity CpGs) change with age in the same MESA donors?
+    purpose: Test whether cellular-identity information declines with age, with genotype-verified paired donors.
+    datasets: [GSE56046, GSE56581, GSE186458]
+    entrypoints: [analyses/aging/mesa_loyfer_identity/run_mesa_loyfer_identity.py]
+    methods: ['identity JSD and MI (itoa.statistics.identity_information)', 'Delta-I between ages 50 and 75', 'L_N', 'decoding', 'synthetic recovery (itoa.simulation.identity)']
+    input_summary: ['MESA monocyte and GSE56581 CD4 beta caches', 'Loyfer core blood and CD4 subtype .beta files (outside the repository)',
+                    'Zhou HM450 hg38 manifest and mask', 'A6 identity panel', 'root locked_cpgs.csv (comparison only; see ID-MI)']
+    locations: {code: [analyses/aging/mesa_loyfer_identity]}
+    claims: [I1, I4, E5]
+    depends_on: [A6, ID-MI]
+    lock: analyses/aging/mesa_loyfer_identity/reference/lock.json
+    lock_ids: [A4]
+    research_status: Locked
+    status_basis: Locked 2026-12-07 23:37 UTC; tools/check_locks.py PASS 5/5 with constants (2026-12-13).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: outputs-checked, evidence: 'Lock PASS; tests/test_outputs.py 8 checks pass in the research checkout; preflight READY there (Step 1); not re-run.'}
+    sharing: {suitable: partly-shareable, notes: 'Code, plan and reports shared; participant-level metadata (*_with_ids.csv, genotype concordance) withheld; result tables untracked.'}
+    documentation: [analyses/aging/mesa_loyfer_identity/README.md, analyses/aging/mesa_loyfer_identity/reference/analysis_plan.md,
+                    analyses/aging/mesa_loyfer_identity/reports/EXECUTIVE_SUMMARY.md, analyses/aging/mesa_loyfer_identity/reports/LIMITATIONS_AND_BLOCKERS.md]
+    limitations: ['Cell type is confounded with chip series (no CD4 array shares a chip with its donor monocyte array).',
+                  'Delta-I is unresolved (-0.0038 bits/CpG; 95% CI -0.0174 to +0.0079); this is not evidence of identity loss.']
+    results:
+      status: established
+      primary: [analyses/aging/mesa_loyfer_identity/reports/EXECUTIVE_SUMMARY.md, analyses/aging/mesa_loyfer_identity/results]
+      sensitivity: ['stage s07_sensitivity and the post hoc s07b_posthoc (outside the lock)']
+      replication: []
+      historical: ['root locked_cpgs.csv: an earlier panel kept for comparison, not used as primary']
+      staged: []
+      conflicts: []
+    software:
+      python: ['numpy>=1.24', 'pandas>=2', 'scipy>=1.10', 'matplotlib>=3.7', 'yaml[PyYAML]>=6']
+      cli: [curl]
+    inputs:
+      - {root: repo, path: data/mesa/GSE56046_series_matrix.txt.gz, dataset: GSE56046, file: series_matrix}
+      - {root: repo, path: data/mesa/derived/beta_v1/beta.npy, dataset: GSE56046, file: beta_cache_beta}
+      - {root: repo, path: data/mesa/derived/beta_v1/probe_ids.npy, dataset: GSE56046, file: beta_cache_probe_ids}
+      - {root: repo, path: data/mesa/derived/beta_v1/samples.npy, dataset: GSE56046, file: beta_cache_samples}
+      - {root: repo, path: data/mesa/derived/raw_beta_paired_v1, dataset: GSE56046, file: raw_beta_paired}
+      - {root: repo, path: data/GSE56581/metadata/GSE56581_series_matrix.txt.gz, dataset: GSE56581, file: series_matrix}
+      - {root: repo, path: data/GSE56581/derived/beta_v1, dataset: GSE56581, file: beta_cache}
+      - {root: repo, path: data/GSE56581/derived/raw_beta_v1, dataset: GSE56581, file: raw_beta_cache}
+      - {root: repo, path: data/GSE186458/derived/hg38_cpg_index, dataset: GSE186458, file: hg38_cpg_index}
+      - {root: repo, path: data/annotations/infinium/HM450.hg38.manifest.tsv.gz, label: 'Zhou HM450 hg38 manifest'}
+      - {root: repo, path: data/annotations/infinium/HM450.hg38.mask.tsv.gz, label: 'Zhou HM450 hg38 mask'}
+      - {root: repo, path: data/GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz, dataset: GSE56046, file: illumina_450k_manifest}
+      - {root: repo, path: data/E029_15_coreMarks_mnemonics.bed.gz, dataset: GSE56046, file: roadmap_e029_chromhmm}
+      - {root: home, path: Research/itoa/public-data/loyfer/manifest.csv, label: 'Loyfer download manifest'}
+      - {root: home, path: Research/itoa/public-data/loyfer/blood_hg38_beta, dataset: GSE186458, file: core_blood_beta}
+      - {root: home, path: Research/itoa/public-data/loyfer/cd4_subtypes_hg38_beta, label: 'Loyfer CD4 subtype .beta files'}
+      - {root: repo, path: locked_cpgs.csv, label: 'earlier locked panel (preserved, not primary)', optional: true}
+      - {root: repo, path: results/identity_fidelity/02_panel/identity_panel.csv, label: 'A6 identity panel'}
+
+  A5:
+    title: Loyfer published identity markers in MESA (locked)
+    kind: study
+    question: Are the 42 published Loyfer 450K identity markers more resistant to age-associated change than matched
+      control CpGs?
+    purpose: Test identity-marker stability with a marker set defined outside MESA and without age outcomes.
+    datasets: [GSE56046, GSE56581, GSE186458]
+    entrypoints: [analyses/aging/mesa_loyfer_published_markers/run_published_markers.py]
+    methods: ['|Delta b| per decade, identity minus matched controls', 'donor bootstrap', 'CpG permutation']
+    input_summary: ['A4 outputs and lock', 'Loyfer Supplementary Table S12 (GSE186458 supplementary tables)']
+    locations: {code: [analyses/aging/mesa_loyfer_published_markers]}
+    claims: [I2, I5, C5]
+    depends_on: [A4]
+    lock: analyses/aging/mesa_loyfer_published_markers/reference/lock.json
+    lock_ids: [A5]
+    research_status: Locked
+    status_basis: Locked 2026-12-08 01:13 UTC; tools/check_locks.py PASS 3/3, constants and A4 lock hash match (2026-12-13).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: outputs-checked, evidence: 'Lock PASS; tests/test_published_marker_outputs.py 8 checks pass in the research checkout; not re-run.'}
+    sharing: {suitable: partly-shareable, notes: Code and reports shared; result tables untracked.}
+    documentation: [analyses/aging/mesa_loyfer_published_markers/README.md, analyses/aging/mesa_loyfer_published_markers/reference/analysis_plan.md,
+                    analyses/aging/mesa_loyfer_published_markers/reports/REPORT.md]
+    limitations: ['32 of the 42 published markers are in the locked panel; T-cell markers are broad-T.',
+                  'No resistance shown (+0.0007 beta/decade; donor bootstrap -0.0015 to +0.0036): absence of evidence, not stability.']
+    results:
+      status: established
+      primary: [analyses/aging/mesa_loyfer_published_markers/reports/REPORT.md, analyses/aging/mesa_loyfer_published_markers/results]
+      sensitivity: ['post hoc p04b_posthoc_contamination (outside the lock)']
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  A6:
+    title: Identity fidelity at monocyte identity CpGs (locked; A6 and A6c locks)
+    kind: study
+    question: Do 320 monocyte identity CpGs show excess departure from a younger reference with age, compared with
+      matched control CpGs?
+    purpose: Test whether lineage-identity methylation is less faithfully maintained with age than comparable CpGs.
+    datasets: [GSE56046, GSE56581, GSE186458, GSE184269]
+    entrypoints: [analyses/identity_fidelity/01_audit.py, analyses/identity_fidelity/02_panel.py, analyses/identity_fidelity/03_transfer.py,
+                  analyses/identity_fidelity/04_lock.py, analyses/identity_fidelity/05_monocyte_age.py, analyses/identity_fidelity/06_figure.py,
+                  analyses/identity_fidelity/07_composition_lock.py, analyses/identity_fidelity/08_composition_validation.py,
+                  analyses/identity_fidelity/10_bce_mi_followup.py]
+    methods: ['excess mismatch per decade (chip-adjusted)', 'signed atlas contrast', 'composition deconvolution validation gate',
+              'target cross-entropy and single-CpG MI (stage 10, descriptive)', 'itoa.statistics.marker_fidelity']
+    input_summary: ['Loyfer blood panel counts and hg38 index', 'Zhou HM450/EPIC hg38 manifests', 'MESA beta cache and series matrix',
+                    'GSE56581 series matrix', 'GSE184269 EPIC QC cache', 'A1 frozen 45-49 split', 'ID-feasibility sample manifest',
+                    'ID-decoding held-out predictions']
+    locations: {code: [analyses/identity_fidelity], outputs: [results/identity_fidelity]}
+    claims: [I3]
+    depends_on: [A1, ID-feasibility, ID-decoding]
+    lock: results/identity_fidelity/04_lock/lock.json
+    lock_ids: [A6, A6c]
+    research_status: Locked
+    status_basis: Locks A6 (2026-12-07 21:12, decision "proceed") and A6c (21:25); tools/check_locks.py PASS 9/9 and 7/7 (2026-12-13).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: outputs-checked, evidence: 'Locks PASS; stage outputs and report on record; not re-run.'}
+    sharing: {suitable: partly-shareable, notes: Code and stage summaries shared; donor-level tables untracked.}
+    documentation: [results/identity_fidelity/report.md, results/identity_fidelity/04_lock/decision.md, docs/identity_fidelity_study_plan.md]
+    limitations: ['Composition validation gate 1 failed (stage 08); no composition-adjusted model was fitted.',
+                  'Stage 10 BCE/MI is descriptive; the age contrast is blocked.']
+    results:
+      status: established
+      primary: [results/identity_fidelity/report.md, results/identity_fidelity/05_monocyte_age]
+      sensitivity: [results/identity_fidelity/07_composition_lock, results/identity_fidelity/08_composition_validation, 'analyses/identity_fidelity/05b_posthoc_median.py (post hoc)']
+      replication: ['results/identity_fidelity/03_transfer (transfer check in GSE184269; age not used)']
+      historical: []
+      staged: []
+      conflicts: []
+      notes: Primary chip-adjusted excess mismatch -0.42e-3 per decade (95% CI -0.79 to +0.00). Stage 10 is a follow-up
+        after the locks.
+
+  ID-feasibility:
+    title: Identity-information feasibility audit (Loyfer and Roy metadata)
+    kind: study
+    question: Can public sorted-cell methylation data support a donor-held-out identity comparison, and an age contrast?
+    purpose: Screen candidate cohorts before any identity model is fitted.
+    datasets: [GSE186458, GSE184269]
+    entrypoints: [analyses/identity_feasibility/identity_feasibility_audit.py]
+    methods: ['donor counts per cell type and age group', 'within-batch and within-sex overlap', 'screening thresholds (not estimability)']
+    input_summary: ['Loyfer SOFT and Table S1', 'Roy GEO series matrix and OSF demography', 'earlier Roy beta matrix and EPIC manifest (outside the repository)']
+    locations: {code: [analyses/identity_feasibility], outputs: [results/identity_feasibility]}
+    claims: []
+    depends_on: []
+    research_status: Exploratory
+    status_review: unreviewed
+    status_basis: results/identity_feasibility/feasibility_report.md (2026-12-07) is a metadata screen; count thresholds
+      are screens, not estimability. No validation gate is recorded.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: not-assessed, evidence: No re-run or preflight recorded; reads fixed locations outside the repository.}
+    sharing: {suitable: shareable, notes: Code and report shared; derived tables partly tracked.}
+    documentation: [results/identity_feasibility/feasibility_report.md]
+    limitations: ['Age is confounded with processing experiment and sex in Roy phase 1.', 'The OSF phase 1+2 data lack donor ids; sensitivity only.']
+    results:
+      status: established
+      primary: [results/identity_feasibility/feasibility_report.md]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  ID-decoding:
+    title: Donor-held-out cell-type decoding (Roy GSE184269 phase 1)
+    kind: study
+    question: Do methylation profiles recover the sorted cell-type label for donors held out of training?
+    purpose: Establish that the identity signal is recoverable across donors before testing age effects.
+    datasets: [GSE184269]
+    entrypoints: [analyses/identity_decoding/roy_lodo_decoding.py]
+    methods: ['leave-one-donor-out and processing-experiment hold-out decoding (itoa.statistics.decoding)', 'EPIC IDAT preprocessing (itoa.io.idat, itoa.preprocessing.epic)']
+    input_summary: ['GSE184269 IDATs and EPIC manifest (outside the repository)', 'ID-feasibility sample manifest']
+    locations: {code: [analyses/identity_decoding], outputs: [results/identity_decoding]}
+    claims: []
+    depends_on: [ID-feasibility]
+    research_status: Exploratory
+    status_review: unreviewed
+    status_basis: results/identity_decoding/report.md (2026-12-07) is descriptive (86/86 held-out profiles; age not
+      used). Sensitivity summaries exist; no validation gate is recorded.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: not-assessed, evidence: No re-run recorded; IDATs at a fixed location outside the repository.}
+    sharing: {suitable: shareable, notes: Code and report shared.}
+    documentation: [results/identity_decoding/report.md, data/GSE184269/README.md]
+    limitations: ['Descriptive; four cell types, 23 donors.', 'Perfect decoding does not measure identity information or its change with age.']
+    results:
+      status: established
+      primary: [results/identity_decoding/report.md]
+      sensitivity: [results/identity_decoding/sensitivity_summary.csv, results/identity_decoding/experiment_holdout_summary.csv]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  ID-MI:
+    title: Age-stratified single-CpG identity MI (Roy GSE184269, experiment 2)
+    kind: study
+    question: Does single-CpG cell-type label MI at the A6 identity CpGs differ between ages within one processing
+      experiment and one sex?
+    purpose: Probe identity information across age where batch and sex are held fixed.
+    datasets: [GSE184269]
+    entrypoints: [analyses/identity_mi/export_roy_identity_inputs.py, analyses/identity_mi/run_age_stratified_identity_mi.py]
+    methods: ['single-CpG label MI', 'donor resampling']
+    input_summary: ['A6 identity panel (exported as root locked_cpgs.csv)', 'ID-decoding QC-passed profiles (exported as root roy_identity_betas.csv)']
+    locations: {code: [analyses/identity_mi, locked_cpgs.csv], outputs: [results/identity_mi_roy_expt2]}
+    claims: []
+    depends_on: [A6, ID-decoding]
+    research_status: Exploratory
+    status_review: unreviewed
+    status_basis: Within-batch, within-sex groups are 2 young and 2 old donors (ID-feasibility report); the age contrast
+      cannot be estimated, so the MI is descriptive only.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: not-assessed, evidence: No re-run recorded; the long beta table (roy_identity_betas.csv) is untracked.}
+    sharing: {suitable: shareable, notes: Code shared; root roy_identity_betas.csv is untracked.}
+    documentation: [results/identity_feasibility/feasibility_report.md]
+    limitations: ['Two donors per age group in the only usable batch.']
+    results:
+      status: established
+      primary: [results/identity_mi_roy_expt2/summary.json]
+      sensitivity: [results/identity_mi_roy_expt2/donor_resampling.csv]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+      notes: Root locked_cpgs.csv equals the A6 identity-panel probe list (320 CpGs, same order; checked 2026-12-13).
+        A4 reads the same file as an earlier panel, for comparison only.
+
+  # ---------------------------------------------------------------------------- framework paper (FW, R, figures)
+  FW:
+    title: ITOA final framework analyses, Stages 0-5 (s01-s07)
+    kind: study
+    question: How does age-associated departure from a younger reference split into systematic shift, dispersion and
+      information quantities per CpG and per functional category, and which generative models can the data identify?
+    purpose: The mathematical framework and its empirical evidence for the framework paper.
+    datasets: [GSE56046, GSE186458]
+    entrypoints: [analyses/itoa_framework_final/s01_compute_moments.py, analyses/itoa_framework_final/s02_stage12_statistics.py,
+                  analyses/itoa_framework_final/s03_directional_models.py, analyses/itoa_framework_final/s04_joint_organization.py,
+                  analyses/itoa_framework_final/s05_synthetic_validation.py, analyses/itoa_framework_final/s06_sensitivity.py,
+                  analyses/itoa_framework_final/s07_check_reported_numbers.py]
+    methods: ['D = B + N per CpG and band (bias-corrected B_c, unbiased s^2)', 'E_s KL(P_s||Q) = KL(P-bar||Q) + I(M;S)',
+              'H(M) = H(M|S) + I(M;S)', 'variance vs exact MI (second-order approximation)', 'directional analysis and decay-model comparison',
+              'total correlation from read-level tables', 'itoa.statistics.framework']
+    input_summary: ['MESA monocyte beta cache', 'A2 locked design and per-CpG effects', 'EXP-loyfer-v4-slope-table output (root CSV)',
+                    'A7 read-level tables from the unpublished figure review packet (Stage 4)', 'A9 development outputs (Stage 5, reuse)']
+    locations: {code: [analyses/itoa_framework_final], outputs: [results/itoa_framework_final]}
+    claims: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, G1, G2, G3, G4, G5, C1, C2, C3, C4, C5, C6, C7, C9,
+             D1, D2, D3, D4, E1, E2, E3, E5, E6, R1, R2, R3]
+    depends_on: [A2, A3, A7, A9, EXP-loyfer-v4-slope-table]
+    research_status: Validated
+    status_basis: "Computational validation on record: results/itoa_framework_final/MATHEMATICAL_VALIDATION.md (identities
+      to <= 2e-16), s05 synthetic validation, s07 check of every reported number against the tables. Partly hashed by
+      the R lock (common.py, s01_compute_moments.py, one cache). Not itself locked; not a validation of mechanisms."
+    data_availability: requires-unpublished
+    reproducibility:
+      level: outputs-checked
+      evidence: s07_check_reported_numbers.py ties report numbers to tables; R lock PASS covers s01 and common.py;
+        preflight READY in the research checkout (Step 1). README states a full re-run takes about 6 minutes; no re-run
+        recorded since.
+    sharing: {suitable: partly-shareable, notes: 'Code and reports shared; Stage 4 reads an unpublished review packet (~/Downloads), which is not distributed.'}
+    documentation: [results/itoa_framework_final/README.md, results/itoa_framework_final/EXECUTIVE_SUMMARY.md, results/itoa_framework_final/MANUSCRIPT_EVIDENCE_MAP.md,
+                    results/itoa_framework_final/MATHEMATICAL_VALIDATION.md, results/itoa_framework_final/ANALYSIS_AUDIT.md, results/claims_consolidation/CLAIMS_REGISTER_PART_I_SANITIZED.md]
+    limitations: ['Decay models are not identifiable over ages 45-84 with array noise (F9, D3).',
+                  'Several unadjusted results were revised by covariate standardization (R): see C7, E3, E4.',
+                  'Stage 4 depends on read-level tables whose raw reads are not on disk (A7).']
+    results:
+      status: established
+      primary: [results/itoa_framework_final/tables, results/itoa_framework_final/EXECUTIVE_SUMMARY.md, results/itoa_framework_final/BIOLOGICAL_RESULTS.md]
+      sensitivity: [results/itoa_framework_final/SENSITIVITY_REPORT.md, 'R (covariate-standardized decompositions)']
+      replication: ['CD4 and GSE59065 contrasts through A2 and R']
+      historical: ['results/itoa_framework_final/figures (Fig1-Fig4 of the analysis run; the manuscript figures are FW-figures)']
+      staged: []
+      conflicts: []
+      notes: Where FW (unadjusted) and R (covariate-standardized) differ, the claims register states the current wording.
+    software:
+      python: ['numpy>=1.24', 'pandas>=2', 'scipy>=1.10', 'matplotlib>=3.7', 'pyarrow>=15']
+    inputs:
+      - {root: repo, path: data/mesa/derived/beta_v1/beta.npy, dataset: GSE56046, file: beta_cache_beta}
+      - {root: repo, path: data/mesa/derived/beta_v1/probe_ids.npy, dataset: GSE56046, file: beta_cache_probe_ids}
+      - {root: repo, path: data/mesa/derived/beta_v1/samples.npy, dataset: GSE56046, file: beta_cache_samples}
+      - {root: repo, path: analyses/aging/functional_methylation_aging/reference/categories.json, label: 'A2 categories (locked)'}
+      - {root: repo, path: analyses/aging/functional_methylation_aging/reference/matched_controls.csv.gz, label: 'A2 matched controls (locked)'}
+      - {root: repo, path: analyses/aging/functional_methylation_aging/reference/cpg_features.csv.gz, label: 'A2 CpG features (locked)'}
+      - {root: repo, path: analyses/aging/functional_methylation_aging/reference/cohorts.csv, label: 'A2 cohorts (locked)'}
+      - {root: repo, path: analyses/aging/functional_methylation_aging/results/monocyte_normalized_primary/cpg_effects.csv.gz, label: 'A2 per-CpG effects'}
+      - {root: repo, path: ITOA_Loyfer_v4_Five_CpG_Slopes.csv, label: 'Loyfer v4 slope table'}
+      - {root: home, path: Downloads/ITOA_FIGURE_REVIEW_PACKET.zip, access: unpublished,
+         label: 'figure review packet (unpublished manuscript material; Stage 4)'}
+
+  R:
+    title: Final robustness - covariate-standardized decompositions and CD4 cross-cell-type check (locked)
+    kind: study
+    question: Do the framework decompositions hold after standardizing for race-gender-site, array row, chip group and
+      contamination, and do they recur in paired CD4+ T cells?
+    purpose: Targeted robustness of the framework paper's main empirical claims.
+    datasets: [GSE56046, GSE56581]
+    entrypoints: [analyses/aging/final_robustness/run_all.sh]
+    methods: ['balancing weights (itoa.statistics.balancing)', 'weighted exact D = B + N and KL decompositions', 'specifications R0-R3 and REG',
+              'post hoc direct category contrasts (S1) and E5 re-run, outside the lock']
+    input_summary: ['MESA and GSE56581 beta caches', 'A2 reference and metadata', 'A4 metadata with ids', 'FW tables and cache']
+    locations: {code: [analyses/aging/final_robustness], outputs: [results/itoa_framework_final/final_robustness]}
+    claims: [G1, G2, G3, C1, C3b, C7, C8, E3, E4, S1]
+    depends_on: [A2, A3, A4, FW, EXP-math-representation]
+    lock: analyses/aging/final_robustness/reference/design_lock.json
+    lock_ids: [R]
+    research_status: Locked
+    status_basis: Design locked 2026-12-10 01:25 UTC; tools/check_locks.py PASS 17/17 (2026-12-13). Post hoc analyses
+      (posthoc_category_contrasts, posthoc_e5) are outside the lock and labelled as such.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: outputs-checked, evidence: 'Lock PASS; MANIFEST.json lists 31 inputs, 13 scripts and 67 outputs, all matching (Step 0); r08 checks report numbers; not re-run.'}
+    sharing: {suitable: partly-shareable, notes: Code and reports shared; participant-level metadata and caches withheld.}
+    documentation: [analyses/aging/final_robustness/README.md, analyses/aging/final_robustness/reference/plan_amendments.md,
+                    results/itoa_framework_final/final_robustness/EXECUTIVE_SUMMARY.md, results/itoa_framework_final/final_robustness/FINAL_ROBUSTNESS_REPORT.md]
+    limitations: ['The 75+ band could not be standardized (G3 stays unadjusted).', 'Within-donor entropy rise is not robust (E4).',
+                  'Polycomb dispersion excess is monocyte-only (C3b).']
+    results:
+      status: established
+      primary: [results/itoa_framework_final/final_robustness/EXECUTIVE_SUMMARY.md, results/itoa_framework_final/final_robustness/tables]
+      sensitivity: [results/itoa_framework_final/final_robustness/posthoc_category_contrasts, results/itoa_framework_final/final_robustness/posthoc_e5]
+      replication: ['paired CD4 (r04_cd4_paired.py)']
+      historical: []
+      staged: []
+      conflicts: []
+      notes: logs/run_history.jsonl grew after MANIFEST.json was written (post hoc runs of 2026-12-12); expected. R reads
+        tables and a cache of the exploratory mathematical_representation library (found by the Step 2 dependency check).
+
+  FW-figures:
+    title: Framework manuscript figure pipelines
+    kind: study
+    question: Which panels present the framework results, and are the plotted values identical to the validated tables?
+    purpose: Build, check and revise the framework paper's main and supplementary figures from saved tables only.
+    datasets: [GSE56046, GSE186458]
+    entrypoints: [results/itoa_framework_final/manuscript_final/scripts/make_all.py]
+    methods: ['plotting only; values read from saved tables', 'plotted-value provenance and numerical validation', 'figure QA (overlap, clipping, colour vision, grayscale)']
+    input_summary: ['FW and R tables', 'EXP-math-representation tables', 'A9 development outputs', 'unpublished figure review packet (Fig. 5b, Supp. 12)', 'MESA beta cache (Fig. 3d)']
+    locations:
+      code: [results/itoa_framework_final/manuscript_final/scripts, results/itoa_framework_final/manuscript_final/design,
+             results/itoa_framework_final/publication_figures/scripts, results/itoa_framework_final/publication_figures/design,
+             results/itoa_framework_final/publication_figures_final/scripts, results/itoa_framework_final/publication_figures_final/design,
+             results/itoa_framework_final/figure_label_revision/scripts, results/itoa_framework_final/figure_label_revision/design,
+             results/itoa_framework_final/figure_label_revision/tools]
+      outputs: [results/itoa_framework_final/manuscript_final, results/itoa_framework_final/publication_figures,
+                results/itoa_framework_final/publication_figures_final, results/itoa_framework_final/figure_label_revision]
+      historical: [results/itoa_framework_final/figure_label_revision/baseline]
+    claims: []
+    depends_on: [FW, R, A2, A9, EXP-math-representation]
+    research_status: Active
+    status_basis: manuscript_final is the final figure set (2026-12-09). A label-only revision is staged in
+      figure_label_revision (2026-12-10) and has not been accepted or rejected.
+    data_availability: requires-unpublished
+    reproducibility: {level: outputs-checked, evidence: 'manuscript_final/reports/NUMERICAL_VALIDATION.md and FIGURE_QA_REPORT.md; figure_label_revision/validation compares plotted values before and after; make_all.py regenerates in about 1 minute (not re-run in Step 2).'}
+    sharing: {suitable: partly-shareable, notes: 'Scripts and reports shared; rendered figures are untracked; two panels read the unpublished review packet.'}
+    documentation: [results/itoa_framework_final/manuscript_final/README.md, results/itoa_framework_final/figure_label_revision/README.md,
+                    results/itoa_framework_final/publication_figures_final/README.md, results/itoa_framework_final/publication_figures/README.md]
+    limitations: ['Plotting code lives under results/ (see the migration map).', 'Fig. 5b and Supp. 12 need the unpublished review packet.']
+    results:
+      status: unresolved
+      primary: [results/itoa_framework_final/manuscript_final]
+      sensitivity: []
+      replication: []
+      historical: [results/itoa_framework_final/publication_figures, results/itoa_framework_final/publication_figures_final]
+      staged: [results/itoa_framework_final/figure_label_revision]
+      conflicts: ['figure_label_revision changes on-figure wording of Figs. 2-5 and Supp. 1-14 (incl. Supp. 14 from R); adoption over manuscript_final is an author decision and is not assumed.',
+                  'Lowercase axis labels in the revision are pending confirmation (figure-label revision record).']
+      notes: manuscript_final stays canonical until the author accepts or rejects the staged revision.
+
+  A11:
+    title: Theoretical framework figure
+    kind: study
+    question: How do fidelity, entropy and information measures behave under specified channels (analytical)?
+    purpose: Analytical illustration of the framework's definitions.
+    datasets: []
+    entrypoints: [analyses/theory/fig_itoa_framework.py]
+    methods: ['analytical entropy, JSD and channel identities']
+    input_summary: ['none (analytical)']
+    locations: {code: [analyses/theory], outputs: [results/theory]}
+    claims: [F4, F5, F6]
+    depends_on: []
+    research_status: Unresolved
+    status_review: unreviewed
+    status_basis: ANALYSIS_AUDIT lists A11 as complete. Whether manuscript_final Fig. 1 and Supp. 2 (theory panels)
+      supersede results/theory/fig_itoa_framework.pdf is not recorded.
+    data_availability: none-required
+    reproducibility: {level: not-assessed, evidence: No re-run recorded.}
+    sharing: {suitable: shareable, notes: Analytical code only.}
+    documentation: [results/itoa_framework_final/ANALYSIS_AUDIT.md, docs/THEORY.md]
+    limitations: ['Illustrative; no data.']
+    results:
+      status: unresolved
+      primary: [results/theory/fig_itoa_framework.pdf]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: ['May be superseded by manuscript_final Fig. 1 / Supp. 2 (not recorded).']
+
+  A12:
+    title: Core mathematics and the itoa package library
+    kind: study
+    question: Are the framework quantities (entropy, BCE, both KL directions, JSD, cohort decomposition, corrected drift,
+      heterogeneity approximation) implemented exactly, with explicit probability boundaries?
+    purpose: The reusable mathematics that every study imports.
+    datasets: []
+    entrypoints: [src/itoa/core/metrics.py, src/itoa/statistics/framework.py]
+    methods: ['exact identities with float64 reductions', 'explicit clipping at probability boundaries', 'randomized identity tests']
+    input_summary: ['none (synthetic tests)']
+    locations: {code: [src/itoa/core, src/itoa/statistics, src/itoa/simulation]}
+    claims: [F1, F2, F3, F8, F11]
+    depends_on: []
+    research_status: Validated
+    status_basis: Package test suite passes (tests/, 2026-12-13). statistics/framework.py and balancing.py are hashed by
+      the R lock and may only be extended by adding functions (docs/CONTRIBUTING.md).
+    data_availability: none-required
+    reproducibility: {level: reproduced, evidence: 'pytest passes in the tested environment (docs/ENVIRONMENT.md).'}
+    sharing: {suitable: shareable, notes: Shared.}
+    documentation: [docs/THEORY.md, docs/METRICS.md, archive/docs/SPECIFICATION.md, docs/CONTRIBUTING.md]
+    limitations: ['Validates mathematics, not biology.']
+    results:
+      status: not-applicable
+      notes: A library, not a result set.
+
+  # ------------------------------------------------------------------------------------- read-level and Loyfer
+  A7:
+    title: Loyfer read-level v4 metrics (GSE186458)
+    kind: study
+    question: Do Polycomb-repressed and active blocks differ in joint methylation entropy and total correlation with age
+      at read level?
+    purpose: Read-level joint organization, which marginal (array) data cannot show.
+    datasets: [GSE186458]
+    entrypoints: []
+    methods: ['Grassberger joint entropy (k = 5)', 'mean marginal entropy', 'multi-information (per block, clipped at 0)', 'PDR', 'depth matching (>= 15 reads, one hypergeometric draw)']
+    input_summary: ['Loyfer .pat read files (not on this machine)', 'code outside the repository (an earlier project folder)']
+    locations: {}
+    claims: [R1, R2, R3]
+    depends_on: []
+    research_status: Unresolved
+    status_review: unreviewed
+    status_basis: ANALYSIS_AUDIT marks it PARTIAL. Its code is outside the repository and its raw reads are not on disk;
+      its outputs survive only in the unpublished figure review packet, which FW Stage 4 reads.
+    data_availability: incomplete
+    reproducibility: {level: blocked, evidence: Raw .pat reads absent (only .csi indices); code not in the repository.}
+    sharing: {suitable: not-shareable, notes: Nothing of it is in the repository; its outputs are in an unpublished packet.}
+    documentation: [results/itoa_framework_final/ANALYSIS_AUDIT.md]
+    limitations: ['Lineages have 3-12 donors; T-cell subsets share donors; liver age is confounded with lab.']
+    results:
+      status: unresolved
+      primary: []
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+      notes: Canonical outputs exist only inside the figure review packet; the manuscript core-unit k = 3/5 tables were
+        not found (ANALYSIS_AUDIT).
+
+  A8:
+    title: Loyfer illustrative read-level blocks figure (GSE186458)
+    kind: study
+    question: How do joint-state entropy and independence-null entropy look for selected example blocks in young and old
+      white blood cells?
+    purpose: Illustrate read-level joint organization with real reads.
+    datasets: [GSE186458]
+    entrypoints: [analyses/aging/GSE186458/figure_readlevel_entropy.py]
+    methods: ['plug-in, Miller-Madow and Grassberger joint entropy', 'independence-null entropy', 'PDR']
+    input_summary: ['unpublished figure review packet', 'reference artwork PDF and manuscript archive in ~/Downloads (defaults)']
+    locations: {code: [analyses/aging/GSE186458], outputs: [results/aging/GSE186458]}
+    claims: []
+    depends_on: [A7]
+    research_status: Unresolved
+    status_review: unreviewed
+    status_basis: ANALYSIS_AUDIT marks the figure complete. Whether manuscript_final Fig. 5b / Supp. 12, which read the
+      same packet, supersede it is not recorded.
+    data_availability: requires-unpublished
+    reproducibility: {level: not-assessed, evidence: No re-run recorded.}
+    sharing: {suitable: partly-shareable, notes: Code and draft legend shared; inputs unpublished.}
+    documentation: [results/aging/GSE186458/figures/Fig_GSE186458_readlevel_entropy_legend.md]
+    limitations: ['WBC, 4 young and 8 old donors; illustrative blocks.']
+    results:
+      status: unresolved
+      primary: [results/aging/GSE186458/figures]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: ['Possibly superseded by manuscript_final Fig. 5b and Supp. 12 (not recorded).']
+
+  # ------------------------------------------------------------------------------------------- development
+  A9:
+    title: Development as a counterexample (GSE121708 and GSE84235 figure)
+    kind: study
+    question: Do large departures from an earlier reference occur in normal development, and are they systematic or
+      dispersive?
+    purpose: Show that reference departure is not by itself deterioration.
+    datasets: [GSE121708, GSE84235]
+    entrypoints: [analyses/development/figure_embryo_reference_lineage.py]
+    methods: ['reference-split MSE', 'D = B + V', 'held-out lineage MI', 'fixed-site downsampling']
+    input_summary: ['DEV-GSE121708 and DEV-GSE84235 output tables (archived; reached through results/ symlinks)']
+    locations: {code: [analyses/development], outputs: [results/development]}
+    claims: [V1]
+    depends_on: [DEV-GSE121708, DEV-GSE84235]
+    research_status: Validated
+    status_basis: results/development/figures/Fig_embryo_reference_decomposition_lineage_checks.csv records plotted-value
+      checks against the source tables; manuscript_final reads results/development.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: outputs-checked, evidence: Plotted-value checks CSV; not re-run.}
+    sharing: {suitable: shareable, notes: Code, legend and checks shared.}
+    documentation: [results/development/figures/Fig_embryo_reference_decomposition_lineage_legend.md]
+    limitations: ['2-7 pseudobulk units or libraries per group; descriptive.',
+                  'Upstream analyses are deferred (archive).',
+                  'Missing embryo tables in this checkout: stage_cohort_metrics.csv and reference_splits.csv (archive/deferred/results/gse121708_processed_analysis/), pair_metrics.csv, lineage_validation.csv, and downsampling.csv (archive/deferred/results/gse84235_itoa/), and Fig_embryo_reference_decomposition_lineage_checks.csv plus rendered figure files (results/development/figures/) are absent; only validation_report.json, README.txt, run_config.json, and the legend are tracked.']
+    results:
+      status: established
+      primary: [results/development/figures]
+      sensitivity: ['FigS_embryo_fixed_site_downsampling']
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-GSE121708:
+    title: Mouse gastrulation scNMT-seq pseudobulk (GSE121708)
+    kind: study
+    question: How does methylation depart from an E4.5 or E7.5 reference across mouse epiblast development, in
+      lineage-restricted embryo-level pseudobulk?
+    purpose: Developmental reference departure without aging.
+    datasets: [GSE121708]
+    entrypoints: [archive/deferred/analyses/gse121708/audit_gse121708.py, archive/deferred/analyses/gse121708/audit_gse121708_fast.py,
+                  archive/deferred/analyses/gse121708/report_gse121708_audit.py, archive/deferred/analyses/gse121708/analyze_gse121708.py,
+                  archive/deferred/analyses/itoa_embryo_processed.py, archive/deferred/analyses/itoa_embryo_regional.py]
+    methods: ['count-preserving pseudobulk', 'MSE, entropy and divergence with explicit coverage support', 'binomial sampling-variance correction (implemented, not applied)']
+    input_summary: ['GSE121708 raw archive and metadata', 'mm10 genome (2bit)']
+    locations:
+      code: [archive/deferred/analyses/gse121708, archive/deferred/analyses/itoa_embryo_processed.py, archive/deferred/analyses/itoa_embryo_regional.py,
+             config/datasets/mouse_embryo]
+      outputs: [archive/deferred/results/gse121708_audit, archive/deferred/results/gse121708_developmental, archive/deferred/results/gse121708_preprocessed,
+                archive/deferred/results/gse121708_processed_analysis, archive/deferred/results/gse121708_regional]
+    claims: [V1]
+    depends_on: []
+    research_status: Deferred
+    status_basis: archive/docs/RESEARCH_SCOPE.md (2026-12-06) defers embryonic and developmental experiments pending scope and
+      provenance review (not failed or discarded). A9 reuses its processed outputs.
+    data_availability: public
+    reproducibility: {level: not-assessed, evidence: No re-run recorded.}
+    sharing: {suitable: shareable, notes: Code and audit shared.}
+    documentation: [archive/deferred/results/gse121708_audit/AUDIT.md, archive/docs/RESEARCH_SCOPE.md]
+    limitations: ['72% of observed cytosines have depth 1.', 'Stage, lineage and plate are not separately identifiable; no batch subtraction.']
+    results:
+      status: established
+      primary: [archive/deferred/results/gse121708_processed_analysis]
+      sensitivity: [archive/deferred/results/gse121708_regional]
+      replication: []
+      historical: [archive/deferred/results/gse121708_developmental, archive/deferred/results/gse121708_preprocessed]
+      staged: []
+      conflicts: []
+      notes: Primary set is the one A9 reads (through results/gse121708_processed_analysis). Note that the exported CSV tables (stage_cohort_metrics.csv, reference_splits.csv) are absent from this checkout; only validation_report.json is present under archive/deferred/results/gse121708_processed_analysis/ and archive/deferred/results/gse121708_regional/.
+
+  DEV-GSE84235:
+    title: Mouse ICM to epiblast WGBS libraries (GSE84235)
+    kind: study
+    question: How large and how systematic is the methylation departure from ICM to epiblast?
+    purpose: Second developmental counterexample with deposited libraries.
+    datasets: [GSE84235]
+    entrypoints: [archive/deferred/analyses/itoa_gse84235.py]
+    methods: ['rates with Jeffreys sensitivity', 'hypergeometric downsampling', 'single-site equal-prior lineage MI (= JSD)']
+    input_summary: ['GSE84235 raw archive']
+    locations: {code: [archive/deferred/analyses/itoa_gse84235.py], outputs: [archive/deferred/results/gse84235_itoa]}
+    claims: [V1]
+    depends_on: []
+    research_status: Deferred
+    status_basis: archive/docs/RESEARCH_SCOPE.md defers GSE84235 pending scope and provenance review; A9 reuses its outputs.
+    data_availability: public
+    reproducibility: {level: not-assessed, evidence: No re-run recorded.}
+    sharing: {suitable: shareable, notes: Code and README shared.}
+    documentation: [archive/deferred/results/gse84235_itoa/README.txt]
+    limitations: ['Two deposited libraries per group; assembly recorded as unverified in run_config.json.',
+                  'Exported CSV output tables (pair_metrics.csv, lineage_validation.csv, downsampling.csv) are absent from this checkout; only README.txt and run_config.json are present under archive/deferred/results/gse84235_itoa/.']
+    results:
+      status: established
+      primary: [archive/deferred/results/gse84235_itoa]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-fetal-brain:
+    title: Fetal brain adapter validation (GSE58885)
+    kind: study
+    question: Can a second array dataset be analysed by adding only an adapter and configuration, and how does fetal
+      brain depart from an early developmental baseline?
+    purpose: Package extensibility demonstration with an illustrative developmental anchor.
+    datasets: [GSE58885]
+    entrypoints: [config/datasets/fetal_brain/adapter.py]
+    methods: ['package pipeline (itoa run) with a declared early baseline']
+    input_summary: ['GSE58885 series matrix with normalized betas']
+    locations: {code: [config/datasets/fetal_brain], outputs: [archive/deferred/results/fetal_brain_v01]}
+    claims: []
+    depends_on: []
+    research_status: Deferred
+    status_basis: archive/docs/RESEARCH_SCOPE.md lists fetal brain among the deferred developmental experiments; output archived.
+    data_availability: public
+    reproducibility: {level: outputs-checked, evidence: 'docs/VALIDATION.md: exact decomposition checks pass; CLI result validation passes.'}
+    sharing: {suitable: shareable, notes: Adapter, configuration and summary shared.}
+    documentation: [config/datasets/fetal_brain/README.md, docs/VALIDATION.md]
+    limitations: ['Bulk tissue; the baseline is early development, not a youthful adult reference.']
+    results:
+      status: established
+      primary: [archive/deferred/results/fetal_brain_v01]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  # ------------------------------------------------------------------------------------------ neurons (A10)
+  A10:
+    title: GSE309680 NeuN+ EM-seq, Experiments 1-5
+    kind: study
+    question: How do CG and non-CG (CA) methylation couple across age in neurons, and how do ITOA quantities behave on
+      sequencing counts with a single young reference donor?
+    purpose: Reproduce the published CG-CA coupling (Experiment 1) and explore ITOA quantities on neuronal count data.
+    datasets: [GSE309680]
+    entrypoints: [analyses/aging/GSE309680/experiment1_coupling.py, analyses/aging/GSE309680/experiment2_itoa_coupling.py,
+                  analyses/aging/GSE309680/experiment3_binary_sites.py, analyses/aging/GSE309680/experiment4_context_groups.py,
+                  analyses/aging/GSE309680/experiment5_mi_beyond_correlation.py]
+    methods: ['100-bp window aggregation', 'CG-CA correlation, coupling slope and binned MI (itoa.statistics.coupling)', 'Gaussian-copula surrogates (itoa.statistics.copula)',
+              'binary reference-state pipeline on CpG sites']
+    input_summary: ['GSE309680 compact_cx (derived from the raw tar)']
+    locations:
+      code: [analyses/aging/GSE309680]
+      outputs: [results/aging/GSE309680]
+      third_party: [analyses/aging/GSE309680/reference_code]
+    claims: []
+    depends_on: []
+    research_status: Exploratory
+    status_review: unreviewed
+    status_basis: ANALYSIS_AUDIT marks A10 complete but off-scope (n = 7, provisional 35-y reference); Experiments 2-5
+      are first passes (their SUMMARY files).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: inputs-ready, evidence: 'Preflight READY in the research checkout (Step 1); README gives the re-run commands; not re-run.'}
+    sharing: {suitable: shareable, notes: Code and reports shared; derived data untracked.}
+    documentation: [analyses/aging/GSE309680/README.md, results/aging/GSE309680/inventory/INVENTORY.md, results/aging/GSE309680/experiment1_coupling/REPORT.md]
+    limitations: ['Seven male donors, one per age; no replicates.', 'The 35-y reference is provisional.']
+    results:
+      status: established
+      primary: [results/aging/GSE309680/experiment1_coupling]
+      sensitivity: ['Experiment 1 sensitivity analyses (REPORT.md)']
+      replication: ['Experiment 1 reproduces the published Figure 1b']
+      historical: []
+      staged: []
+      conflicts: []
+      notes: Experiments 2-5 (results/aging/GSE309680/experiment{2..5}_*) are exploratory first passes, not primary.
+        The Step 1 registry used the dataset accession GSE309680 as this study's id; A10 is the established id.
+    software:
+      python: ['numpy>=1.24', 'pandas>=2', 'scipy>=1.10', 'matplotlib>=3.7', 'pyarrow>=15']
+    inputs:
+      - {root: repo, path: data/GSE309680/compact_cx, dataset: GSE309680, file: compact_cx}
+      - {root: repo, path: data/GSE309680_RAW.tar, dataset: GSE309680, file: raw_cx_reports, optional: true,
+         label: 'GSE309680 raw archive (only needed to rebuild compact_cx)'}
+
+  # ------------------------------------------------------------------------------- rejuvenation (public data)
+  RJ-GSE165179:
+    title: Transient reprogramming of human dermal fibroblasts, adult-reference fidelity (GSE165179)
+    kind: study
+    question: Do transiently reprogrammed fibroblasts move toward or away from their own adult starting methylome?
+    purpose: First-pass fidelity analysis; a youthful-reference test is blocked.
+    datasets: [GSE165179]
+    entrypoints: [analyses/rejuvenation/GSE165179/rejuvenation_itoa.py]
+    methods: ['distortion, JSD and entropy changes within donor (itoa.analysis.rejuvenation)']
+    input_summary: ['GSE165179 processed matrix and series matrix', 'Zhou EPIC hg19 manifest', 'Illumina EPIC manifest']
+    locations: {code: [analyses/rejuvenation/GSE165179], outputs: [results/rejuvenation/GSE165179]}
+    claims: []
+    depends_on: []
+    research_status: Exploratory
+    status_basis: results/rejuvenation/GSE165179/adult_reference/SUMMARY.md is a first pass; no independent youthful reference exists locally.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: not-assessed, evidence: VALIDATION.md in the results folder records checks of the first pass; no re-run.}
+    sharing: {suitable: shareable, notes: Public data; code and summaries shared.}
+    documentation: [docs/REJUVENATION_ANALYSIS.md, results/rejuvenation/GSE165179/adult_reference/SUMMARY.md]
+    limitations: ['Three donors; repeated experiments are not independent donors.', 'Adult self-fidelity is not rejuvenation.']
+    results:
+      status: established
+      primary: [results/rejuvenation/GSE165179/adult_reference]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  RJ-GSE247179:
+    title: Chemical reprogramming of cultured fibroblasts, first pass (GSE247179)
+    kind: study
+    question: Do vehicle, 2c and 7c treatments change reference fidelity in young and old fibroblast cultures?
+    purpose: Exploratory array analysis from author-processed betas.
+    datasets: [GSE247179]
+    entrypoints: [analyses/rejuvenation/GSE247179/gse247179_itoa.py]
+    methods: ['MSE, JSD and entropy change against a fixed split reference (analyses/shared/itoa_array_core.py)']
+    input_summary: ['GSE247179 beta matrix converted from the author RDS (analyses/shared/convert_methylation_rds.R)']
+    locations: {code: [analyses/rejuvenation/GSE247179, analyses/shared], outputs: [results/rejuvenation/GSE247179]}
+    claims: []
+    depends_on: []
+    research_status: Exploratory
+    status_basis: archive/docs/RESEARCH_SCOPE.md - exploratory; reference sensitivity, probe reliability and donor pairing unresolved.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: not-assessed, evidence: No re-run recorded.}
+    sharing: {suitable: shareable, notes: Public data; code and summary shared.}
+    documentation: [results/rejuvenation/GSE247179/exploratory/SUMMARY.md, archive/docs/RESEARCH_SCOPE.md]
+    limitations: ['Descriptive; conditional CIs not estimable (n = 3-5).', 'Culture heterogeneity possible.']
+    results:
+      status: established
+      primary: [results/rejuvenation/GSE247179/exploratory]
+      sensitivity: []
+      replication: []
+      historical: ['archive/tissue/results/cross_dataset_first_pass/GSE247179 (blocked at that time; RJ-tissue)']
+      staged: []
+      conflicts: []
+      notes: analyses/shared/ is also used by RJ-tissue through a symlink.
+
+  RJ-tissue:
+    title: Cross-dataset rejuvenation validation in bulk tissues (GSE156557, GSE190665, GSE231658, GSE247179)
+    kind: study
+    question: Do in vivo reprogramming datasets show restoration of youthful-reference fidelity, within study?
+    purpose: First-pass inventory and validation across public rejuvenation datasets.
+    datasets: [GSE156557, GSE190665, GSE231658, GSE247179]
+    entrypoints: [archive/tissue/analyses/itoa_rejuvenation_validation.py, archive/tissue/analyses/gse190665_itoa.py]
+    methods: ['MSE, JSD and entropy against a two-animal young reference', 'binomial-corrected distortion (itoa.analysis.rejuvenation_validation)']
+    input_summary: ['GSE156557 Bismark counts', 'GEO SOFT metadata of all four series', 'GSE190665 normalized betas (later first pass)']
+    locations: {code: [archive/tissue/analyses], outputs: [archive/tissue/results, archive/tissue/diagnostics]}
+    claims: []
+    depends_on: [RJ-GSE247179]
+    research_status: Deferred
+    status_basis: archive/docs/RESEARCH_SCOPE.md defers bulk-organ datasets (not direct tests of the cell-type-specific model);
+      only GSE156557 supported a first pass.
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: not-assessed, evidence: 'archive/tissue/results/cross_dataset_first_pass/VALIDATION.md records verification of the first pass; no re-run.'}
+    sharing: {suitable: shareable, notes: Public data; code and summaries shared.}
+    documentation: [docs/REJUVENATION_VALIDATION.md, archive/tissue/results/cross_dataset_first_pass/SUMMARY.md]
+    limitations: ['All primary treatment-effect CIs include zero.', 'Two-animal references.', 'Bulk tissue composition not decomposed.']
+    results:
+      status: unresolved
+      primary: [archive/tissue/results/cross_dataset_first_pass]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: ['cross_dataset_first_pass/GSE190665 says the normalized beta CSV is not local (blocked); archive/tissue/results/GSE190665 is a later first-pass array analysis, and data/GSE190665 now holds the CSV. Which GSE190665 result is current is not recorded.']
+
+  # ---------------------------------------------------------------------------------------- package validation
+  package-validation:
+    title: ITOA 0.1 package validation (MESA reproduction, example)
+    kind: study
+    question: Does the installable package reproduce the historical MESA analysis numerically, through only an adapter and
+      a configuration?
+    purpose: Validate the package engine against the earlier standalone analysis.
+    datasets: [GSE56046]
+    entrypoints: [analyses/package_validation/compare_mesa.py, analyses/package_validation/mesa_bootstrap.py,
+                  analyses/package_validation/mesa_followup.py, analyses/package_validation/mesa_robustness.py,
+                  analyses/package_validation/mesa_site_slopes.py, analyses/package_validation/mesa_supplements.py]
+    methods: ['package pipeline (itoa run)', 'comparison with historical tables at absolute tolerance 1e-10']
+    input_summary: ['GSE56046 normalized matrix (config/datasets/mesa/config.yaml)', 'A1 historical outputs']
+    locations:
+      code: [analyses/package_validation, config/datasets/mesa]
+      outputs: [results/mesa_v01, results/example]
+    claims: []
+    depends_on: [A1]
+    research_status: Validated
+    status_basis: docs/VALIDATION.md (2026-12-04) - numerical reproduction of the historical MESA run within 1e-10; CLI
+      result validation passes.
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'docs/VALIDATION.md comparison tables (results/mesa_v01/*_comparison.*).'}
+    sharing: {suitable: shareable, notes: Shared; one resolved configuration with local paths is git-ignored.}
+    documentation: [docs/VALIDATION.md, archive/docs/IMPLEMENTATION.md]
+    limitations: ['Reproduces computations; says nothing about biological interpretation.']
+    results:
+      status: established
+      primary: [results/mesa_v01]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  # ------------------------------------------------------------------------ Waves 1-4 complementary replication
+  REP-gse131989-cd14:
+    title: GSE131989 CD14+ monocytes declarative parity & Tier 1-2 replication (exploratory)
+    kind: study
+    question: Does the declarative replication engine reproduce EXP-gse131989-cd14-standalone numerically and evaluate
+      Tier 1-2 functional, directional, identity, and crossover claims in GSE131989 CD14+ monocytes?
+    purpose: Exploratory numerical parity bridge and isolated Tier 1-2 evaluation on previously inspected CD14+ monocytes.
+    datasets: [GSE131989]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'bias-centered donor bootstrap (B = 500)', '1:k age-blind matched category contrasts',
+              'C4 low-q Polycomb hypermethylation', 'I2/I3 monocyte identity |slope| contrast', 'I4 LOO residual dispersion', 'S1 crossovers']
+    input_summary: ['GSE131989 series matrix and processed CD14 betas', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E029/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer monocyte 320 & published 42 panels']
+    locations: {code: [config/studies/gse131989_cd14.yaml], outputs: [results/studies/gse131989_cd14]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I2, I3, I4, S1]
+    depends_on: [A12, EXP-gse131989-cd14-standalone]
+    research_status: Exploratory
+    status_basis: Tagged standing=exploratory per ADR-0004 because CD14 was previously inspected in EXP-gse131989-cd14-standalone;
+      numerical parity checks pass within 1e-12 (tests/test_study_runner.py) and automated CI/JSON validation checks pass.
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse131989_cd14 --overwrite` (2026-12-16); all model validation_report.json PASS.'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse131989_cd14/STUDY_REPORT.md, docs/adr/0004-declarative-study-config-and-epistemic-standing.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Previously inspected cohort; strictly isolated from prespecified_replication tallies (ADR-0004).',
+                  'Case-control RA cohort; healthy-only band n < 5 so disease-adjusted model is primary with controls-only companion sensitivity.',
+                  'G3_share (n_75+ = 9 < 30) and E4 (no array-position covariate in parity model) are blocked per TABLES.md.']
+    results:
+      status: established
+      primary: [results/studies/gse131989_cd14/STUDY_REPORT.md, results/studies/gse131989_cd14/replication_summary.csv,
+                results/studies/gse131989_cd14/sensitivity_all_ra_covariate, results/studies/gse131989_cd14/tier2]
+      sensitivity: [results/studies/gse131989_cd14/primary_controls, results/studies/gse131989_cd14/ra_only,
+                    results/studies/gse131989_cd14/sensitivity_all_ra_covariate__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse131989-leukocytes:
+    title: GSE131989 sorted leukocyte subsets (CD19, CD4Mem, CD4Nv) prespecified replication
+    kind: study
+    question: Do MESA Tier 1-2 ITOA decompositions, functional category contrasts, and direction profiles replicate in
+      fresh sorted CD19+ B cells, memory CD4+ T cells, and naive CD4+ T cells?
+    purpose: Prespecified multi-lineage immune replication on fresh GSE131989 populations never inspected in EXP-gse131989-cd14-standalone.
+    datasets: [GSE131989]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'array_row-adjusted OLS/HC3 (E4 eligible)', 'bias-centered donor bootstrap (B = 500)',
+              '1:k matched category contrasts (C1-C6, C9, E5, I4, S1)', 'Probe Mask sensitivity', 'D4 chemistry diagnostic']
+    input_summary: ['GSE131989 series matrix and CD19/CD4Mem/CD4Nv processed betas', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E032/E037/E038/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse131989_leukocyte_replication.yaml], outputs: [results/studies/gse131989_leukocyte_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and 0 out-of-CI
+      or non-standard JSON checks across regenerated outputs (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse131989_leukocyte_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse131989_leukocyte_replication/STUDY_REPORT.md, docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Case-control RA cohort (all women); disease-adjusted sensitivity_all_ra_covariate is the tallied primary model because controls-only 45-54 has n=1 (< min_band_n=5) so primary_controls/band_contrasts.csv is empty across CD19, CD4Mem, and CD4Nv (primary_controls and ra_only retained as sensitivity companions; ADR-0010).',
+                  'G3_share blocked (n_75+ < 30 across all three populations).']
+    results:
+      status: established
+      primary: [results/studies/gse131989_leukocyte_replication/STUDY_REPORT.md, results/studies/gse131989_leukocyte_replication/replication_summary.csv]
+      sensitivity: ['controls-only, RA-only, and Zhou probe-mask sensitivity runs inside CD19/, CD4Mem/, CD4Nv/']
+      replication: [results/studies/gse131989_leukocyte_replication/CD19, results/studies/gse131989_leukocyte_replication/CD4Mem,
+                    results/studies/gse131989_leukocyte_replication/CD4Nv]
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse279509-cortex:
+    title: GSE279509 sorted human cortical nuclei (NeuNPos neurons & Sox10Pos oligodendrocytes) prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions, directional profiles, and functional category contrasts generalize beyond
+      blood to sorted human cortical neurons (NeuN+) and oligodendrocytes (SOX10+)?
+    purpose: Prespecified cross-organ brain replication on EPIC arrays with array-position covariates and oldest-band coverage.
+    datasets: [GSE279509]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'Sex + array_position HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'within-study paired NeuNPos vs Sox10Pos contrast', 'Tier 2 category/direction/I4/S1 modules']
+    input_summary: ['GSE279509 series matrix and processed EPIC betas', 'Zhou EPIC hg19 manifest & hg38 mask',
+                    'Roadmap E073/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse279509_cortex_replication.yaml], outputs: [results/studies/gse279509_cortex_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse279509_cortex_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse279509_cortex_replication/STUDY_REPORT.md]
+    limitations: ['Post-mortem cortex cohort; cross-sectional age contrasts cannot separate cohort effects from longitudinal drift.',
+                  'No external brain Loyfer lineage-identity panel registered for C5.']
+    results:
+      status: established
+      primary: [results/studies/gse279509_cortex_replication/STUDY_REPORT.md, results/studies/gse279509_cortex_replication/replication_summary.csv,
+                results/studies/gse279509_cortex_replication/NeuNPos, results/studies/gse279509_cortex_replication/Sox10Pos]
+      sensitivity: ['Zhou probe-mask sensitivity and youngest-15% reference sensitivity in NeuNPos/ and Sox10Pos/']
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse59065-cd8:
+    title: GSE59065 sorted CD8+ T cells prespecified replication
+    kind: study
+    question: Do MESA Tier 1-2 ITOA aging decompositions, directional profiles, and functional category contrasts
+      replicate in healthy young vs. old sorted CD8+ T cells?
+    purpose: Prespecified replication on GSE59065 CD8+ T cells (never used in A2, which inspected CD4+ only).
+    datasets: [GSE59065]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'gender + array_pos_grouped HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE59065 series matrix and CD8 processed 450K betas', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E048/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse59065_cd8_replication.yaml], outputs: [results/studies/gse59065_cd8_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse59065_cd8_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse59065_cd8_replication/STUDY_REPORT.md]
+    limitations: ['Two-group extreme-age design (ages 22-34 vs 73-84; ~50 yr span; span-scaled MESA linear benchmarks applied per ADR-0010).']
+    results:
+      status: established
+      primary: [results/studies/gse59065_cd8_replication/STUDY_REPORT.md, results/studies/gse59065_cd8_replication/replication_summary.csv,
+                results/studies/gse59065_cd8_replication/primary, results/studies/gse59065_cd8_replication/tier2]
+      sensitivity: [results/studies/gse59065_cd8_replication/sensitivity_gender_only, results/studies/gse59065_cd8_replication/primary__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse59065-cd4:
+    title: GSE59065 sorted CD4+ T cells exploratory Tier 1-2 extension
+    kind: study
+    question: How do the full declarative Tier 1-2 ITOA metrics behave on GSE59065 CD4+ T cells (previously used in A2)?
+    purpose: Isolated exploratory comparison alongside A2 and companion baseline for paired CD8 vs. CD4 contrasts.
+    datasets: [GSE59065]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'gender + array_id HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE59065 series matrix and CD4 processed 450K betas', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E038/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse59065_cd4_exploratory.yaml], outputs: [results/studies/gse59065_cd4_exploratory]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A2, A12]
+    research_status: Exploratory
+    status_basis: Tagged standing=exploratory per ADR-0004 because GSE59065 CD4 was previously analyzed in A2; all
+      validation_report.json and automated CI/JSON checks pass (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse59065_cd4_exploratory --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse59065_cd4_exploratory/STUDY_REPORT.md]
+    limitations: ['Previously inspected in A2; strictly excluded from prespecified_replication tallies (ADR-0004).',
+                  'Two-group extreme-age design (ages 22-34 vs 73-84).']
+    results:
+      status: established
+      primary: [results/studies/gse59065_cd4_exploratory/STUDY_REPORT.md, results/studies/gse59065_cd4_exploratory/replication_summary.csv,
+                results/studies/gse59065_cd4_exploratory/primary, results/studies/gse59065_cd4_exploratory/tier2]
+      sensitivity: [results/studies/gse59065_cd4_exploratory/sensitivity_slide, results/studies/gse59065_cd4_exploratory/primary__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse98203-neun:
+    title: GSE98203 sorted NeuN+ cortical neurons prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions and functional contrasts replicate in an independent sorted NeuN+ neuronal 450K cohort?
+    purpose: Prespecified second human neuronal replication (450K platform, ages 18-62).
+    datasets: [GSE98203]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'cohort + gender + tissue_ph HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, I4, and S1 modules']
+    input_summary: ['GSE98203 series matrix and processed 450K betas', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E073/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse98203_neun_replication.yaml], outputs: [results/studies/gse98203_neun_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse98203_neun_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse98203_neun_replication/STUDY_REPORT.md]
+    limitations: ['Post-mortem cohort spanning ages 18-62 (no 75+ donors); psychiatric diagnosis covariate adjusted with controls-only sensitivity.',
+                  'E4 blocked per TABLES.md (no array-position covariate available).']
+    results:
+      status: established
+      primary: [results/studies/gse98203_neun_replication/STUDY_REPORT.md, results/studies/gse98203_neun_replication/replication_summary.csv,
+                results/studies/gse98203_neun_replication/primary, results/studies/gse98203_neun_replication/tier2]
+      sensitivity: [results/studies/gse98203_neun_replication/controls_only, results/studies/gse98203_neun_replication/controls_and_suicide,
+                    results/studies/gse98203_neun_replication/primary__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse137593-cd4:
+    title: GSE137593 sorted CD4+ T cells (early arthritis clinic, EPIC) prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions and functional architecture claims replicate in sorted CD4+ T cells on EPIC
+      across a wide adult age range (20-92 y)?
+    purpose: Prespecified EPIC CD4+ T-cell replication and paired donor counterpart to GSE137594 CD19+ B cells.
+    datasets: [GSE137593]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'gender + diagnosis_group HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE137593 series matrix and processed EPIC betas', 'Zhou EPIC hg19 manifest & hg38 mask',
+                    'Roadmap E038/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse137593_cd4_replication.yaml], outputs: [results/studies/gse137593_cd4_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse137593_cd4_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse137593_cd4_replication/STUDY_REPORT.md]
+    limitations: ['Early inflammatory arthritis clinic cohort; primary model adjusts for diagnosis_group with disease-controls-only and RA-only sensitivity.',
+                  'G3_share (n_75+ < 30) and E4 (no array-position metadata) are blocked per TABLES.md.']
+    results:
+      status: established
+      primary: [results/studies/gse137593_cd4_replication/STUDY_REPORT.md, results/studies/gse137593_cd4_replication/replication_summary.csv,
+                results/studies/gse137593_cd4_replication/primary, results/studies/gse137593_cd4_replication/tier2]
+      sensitivity: [results/studies/gse137593_cd4_replication/disease_controls_only, results/studies/gse137593_cd4_replication/ra_only,
+                    results/studies/gse137593_cd4_replication/primary__mask_sensitivity, results/studies/gse137593_cd4_replication/primary__ref_youngest_15pct]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse137594-cd19:
+    title: GSE137594 sorted CD19+ B cells (early arthritis clinic, EPIC) prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions and functional architecture claims replicate in sorted CD19+ B cells on EPIC
+      across ages 20-92 y?
+    purpose: Prespecified EPIC CD19+ B-cell replication and paired donor counterpart to GSE137593 CD4+ T cells.
+    datasets: [GSE137594]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'gender + diagnosis_group HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE137594 series matrix and processed EPIC betas', 'Zhou EPIC hg19 manifest & hg38 mask',
+                    'Roadmap E032/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse137594_cd19_replication.yaml], outputs: [results/studies/gse137594_cd19_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse137594_cd19_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse137594_cd19_replication/STUDY_REPORT.md]
+    limitations: ['Early inflammatory arthritis clinic cohort; primary model adjusts for diagnosis_group with disease-controls-only and RA-only sensitivity.',
+                  'G3_share (n_75+ < 30) and E4 (no array-position metadata) are blocked per TABLES.md.']
+    results:
+      status: established
+      primary: [results/studies/gse137594_cd19_replication/STUDY_REPORT.md, results/studies/gse137594_cd19_replication/replication_summary.csv,
+                results/studies/gse137594_cd19_replication/primary, results/studies/gse137594_cd19_replication/tier2]
+      sensitivity: [results/studies/gse137594_cd19_replication/disease_controls_only, results/studies/gse137594_cd19_replication/ra_only,
+                    results/studies/gse137594_cd19_replication/primary__mask_sensitivity, results/studies/gse137594_cd19_replication/primary__ref_youngest_15pct]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse79237-cd4nv:
+    title: GSE79237 healthy female naive CD4+ T cells prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions and Loyfer lineage-identity contrasts replicate in healthy naive CD4+ T cells
+      without disease confounding?
+    purpose: Prespecified healthy-only naive CD4+ T-cell replication (450K, all female, race-adjusted).
+    datasets: [GSE79237]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'race-adjusted HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE79237 series matrix table (450K betas)', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E038/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse79237_cd4nv_replication.yaml], outputs: [results/studies/gse79237_cd4nv_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse79237_cd4nv_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse79237_cd4nv_replication/STUDY_REPORT.md]
+    limitations: ['All-female cohort (n = 75 total); no array-position metadata in series matrix so E4 is blocked per TABLES.md.']
+    results:
+      status: established
+      primary: [results/studies/gse79237_cd4nv_replication/STUDY_REPORT.md, results/studies/gse79237_cd4nv_replication/replication_summary.csv,
+                results/studies/gse79237_cd4nv_replication/primary, results/studies/gse79237_cd4nv_replication/tier2]
+      sensitivity: [results/studies/gse79237_cd4nv_replication/primary__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse87640-leukocytes:
+    title: GSE87640 sorted leukocyte subsets (CD14, CD4, CD8) prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions, monocyte identity contrasts (C5, I2, I3, I4), and functional crossovers
+      replicate across fresh sorted CD14+ monocytes, CD4+ T cells, and CD8+ T cells?
+    purpose: Prespecified fresh monocyte + T-cell replication on 450K arrays (excluding whole-blood arrays and 7 QC fails).
+    datasets: [GSE87640]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'Sex + simplified_diagnosis HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'within-study paired CD14 vs CD4 contrast', 'I2/I3 monocyte identity |slope| contrast', 'Tier 2 C1-C6, C9, E5, I4, S1']
+    input_summary: ['GSE87640 series matrix and processed 450K betas', 'GPL13534 450K manifest & Zhou mask',
+                    'Roadmap E029/E038/E048/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer monocyte 320, published 42, & blood panels']
+    locations: {code: [config/studies/gse87640_leukocyte_replication.yaml], outputs: [results/studies/gse87640_leukocyte_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I2, I3, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse87640_leukocyte_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse87640_leukocyte_replication/STUDY_REPORT.md]
+    limitations: ['IBD + control cohort aged 18-64 (no 75+ band); primary model adjusts for simplified_diagnosis with controls-only sensitivity.',
+                  'E4 blocked per TABLES.md (no array-position metadata available).']
+    results:
+      status: established
+      primary: [results/studies/gse87640_leukocyte_replication/STUDY_REPORT.md, results/studies/gse87640_leukocyte_replication/replication_summary.csv,
+                results/studies/gse87640_leukocyte_replication/CD14, results/studies/gse87640_leukocyte_replication/CD4,
+                results/studies/gse87640_leukocyte_replication/CD8]
+      sensitivity: ['controls_only and Zhou probe-mask sensitivity inside CD14/, CD4/, CD8/']
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse112179-neun:
+    title: GSE112179 sorted NeuN+ frontal cortex neurons (EPIC) prespecified replication
+    kind: study
+    question: Do ITOA aging decompositions and functional contrasts replicate in a third independent sorted NeuN+ neuronal
+      cohort (EPIC, 82 unique donors)?
+    purpose: Prespecified third human cortical neuron replication with duplicate-donor deduplication and D4 chemistry audit.
+    datasets: [GSE112179]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'Sex + dist.dx + pmi HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, I4, and S1 modules', 'D4 Type II/Type I probe chemistry audit']
+    input_summary: ['GSE112179 series matrix and processed EPIC betas', 'Zhou EPIC hg19 manifest & hg38 mask',
+                    'Roadmap E073/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse112179_neun_replication.yaml], outputs: [results/studies/gse112179_neun_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, E4, E5, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: All model validation_report.json checks PASS, exact decomposition identities verified, and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa study gse112179_neun_replication --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse112179_neun_replication/STUDY_REPORT.md]
+    limitations: ['D4 diagnostic flags severe Type I probe dynamic-range compression (median Type II/I |slope| ratio = 5.775x; ADR-0008).',
+                  'E4 blocked per TABLES.md (no array-position covariate available); psychiatric diagnosis adjusted with controls-only sensitivity.']
+    results:
+      status: established
+      primary: [results/studies/gse112179_neun_replication/STUDY_REPORT.md, results/studies/gse112179_neun_replication/replication_summary.csv,
+                results/studies/gse112179_neun_replication/primary, results/studies/gse112179_neun_replication/tier2]
+      sensitivity: [results/studies/gse112179_neun_replication/controls_only, results/studies/gse112179_neun_replication/primary__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  PAIRED-gse279509-neun-sox10:
+    title: GSE279509 same-donor NeuN+ neurons vs. SOX10+ oligodendrocytes paired contrasts (C3b, I1, C8)
+    kind: study
+    question: Do paired neurons and oligodendrocytes from the same cortical donors differ in Polycomb dispersion excess
+      (C3b), lineage-identity mutual information I(M; C) across age (I1), or total departure (C8)?
+    purpose: Prespecified same-donor cross-lineage brain test of C3b, I1, and C8 with synchronized donor bootstrap.
+    datasets: [GSE279509]
+    entrypoints: [src/itoa/paired_studies.py]
+    methods: ['synchronized paired donor bootstrap (itoa.statistics.paired_claims)', 'held-out reference lineage MI I(M; C)',
+              'paired C3b Polycomb dispersion difference', 'paired C8 total departure contrast']
+    input_summary: ['GSE279509 paired NeuNPos and Sox10Pos EPIC betas (140 shared donors: 27 ref, 113 eval)', 'Roadmap E003 & UCSC CGI']
+    locations: {code: [config/paired/gse279509_neun_vs_sox10.yaml], outputs: [results/paired/gse279509_neun_vs_sox10]}
+    claims: [C3b, C8, I1]
+    depends_on: [A12, REP-gse279509-cortex]
+    research_status: Validated
+    status_basis: Paired donor identity checks, exact decomposition tests, and automated CI/JSON validation checks pass
+      (2026-12-16; ADR-0006, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa paired gse279509_neun_vs_sox10 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/paired/gse279509_neun_vs_sox10/PAIRED_REPORT.md]
+    limitations: ['Marginal methylation MI I(M; C) in bits/CpG is not biological cellular identity loss without independent evidence (Guardrail #9).']
+    results:
+      status: established
+      primary: [results/paired/gse279509_neun_vs_sox10/PAIRED_REPORT.md, results/paired/gse279509_neun_vs_sox10]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  PAIRED-gse137594-gse137593:
+    title: GSE137594 CD19+ B cells vs. GSE137593 CD4+ T cells cross-series paired contrasts (C3b, I1, C8)
+    kind: study
+    question: Across 81 same-patient Newcastle clinic donors, do CD19+ B cells and CD4+ T cells differ in Polycomb
+      dispersion (C3b), lineage-identity MI across age (I1), or total departure (C8)?
+    purpose: Prespecified cross-series same-donor paired lymphoid test of C3b, I1, and C8.
+    datasets: [GSE137594, GSE137593]
+    entrypoints: [src/itoa/paired_studies.py]
+    methods: ['synchronized paired donor bootstrap (itoa.statistics.paired_claims)', 'cross-series donor key verification',
+              'held-out reference lineage MI I(M; C)', 'paired C3b and C8 contrasts']
+    input_summary: ['GSE137594 CD19 and GSE137593 CD4 EPIC betas (81 shared EA<n> patients: 12 ref, 69 eval)', 'Roadmap E003 & UCSC CGI']
+    locations: {code: [config/paired/gse137594_cd19_vs_gse137593_cd4.yaml], outputs: [results/paired/gse137594_cd19_vs_gse137593_cd4]}
+    claims: [C3b, C8, I1]
+    depends_on: [A12, REP-gse137594-cd19, REP-gse137593-cd4]
+    research_status: Validated
+    status_basis: Cross-series donor age/sex verification, exact decomposition tests, and automated CI/JSON validation
+      checks pass (2026-12-16; ADR-0006, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa paired gse137594_cd19_vs_gse137593_cd4 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/paired/gse137594_cd19_vs_gse137593_cd4/PAIRED_REPORT.md]
+    limitations: ['Cell types were assayed in separate GEO series; cross-series batch differences cannot be separated from lineage differences.']
+    results:
+      status: established
+      primary: [results/paired/gse137594_cd19_vs_gse137593_cd4/PAIRED_REPORT.md, results/paired/gse137594_cd19_vs_gse137593_cd4]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  PAIRED-gse87640-cd14-cd4:
+    title: GSE87640 same-donor CD14+ monocytes vs. CD4+ T cells paired contrasts & purity audit (C3b, I1, C8, I5)
+    kind: study
+    question: In fresh same-donor CD14+ monocytes and CD4+ T cells, do Polycomb dispersion (C3b), lineage MI (I1), total
+      departure (C8), and CD4-toward-CD14 directional shift with sort-purity adjustment (I5) replicate MESA?
+    purpose: Prespecified direct paired monocyte-vs-CD4 replication of MESA A4/A5/R claims (C3b, I1, C8, I5).
+    datasets: [GSE87640]
+    entrypoints: [src/itoa/paired_studies.py]
+    methods: ['synchronized paired donor bootstrap (itoa.statistics.paired_claims)', 'held-out reference lineage MI I(M; C)',
+              'paired C3b and C8 contrasts', 'I5 q-matched sign-preserving CpG permutation null + non-circular Loyfer NNLS purity']
+    input_summary: ['GSE87640 paired CD14 and CD4 450K betas (55 shared donors: 8 ref, 47 eval)',
+                    'Loyfer monocyte 320, published 42, and disjoint 2,352-site blood deconvolution panels']
+    locations: {code: [config/paired/gse87640_cd14_vs_cd4.yaml], outputs: [results/paired/gse87640_cd14_vs_cd4]}
+    claims: [C3b, C8, I1, I5]
+    depends_on: [A12, REP-gse87640-leukocytes]
+    research_status: Validated
+    status_basis: Paired donor checks, q-matched permutation null tests, and automated CI/JSON validation checks pass
+      (2026-12-16; ADR-0008, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa paired gse87640_cd14_vs_cd4 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/paired/gse87640_cd14_vs_cd4/PAIRED_REPORT.md]
+    limitations: ['Ages span 18-64 y (n = 55 paired donors, IBD + controls); I5 loyfer_monocyte_320 excess vs q-matched null is null (p = 0.711).']
+    results:
+      status: established
+      primary: [results/paired/gse87640_cd14_vs_cd4/PAIRED_REPORT.md, results/paired/gse87640_cd14_vs_cd4]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  PAIRED-gse59065-cd8-cd4:
+    title: GSE59065 same-donor CD8+ vs. CD4+ T cells exploratory paired contrasts (C3b, I1, C8)
+    kind: study
+    question: How do same-donor CD8+ and CD4+ T cells differ in Polycomb dispersion (C3b), lineage MI (I1), and total
+      departure (C8) across young vs. old healthy donors?
+    purpose: Exploratory paired T-cell contrast (marked exploratory because CD4 was previously inspected in A2).
+    datasets: [GSE59065]
+    entrypoints: [src/itoa/paired_studies.py]
+    methods: ['synchronized paired donor bootstrap (itoa.statistics.paired_claims)', 'held-out reference lineage MI I(M; C)',
+              'paired C3b and C8 contrasts']
+    input_summary: ['GSE59065 paired CD8 and CD4 450K betas (98 shared donors: 12 ref, 86 eval)', 'Roadmap E003 & UCSC CGI']
+    locations: {code: [config/paired/gse59065_cd8_vs_cd4.yaml], outputs: [results/paired/gse59065_cd8_vs_cd4]}
+    claims: [C3b, C8, I1]
+    depends_on: [A2, A12, REP-gse59065-cd8, REP-gse59065-cd4]
+    research_status: Exploratory
+    status_basis: Tagged standing=exploratory per ADR-0004 because GSE59065 CD4 was previously analyzed in A2; automated
+      CI/JSON validation checks pass (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa paired gse59065_cd8_vs_cd4 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/paired/gse59065_cd8_vs_cd4/PAIRED_REPORT.md]
+    limitations: ['Exploratory standing (CD4 previously inspected in A2); extreme young vs. old two-group design.']
+    results:
+      status: established
+      primary: [results/paired/gse59065_cd8_vs_cd4/PAIRED_REPORT.md, results/paired/gse59065_cd8_vs_cd4]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-gse289184-satb2:
+    title: Human cortical SATB2+ neuronal development benchmark (GSE289184, Claim V1)
+    kind: study
+    question: Does normal human cortical neuronal development (8 pcw to 8 yr) produce large, predominantly systematic
+      reference-relative departures that reverse under endpoint reversal (Claim V1)?
+    purpose: Prespecified human neuronal developmental counterexample to Guardrail #8 (strictly isolated from adult aging).
+    datasets: [GSE289184]
+    entrypoints: [src/itoa/developmental.py]
+    methods: ['stage-wise exact D = B + N and KL decomposition (itoa.statistics.developmental_v1)', 'bias-centered bootstrap CIs',
+              'held-out reference-split MSE', 'reference-direction reversal test against MESA adult old-band D = 14.36e-4']
+    input_summary: ['GSE289184 series matrix and processed SATB2+ EPIC betas (n = 44; SATB2- excluded)', 'Zhou EPIC hg19 manifest', 'Roadmap E073']
+    locations: {code: [config/developmental/gse289184_satb2_v1.yaml], outputs: [results/developmental/gse289184_satb2_v1]}
+    claims: [V1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Exact identity residuals <= 4.44e-16, unit tests (tests/test_developmental_v1.py), and automated CI/JSON
+      validation checks pass (2026-12-16; ADR-0007, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa developmental gse289184_satb2_v1 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/developmental/gse289184_satb2_v1/DEVELOPMENTAL_REPORT.md, docs/adr/0007-wave3a-developmental-remodeling-benchmark-v1.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Normal developmental remodeling, NOT molecular deterioration (Guardrail #8); isolated from adult-aging tallies.',
+                  'Small postnatal stage group sizes (Infant n = 4, Child n = 5).']
+    results:
+      status: established
+      primary: [results/developmental/gse289184_satb2_v1/DEVELOPMENTAL_REPORT.md, results/developmental/gse289184_satb2_v1]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-gse288076-cd4nv:
+    title: Human naive CD4+ T-cell development & embedded adult contrast (GSE288076, Claim V1)
+    kind: study
+    question: Does postnatal human naive CD4+ T-cell maturation (preterm neonate to young adult) show systematic,
+      reversible reference-relative departure larger than embedded same-cohort adult aging?
+    purpose: Prespecified human immune developmental counterexample with an embedded same-cohort adult aging contrast (Guardrail #8).
+    datasets: [GSE288076]
+    entrypoints: [src/itoa/developmental.py]
+    methods: ['stage-wise exact D = B + N and KL decomposition (itoa.statistics.developmental_v1)', 'bias-centered bootstrap CIs',
+              'held-out reference-split MSE', 'reference-direction reversal', 'embedded Younger->Older adult contrast']
+    input_summary: ['GSE288076 series matrix and processed CD4Nv EPIC betas (n = 32 across 6 age stages)', 'Zhou EPIC hg19 manifest', 'Roadmap E038']
+    locations: {code: [config/developmental/gse288076_cd4nv_v1.yaml], outputs: [results/developmental/gse288076_cd4nv_v1]}
+    claims: [V1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Exact identity residuals <= 8.88e-16, unit tests (tests/test_developmental_v1.py), and automated CI/JSON
+      validation checks pass; honestly classifies as partial (3.65x MESA total D = 14.36e-4) per ADR-0010.
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa developmental gse288076_cd4nv_v1 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/developmental/gse288076_cd4nv_v1/DEVELOPMENTAL_REPORT.md, docs/adr/0007-wave3a-developmental-remodeling-benchmark-v1.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Normal immune maturation, NOT molecular deterioration (Guardrail #8); isolated from adult-aging tallies.',
+                  'Five donors per non-reference stage; endpoint D is 3.65x MESA total D (below 5x threshold -> partial) while 2.4x embedded adult D.']
+    results:
+      status: established
+      primary: [results/developmental/gse288076_cd4nv_v1/DEVELOPMENTAL_REPORT.md, results/developmental/gse288076_cd4nv_v1]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  SEQ-gse158067-scrrbs:
+    title: GSE158067 single-cell RRBS CD34+ HSPCs joint molecular organization (Claims R1 & R2)
+    kind: study
+    question: Do Polycomb-repressed 5-CpG blocks differ from active promoters in single-cell joint entropy and total
+      correlation (R1/R2) with or without marginal-methylation matching?
+    purpose: Orthogonal single-cell binary-call test of joint-organization claims R1/R2 and DNMT3A R882 perturbation.
+    datasets: [GSE158067]
+    entrypoints: [src/itoa/sequencing_studies.py]
+    methods: ['fixed-N Grassberger (2003), plug-in, and Miller-Madow 5-CpG joint entropy & TC (itoa.statistics.readlevel_joint)',
+              'strict consecutive 5-CpG blocks (<= 250 bp, d = 15)', 'marginal-beta caliper matching (<= 0.03)', 'DNMT3A Mut vs WT contrast']
+    input_summary: ['GSE158067 scRRBS all-CpG methylation archive and cell metadata (563 CD34+ HSPCs)', 'Roadmap E035/E003 ChromHMM (hg19)']
+    locations: {code: [config/sequencing/gse158067_scrrbs_r1.yaml], outputs: [results/sequencing/gse158067_scrrbs_r1]}
+    claims: [R1, R2]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Fixed-N Grassberger synthetic tests (tests/test_wave4_sequencing.py), strict consecutive-block assembly,
+      and automated CI/JSON validation checks pass (2026-12-16; ADR-0009, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa sequencing gse158067_scrrbs_r1 --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/sequencing/gse158067_scrrbs_r1/SEQUENCING_REPORT.md, docs/adr/0009-wave4-sequencing-r1-r3-and-longitudinal.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Single-cell diploid RRBS binary calls differ from bulk single-read WGBS haplotypes.',
+                  'Strict consecutive 5-CpG filtering at d = 15 leaves 879 blocks (9 matched pairs), making matched R1 uninformative; R3 is blocked (no aged single-molecule haplotypes).']
+    results:
+      status: established
+      primary: [results/sequencing/gse158067_scrrbs_r1/SEQUENCING_REPORT.md, results/sequencing/gse158067_scrrbs_r1]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  SEQ-gse222340-sperm:
+    title: GSE222340 within-person longitudinal human sperm WGBS (Guardrail #6)
+    kind: study
+    question: How does true within-person 10-18 yr longitudinal WGBS drift compare with cross-sectional age slopes on the
+      same 781,683 CpGs after exact binomial read-noise subtraction?
+    purpose: Direct longitudinal test of Guardrail #6 isolating shared within-person drift B_c_long beneath 10x WGBS binomial variance.
+    datasets: [GSE222340]
+    entrypoints: [src/itoa/sequencing_studies.py]
+    methods: ['exact binomial read-variance subtraction & U-statistic donor bootstrap (itoa.statistics.sequencing_claims)',
+              'paired equal-depth within-donor entropy', 'midpoint-q longitudinal vs cross-sectional direction profile']
+    input_summary: ['GSE222340 series matrix and 20 longitudinal sperm WGBS .meth.gz libraries (T2T-CHM13v2.0; 10 men x 2 timepoints)']
+    locations: {code: [config/sequencing/gse222340_sperm_longitudinal.yaml], outputs: [results/sequencing/gse222340_sperm_longitudinal]}
+    claims: [G2, D1, E4]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Exact identity residual 1.73e-18, synthetic unit tests (tests/test_wave4_sequencing.py), and automated
+      CI/JSON validation checks pass (2026-12-16; ADR-0009, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa sequencing gse222340_sperm_longitudinal --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/sequencing/gse222340_sperm_longitudinal/SEQUENCING_REPORT.md, docs/adr/0009-wave4-sequencing-r1-r3-and-longitudinal.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['10x WGBS read variance (138.2e-4) dominates total raw within-person D (137.5e-4), so N_c_long <= 0 and share is undefined while B_c_long (+0.76e-4) is cleanly isolated.',
+                  'Per-CpG summary counts only (no single-read haplotypes; R1/R3 blocked); T2T-CHM13v2.0 build without cross-build hg19 ChromHMM liftover.']
+    results:
+      status: established
+      primary: [results/sequencing/gse222340_sperm_longitudinal/SEQUENCING_REPORT.md, results/sequencing/gse222340_sperm_longitudinal]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  SEQ-gse104405-hsc:
+    title: GSE104405 FACS-sorted human HSC ERRBS count-preserving ITOA
+    kind: study
+    question: Do Polycomb compartment excess (C3_compartment) and low-q Polycomb hypermethylation (C4) hold in deep
+      bisulfite sequencing (2.08M CpGs) without Illumina probe chemistry?
+    purpose: Orthogonal count-preserving sequencing check of ITOA decompositions on FACS-sorted Young vs. Aged human HSCs.
+    datasets: [GSE104405]
+    entrypoints: [src/itoa/sequencing_studies.py]
+    methods: ['count-preserving binomial-unbiased ITOA (itoa.statistics.sequencing_claims, count_framework)',
+              'equal-depth entropy & size-matched information (min group n)', '4-bin midpoint-q stratified C4 matching']
+    input_summary: ['GSE104405 series matrix and 12 HSC ERRBS methylKit archives (7 Young, 5 Aged; 2,079,257 common CpGs)',
+                    'Roadmap E035/E003 ChromHMM & UCSC hg19 CGI']
+    locations: {code: [config/sequencing/gse104405_hsc_errbs.yaml], outputs: [results/sequencing/gse104405_hsc_errbs]}
+    claims: [C3, C4, E4]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Synthetic count-framework unit tests (tests/test_wave4_sequencing.py) and automated CI/JSON validation
+      checks pass (2026-12-16; ADR-0009, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa sequencing gse104405_hsc_errbs --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/sequencing/gse104405_hsc_errbs/SEQUENCING_REPORT.md, docs/adr/0009-wave4-sequencing-r1-r3-and-longitudinal.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Small cohort (7 Young vs 5 Aged donors); per-CpG summary counts only (R1/R3 blocked).']
+    results:
+      status: established
+      primary: [results/sequencing/gse104405_hsc_errbs/SEQUENCING_REPORT.md, results/sequencing/gse104405_hsc_errbs]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  SEQ-gse110728-neun:
+    title: GSE110728 NeuN+ prefrontal cortex padlock sequencing, replicate audit & CG-CA coupling
+    kind: study
+    question: How do count-preserving CG ITOA slopes, replicate technical variance, autosomal mCA aging, and 100-bp
+      CG-CA coupling behave across 106 unique NeuN+ cortical donors aged 54-105 y?
+    purpose: Large-n targeted neuronal sequencing validation with empirical replicate variance audit and non-CG (CA) coupling.
+    datasets: [GSE110728]
+    entrypoints: [src/itoa/sequencing_studies.py]
+    methods: ['count-preserving continuous ITOA with leverage-guarded HC3 OLS (itoa.statistics.sequencing_claims)',
+              'stratified replicate technical variance audit (30 pairs across sequencing/sample/technical strata)',
+              '4-bin q_ref-stratified C4', 'autosomal mCA slope & 100-bp CG-CA coupling (itoa.statistics.coupling)']
+    input_summary: ['GSE110728 series matrix and 129 Bismark CX_report files (106 unique bio donors, 30 replicate pairs; 96,249 common autosomal CGs)',
+                    'Roadmap E073/E003 ChromHMM & UCSC hg19 CGI']
+    locations: {code: [config/sequencing/gse110728_neun_padlock.yaml], outputs: [results/sequencing/gse110728_neun_padlock]}
+    claims: [C3, C4, E4]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Empirical autosomal CHH polarity check (max 0.0349), synthetic unit tests (tests/test_wave4_sequencing.py),
+      and automated CI/JSON validation checks pass (2026-12-16; ADR-0009, ADR-0010).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa sequencing gse110728_neun_padlock --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/sequencing/gse110728_neun_padlock/SEQUENCING_REPORT.md, docs/adr/0009-wave4-sequencing-r1-r3-and-longitudinal.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Targeted padlock capture across ages 54-105 (no young <35 reference); technical/sample replicates show 16-17x binomial MSD overdispersion (sequencing replicates 0.83x).',
+                  'Per-cytosine summary counts only (R1/R3 blocked).']
+    results:
+      status: established
+      primary: [results/sequencing/gse110728_neun_padlock/SEQUENCING_REPORT.md, results/sequencing/gse110728_neun_padlock]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse56046-cd14-benchmark:
+    title: GSE56046 MESA purified CD14+ monocytes standardized Layer 1 benchmark (discovery anchor)
+    kind: study
+    question: What do the standardized Layer 1 ITOA Tier 1 and Tier 2 decompositions, direction profiles, functional
+      category contrasts, and sensitivity analyses look like on the MESA CD14+ monocyte discovery cohort (n = 1,200 aged 45-83)?
+    purpose: Standardized Layer 1 dataset benchmark and figures on GSE56046 (tagged exploratory discovery anchor; preserves locked historical A1/A2/FW/R runs).
+    datasets: [GSE56046]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', '50/50 age_band_split 45-54 y reference',
+              'racegendersite_grouped + well + purity HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE56046 series matrix and MESA beta cache (n = 1,200 donors aged 45-83; 470,870 autosomal 450K probes)',
+                    'GPL13534 450K manifest & Zhou mask', 'Roadmap E029/E003 ChromHMM', 'UCSC hg19 CGI',
+                    'Biolearn clocks', 'Loyfer 320-CpG monocyte identity panel']
+    locations: {code: [config/studies/gse56046_cd14_benchmark.yaml], outputs: [results/studies/gse56046_cd14_benchmark]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E4, E5, I2, I3, I4, S1]
+    depends_on: [A12]
+    research_status: Exploratory
+    status_basis: Discovery anchor cohort tagged standing=exploratory so it is never tallied as an independent replication;
+      all model validation checks and Layer 1 figures verified (2026-12-16).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse56046_cd14_benchmark` and `itoa study-figures gse56046_cd14_benchmark` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse56046_cd14_benchmark/STUDY_REPORT.md]
+    limitations: ['Discovery cohort from which Part I MESA estimands were derived; excluded from independent replication tallies.',
+                  'Rare racegendersite strata 9 (n=1) and 12 (n=2) merged into rare_stratum to avoid HC3 unit-leverage singularity.']
+    results:
+      status: established
+      primary: [results/studies/gse56046_cd14_benchmark/STUDY_REPORT.md, results/studies/gse56046_cd14_benchmark/replication_summary.csv,
+                results/studies/gse56046_cd14_benchmark/primary, results/studies/gse56046_cd14_benchmark/tier2]
+      sensitivity: [results/studies/gse56046_cd14_benchmark/demographics_and_well_only,
+                    results/studies/gse56046_cd14_benchmark/primary__mask_sensitivity,
+                    results/studies/gse56046_cd14_benchmark/primary__ref_age_45_49_ref]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse41826-cortex:
+    title: GSE41826 frontal cortex Neuron and Glia nuclei pre-specified Layer 1 replication (adult >=18 y)
+    kind: study
+    question: Do ITOA aging decompositions and functional architecture contrasts replicate in FANS-sorted frontal cortex
+      neuronal (-N) and non-neuronal/glial (-G) nuclei from 44 adult paired donors (ages 18-79 y)?
+    purpose: Prespecified non-blood frontal cortex neuronal and glial replication (450K; adolescent <18 y excluded per Guardrail 8).
+    datasets: [GSE41826]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'diagnosis + Sex + pmi HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'paired Neuron vs Glia contrast', 'Tier 2 functional category, direction, C4, C6, and S1 modules']
+    input_summary: ['GSE41826 series matrix table (466,676 autosomal 450K probes; 44 adult >=18 y paired Neuron & Glia donors; bulk/Mix excluded)',
+                    'GPL13534 450K manifest & Zhou mask', 'Roadmap E073/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse41826_cortex_replication.yaml], outputs: [results/studies/gse41826_cortex_replication]}
+    claims: [G1, G2, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Full audit PASS/WARN (tissue proxy only), all model validation checks PASS, and 8 Layer 1 figures generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse41826_cortex_replication` and `itoa study-figures gse41826_cortex_replication` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse41826_cortex_replication/STUDY_REPORT.md]
+    limitations: ['Post-mortem frontal cortex depression case-control cohort (22 Control, 22 Depression adults >=18 y); controls_only sensitivity included.',
+                  'Only 2 donors exceed age 55 (ages 78, 79), so adult_band spans 23-36 vs 46-79 y; Roadmap E073 is a bulk-cortex tissue proxy.']
+    results:
+      status: established
+      primary: [results/studies/gse41826_cortex_replication/STUDY_REPORT.md, results/studies/gse41826_cortex_replication/replication_summary.csv,
+                results/studies/gse41826_cortex_replication/Neuron, results/studies/gse41826_cortex_replication/Glia]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  PAIRED-gse41826-neuron-glia:
+    title: GSE41826 same-donor frontal cortex Neuron vs. Glia nuclei paired contrasts (C3b, I1, C8; adult >=18 y)
+    kind: study
+    question: Within the exact same 44 adult frontal cortex donors, do FANS-sorted neuronal and glial nuclei differ in
+      Polycomb dispersion excess (C3b), total departure (C8), or lineage-identity mutual information I(M; C) across age (I1)?
+    purpose: Independent 450K paired brain cross-lineage replication alongside GSE279509 NeuN+ vs SOX10+.
+    datasets: [GSE41826]
+    entrypoints: [src/itoa/paired_studies.py]
+    methods: ['synchronized paired donor bootstrap (itoa.statistics.paired_claims)', 'held-out reference lineage MI I(M; C)',
+              'paired C3b and C8 contrasts']
+    input_summary: ['GSE41826 paired adult (>=18 y) Neuron & Glia 450K betas (44 shared donors: 8 ref 18-21 y, 36 eval 23-79 y; 466,676 shared probes)',
+                    'Roadmap E003 & UCSC CGI', 'Biolearn clocks']
+    locations: {code: [config/paired/gse41826_neuron_vs_glia.yaml], outputs: [results/paired/gse41826_neuron_vs_glia]}
+    claims: [C3b, C8, I1]
+    depends_on: [A12, REP-gse41826-cortex]
+    research_status: Validated
+    status_basis: Paired donor checks, exact consistency assertions, and Layer 1 figure verified (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa paired run gse41826_neuron_vs_glia` and `itoa study-figures gse41826_neuron_vs_glia` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/paired/gse41826_neuron_vs_glia/PAIRED_REPORT.md]
+    limitations: ['Glia (-G) is a NeuN- non-neuronal nuclear fraction (oligodendrocytes + astrocytes + microglia).']
+    results:
+      status: established
+      primary: [results/paired/gse41826_neuron_vs_glia/PAIRED_REPORT.md, results/paired/gse41826_neuron_vs_glia]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse66351-cortex:
+    title: GSE66351 occipital cortex Neuron and Glia nuclei late-life Layer 1 replication
+    kind: study
+    question: How do ITOA aging decompositions and functional architecture contrasts behave in FANS-sorted occipital cortex
+      neuronal and glial nuclei across late-life post-mortem donors (ages 18-94, predominantly 63-94 y)?
+    purpose: Prespecified independent occipital cortex neuronal and glial cohort (450K, 31 paired CTRL/AD donors).
+    datasets: [GSE66351]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'diagnosis + Sex HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'paired Neuron vs Glia contrast', 'Tier 2 functional category, direction, C4, C6, and S1 modules']
+    input_summary: ['GSE66351 series matrix table (468,204 autosomal 450K probes; 31 paired Neuron & Glia donors; 128 bulk excluded)',
+                    'GPL13534 450K manifest & Zhou mask', 'Roadmap E073/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse66351_cortex_replication.yaml], outputs: [results/studies/gse66351_cortex_replication]}
+    claims: [G1, G2, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Full audit PASS/WARN (tissue proxy only), all model validation checks PASS, and 8 Layer 1 figures generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse66351_cortex_replication` and `itoa study-figures gse66351_cortex_replication` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse66351_cortex_replication/STUDY_REPORT.md]
+    limitations: ['Predominantly elderly cohort (only 2 donors aged 18-19 y; 29 donors aged 63-94 y), so the 8-donor reference (<74 y, median 66.5 y) is a late-life anchor.',
+                  'Small evaluation size (n = 23 aged 75-94 y; 16 CTRL, 15 AD); Roadmap E073 DLPFC is a tissue proxy for occipital cortex.']
+    results:
+      status: established
+      primary: [results/studies/gse66351_cortex_replication/STUDY_REPORT.md, results/studies/gse66351_cortex_replication/replication_summary.csv,
+                results/studies/gse66351_cortex_replication/Neuron, results/studies/gse66351_cortex_replication/Glia]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  PAIRED-gse66351-neuron-glia:
+    title: GSE66351 same-donor occipital cortex Neuron vs. Glia nuclei paired contrasts (C3b, I1, C8; late-life)
+    kind: study
+    question: Within the same 31 occipital cortex donors (ages 18-94 y), do sorted Neuron and Glia fractions differ in
+      Polycomb dispersion (C3b), total departure (C8), or lineage-identity mutual information I(M; C) across late life (I1)?
+    purpose: Independent late-life occipital cortex paired Neuron-vs-Glia contrast (450K).
+    datasets: [GSE66351]
+    entrypoints: [src/itoa/paired_studies.py]
+    methods: ['synchronized paired donor bootstrap (itoa.statistics.paired_claims)', 'held-out reference lineage MI I(M; C)',
+              'paired C3b and C8 contrasts']
+    input_summary: ['GSE66351 paired Neuron & Glia 450K betas (31 shared donors: 8 ref <74 y, 23 eval 75-94 y; 468,204 shared probes)',
+                    'Roadmap E003 & UCSC CGI', 'Biolearn clocks']
+    locations: {code: [config/paired/gse66351_neuron_vs_glia.yaml], outputs: [results/paired/gse66351_neuron_vs_glia]}
+    claims: [C3b, C8, I1]
+    depends_on: [A12, REP-gse66351-cortex]
+    research_status: Validated
+    status_basis: Paired donor checks, exact consistency assertions, and Layer 1 figure verified (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa paired run gse66351_neuron_vs_glia` and `itoa study-figures gse66351_neuron_vs_glia` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/paired/gse66351_neuron_vs_glia/PAIRED_REPORT.md]
+    limitations: ['Late-life reference anchor (median 66.5 y) and small evaluation set (n = 23 aged 75-94 y).']
+    results:
+      status: established
+      primary: [results/paired/gse66351_neuron_vs_glia/PAIRED_REPORT.md, results/paired/gse66351_neuron_vs_glia]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse234520-cortex-exploratory:
+    title: GSE234520 prefrontal cortex NeuN+, SOX10+, and IRF8+ microglia exploratory Layer 1 study
+    kind: study
+    question: How do ITOA aging decompositions and functional architecture contrasts behave in FANS-sorted adult
+      prefrontal cortex NeuN+, SOX10+, and IRF8+ microglial nuclei (EPIC), explicitly flagging array overlap with GSE279509?
+    purpose: Exploratory Layer 1 cortical analysis adding FANS-sorted IRF8+ microglia (n = 16) while isolating Sentrix-overlapping arrays from independent tallies.
+    datasets: [GSE234520]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'Sex-adjusted HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'float64 technical replicate aggregation (EX35)', 'Tier 2 functional category, direction, C4, C6, and S1 modules']
+    input_summary: ['GSE234520 series matrix and normMeth.csv.gz (843,379 autosomal EPIC probes; NeuN+ n=27, SOX10+ n=24, IRF8+ n=16)',
+                    'Zhou EPIC hg19 manifest & hg38 mask', 'Roadmap E073/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse234520_cortex_exploratory.yaml], outputs: [results/studies/gse234520_cortex_exploratory]}
+    claims: [G1, G2, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, S1]
+    depends_on: [A12]
+    research_status: Exploratory
+    status_basis: Exact Sentrix audit confirmed 51/112 GEO arrays overlap GSE279509 (14/28 NeuN+, 13/24 Sox10+, 11/17 IRF8+);
+      strictly tagged exploratory (never independent replication); 12 Layer 1 figures verified (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse234520_cortex_exploratory` and `itoa study-figures gse234520_cortex_exploratory` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse234520_cortex_exploratory/STUDY_REPORT.md]
+    limitations: ['Shares 51/112 GEO Sentrix arrays with GSE279509 (same Exeter lab) and cannot be counted independently.',
+                  'Small cohort sizes (ref=5 per population; eval n=22 NeuN+, n=19 SOX10+, n=11 IRF8+); 1 missing-age IRF8+ sample (EX11) dropped explicitly.']
+    results:
+      status: established
+      primary: [results/studies/gse234520_cortex_exploratory/STUDY_REPORT.md, results/studies/gse234520_cortex_exploratory/replication_summary.csv,
+                results/studies/gse234520_cortex_exploratory/NeuNPos, results/studies/gse234520_cortex_exploratory/Sox10Pos,
+                results/studies/gse234520_cortex_exploratory/IRF8Pos]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse222595-adipocyte:
+    title: GSE222595 isolated subcutaneous and visceral adipocytes pre-specified Layer 1 replication (450K + EPIC)
+    kind: study
+    question: Do ITOA aging decompositions and clock-vs-Polycomb functional architecture claims replicate in isolated
+      mature human subcutaneous and visceral adipocytes across discovery (450K) and replication (EPIC) cohorts?
+    purpose: Prespecified brand-new non-blood somatic lineage replication across 2 adipose depots x 2 Infinium platforms (ages 20-70 y).
+    datasets: [GSE222595]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative multi-platform Study Config (itoa study)', 'obesity_group + Sex HC3 regression',
+              'bias-centered donor bootstrap (B = 500)', 'Tier 2 functional category, direction, C4, C6, and S1 modules']
+    input_summary: ['GSE222595 dual series matrices (GPL13534 + GPL21145) & combined beta matrix (SubQ_450K n=48, Visc_450K n=47 after excluding corrupted HA74, SubQ_EPIC n=48, Visc_EPIC n=48)',
+                    '450K & EPIC hg19 manifests + Zhou masks', 'Roadmap E055/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse222595_adipocyte_replication.yaml], outputs: [results/studies/gse222595_adipocyte_replication]}
+    claims: [G1, G2, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Full audit and all model validation checks PASS after explicit exclusion of corrupted Visc_450K sample HA74 (86.4% missing probes),
+      all 4 arms completed cleanly, and 16 Layer 1 figures generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse222595_adipocyte_replication` and `itoa study-figures gse222595_adipocyte_replication` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse222595_adipocyte_replication/STUDY_REPORT.md]
+    limitations: ['Obesity case-control design (24 control, 24 obese per arm); primary adjusts for obesity_group + Sex with controls_only sensitivity.',
+                  'Roadmap E055 mesenchymal fibroblast used as compartment proxy (adipose E063 not local); C3/C4 Polycomb/bivalent use universal H1-hESC E003.']
+    results:
+      status: established
+      primary: [results/studies/gse222595_adipocyte_replication/STUDY_REPORT.md, results/studies/gse222595_adipocyte_replication/replication_summary.csv,
+                results/studies/gse222595_adipocyte_replication/SubQ_450K, results/studies/gse222595_adipocyte_replication/Visc_450K,
+                results/studies/gse222595_adipocyte_replication/SubQ_EPIC, results/studies/gse222595_adipocyte_replication/Visc_EPIC]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse52112-msc:
+    title: GSE52112 cultured human mesenchymal stem cells (MSCs) adult (>=18 y) Layer 1 study
+    kind: study
+    question: How do ITOA aging decompositions and functional architecture contrasts behave in cultured primary human
+      mesenchymal stem cells from healthy adults aged 18-92 y (8 young 18-29 y ref vs 12 older 61-92 y)?
+    purpose: Prespecified healthy-donor mesenchymal stem cell Layer 1 study (450K; pediatric <18 y excluded; explicit cultured-primary guardrail).
+    datasets: [GSE52112]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'gender-adjusted HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C6, and S1 modules']
+    input_summary: ['GSE52112 series matrix table (470,870 autosomal 450K probes; 20 adult >=18 y healthy MSC donors; 14 pediatric 2-14 y excluded from adult aging)',
+                    'GPL13534 450K manifest & Zhou mask', 'Roadmap E055/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks']
+    locations: {code: [config/studies/gse52112_msc_replication.yaml], outputs: [results/studies/gse52112_msc_replication]}
+    claims: [G1, G2, G4, C1, C2, C3, C4, C6, C9, D1, D2, D4, E1, E3, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Full audit PASS/WARN (tissue proxy only), all model validation checks PASS, and 4 Layer 1 figures generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse52112_msc_replication` and `itoa study-figures gse52112_msc_replication` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse52112_msc_replication/STUDY_REPORT.md]
+    limitations: ['Cultured primary cells (in vitro expansion/passaging shifts methylation independently of in vivo aging and must be interpreted separately from uncultured ex vivo cohorts).',
+                  'Small adult evaluation sample (n = 12 aged 61-92 y against n = 8 young reference 18-29 y), yielding wide confidence intervals.']
+    results:
+      status: established
+      primary: [results/studies/gse52112_msc_replication/STUDY_REPORT.md, results/studies/gse52112_msc_replication/replication_summary.csv,
+                results/studies/gse52112_msc_replication/primary, results/studies/gse52112_msc_replication/tier2]
+      sensitivity: [results/studies/gse52112_msc_replication/primary__mask_sensitivity]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse252045-cd8:
+    title: GSE252045 FACS-sorted healthy adult CD8+ central memory and naive T cells Layer 1 study
+    kind: study
+    question: How do ITOA aging decompositions, functional architecture contrasts, and Loyfer CD8_T lineage-identity
+      metrics behave in FACS-sorted healthy adult CD8_CM (n=16) and CD8_Naive (n=15) T cells (EPIC, ages 29-77 y)?
+    purpose: Prespecified healthy-adult sorted CD8+ T-cell subset Layer 1 study (EPIC; bulk PBMC and n<=9 subsets excluded).
+    datasets: [GSE252045]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['declarative Study Config (itoa study)', 'sex-adjusted HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'paired CD8_CM vs CD8_Naive contrast', 'Tier 2 functional category, direction, C4, C5, I4, and S1 modules']
+    input_summary: ['GSE252045 Tomusiak2023 metadata & normalized EPIC betas (843,379 autosomal probes; CD8_CM n=16, CD8_Naive n=15)',
+                    'Zhou EPIC hg19 manifest & hg38 mask', 'Roadmap E034/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer blood lineage panel']
+    locations: {code: [config/studies/gse252045_cd8_replication.yaml], outputs: [results/studies/gse252045_cd8_replication]}
+    claims: [G1, G2, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Full audit PASS/WARN (small-n & subtype proxy), all model validation checks PASS, and 8 Layer 1 figures generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse252045_cd8_replication` and `itoa study-figures gse252045_cd8_replication` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse252045_cd8_replication/STUDY_REPORT.md]
+    limitations: ['Small healthy adult sample (ref=6 aged 29-35 y; eval n=10 CD8_CM, n=9 CD8_Naive aged 47-77 y), so statistical power is low.',
+                  'Age-chip-batch confounding: samples span 13 EPIC Sentrix slides with 10/13 (CD8_CM) and 11/13 (CD8_Naive) singleton slides (unadjustable by slide fixed effects); 2022 slide serial numbers correlate with age (Spearman rho=+0.828, p=0.0058), 2021 slides segregate young (29, 34 y) from old (70, 73, 77 y) donors, and adult_band 47-60 y is 4/5 from 2022 vs 66-77 y 3/5 (CD8_CM) and 2/4 (CD8_Naive) from 2021.']
+    results:
+      status: established
+      primary: [results/studies/gse252045_cd8_replication/STUDY_REPORT.md, results/studies/gse252045_cd8_replication/replication_summary.csv,
+                results/studies/gse252045_cd8_replication/CD8_CM, results/studies/gse252045_cd8_replication/CD8_Naive]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  REP-gse201752-cd14:
+    title: GSE201752 FACS-sorted CD14+CD15- monocytes late-life Layer 1 replication (55-92 y, EPIC IDATs)
+    kind: study
+    question: In the only open purified CD14+ monocyte cohort covering MESA's late-life window (ages 55-92 y), do ITOA
+      aging decompositions and functional architecture contrasts replicate directly from raw EPIC IDATs?
+    purpose: Prespecified late-life CD14+ monocyte replication processed end-to-end from raw EPIC IDATs via itoa.io.idat + itoa.preprocessing.epic.
+    datasets: [GSE201752]
+    entrypoints: [src/itoa/studies.py]
+    methods: ['pure-Python idat_tar ingestion (beta = M/(M+U+100), minfi detectionP <= 0.01 & beads >= 3, getSex sex inference)',
+              'classification + inferred_sex + sorter day HC3 regression', 'bias-centered donor bootstrap (B = 500)',
+              'Tier 2 functional category, direction, C4, C5, C6, I2/I3, I4, and S1 modules']
+    input_summary: ['GSE201752 series matrix and GSE201752_RAW.tar (101 QC-passing CD14+ donors after excluding 12 failed IDATs with >5% detP failure; 704,393 complete-case autosomal EPIC probes)',
+                    'Zhou EPIC hg19 manifest & hg38 mask', 'Roadmap E029/E003 ChromHMM', 'UCSC hg19 CGI', 'Biolearn clocks', 'Loyfer 320-CpG monocyte identity panel']
+    locations: {code: [config/studies/gse201752_cd14_replication.yaml], outputs: [results/studies/gse201752_cd14_replication]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C4, C5, C6, C9, D1, D2, D4, E1, E3, E5, I2, I3, I4, S1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Full IDAT QC audit verified (12 failed arrays with 5.8-44.1% detP failure explicitly excluded; Spanish H/M vs English M/F Sex coding resolved via getSex),
+      all model validation checks PASS, and 4 Layer 1 figures generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa study run gse201752_cd14_replication` and `itoa study-figures gse201752_cd14_replication` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/studies/gse201752_cd14_replication/STUDY_REPORT.md]
+    limitations: ['Raw unnormalized IDAT beta = M/(M+U+100) without background/dye normalization increases between-array technical spread on genome-wide slopes.',
+                  'Late-life giant cell arteritis + healthy donor cohort (ages 55-92 y; ref <68 y n=15, eval 68-92 y n=86; hd_controls_only n=22 sensitivity included).']
+    results:
+      status: established
+      primary: [results/studies/gse201752_cd14_replication/STUDY_REPORT.md, results/studies/gse201752_cd14_replication/replication_summary.csv,
+                results/studies/gse201752_cd14_replication/primary, results/studies/gse201752_cd14_replication/tier2]
+      sensitivity: [results/studies/gse201752_cd14_replication/hd_controls_only,
+                    results/studies/gse201752_cd14_replication/primary__mask_sensitivity,
+                    results/studies/gse201752_cd14_replication/primary__ref_youngest_15pct]
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-gse159526-stromal:
+    title: Human FACS-sorted placental stromal cell maturation (GSE159526, Claim V1)
+    kind: study
+    question: Does First-to-Third trimester maturation of FACS-sorted human placental stromal cells produce large,
+      systematically dominated, reference-reversible departures (Claim V1)?
+    purpose: Prespecified developmental remodeling benchmark in FACS-sorted placental stromal cells (strictly isolated from adult aging per Guardrail 8).
+    datasets: [GSE159526]
+    entrypoints: [src/itoa/developmental.py]
+    methods: ['stage-wise exact D = B + N and KL decomposition (itoa.statistics.developmental_v1)', 'bias-centered bootstrap CIs',
+              'held-out reference-split MSE', 'reference-direction reversal test']
+    input_summary: ['GSE159526 series matrix table (734,520 autosomal EPIC probes; Stromal cs: 9 First vs 19 Third trimester placentas)', 'Zhou EPIC hg19 manifest', 'Roadmap E055 proxy']
+    locations: {code: [config/developmental/gse159526_stromal_v1.yaml], outputs: [results/developmental/gse159526_stromal_v1]}
+    claims: [V1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Exact identity checks pass and V1 replicated (D = 0.01461 = 10.2x MESA adult, systematic share Bc = 81.8%, KL = 82.6%); Layer 1 figure generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa developmental run gse159526_stromal_v1` and `itoa study-figures gse159526_stromal_v1` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/developmental/gse159526_stromal_v1/DEVELOPMENTAL_REPORT.md]
+    limitations: ['Normal gestational maturation, NOT deterioration (Guardrail #8); isolated from adult-aging tallies.',
+                  'Two-stage contrast (First vs Third trimester; no second-trimester intermediate stage).']
+    results:
+      status: established
+      primary: [results/developmental/gse159526_stromal_v1/DEVELOPMENTAL_REPORT.md, results/developmental/gse159526_stromal_v1]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-gse159526-endothelial:
+    title: Human FACS-sorted placental endothelial cell maturation (GSE159526, Claim V1)
+    kind: study
+    question: Does First-to-Third trimester maturation of FACS-sorted human placental endothelial cells produce large,
+      systematically dominated, reference-reversible departures (Claim V1)?
+    purpose: Prespecified developmental remodeling benchmark in FACS-sorted placental endothelial cells (strictly isolated from adult aging per Guardrail 8).
+    datasets: [GSE159526]
+    entrypoints: [src/itoa/developmental.py]
+    methods: ['stage-wise exact D = B + N and KL decomposition (itoa.statistics.developmental_v1)', 'bias-centered bootstrap CIs',
+              'held-out reference-split MSE', 'reference-direction reversal test']
+    input_summary: ['GSE159526 series matrix table (734,520 autosomal EPIC probes; Endothelial cs: 8 First vs 19 Third trimester placentas)', 'Zhou EPIC hg19 manifest', 'Roadmap E055 proxy']
+    locations: {code: [config/developmental/gse159526_endothelial_v1.yaml], outputs: [results/developmental/gse159526_endothelial_v1]}
+    claims: [V1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Exact identity checks pass and V1 replicated (D = 0.01430 = 10.0x MESA adult, systematic share Bc = 81.0%, KL = 80.6%); Layer 1 figure generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa developmental run gse159526_endothelial_v1` and `itoa study-figures gse159526_endothelial_v1` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/developmental/gse159526_endothelial_v1/DEVELOPMENTAL_REPORT.md]
+    limitations: ['Normal gestational maturation, NOT deterioration (Guardrail #8); isolated from adult-aging tallies.',
+                  'Two-stage contrast (First vs Third trimester; no second-trimester intermediate stage).']
+    results:
+      status: established
+      primary: [results/developmental/gse159526_endothelial_v1/DEVELOPMENTAL_REPORT.md, results/developmental/gse159526_endothelial_v1]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  DEV-gse159526-trophoblast:
+    title: Human FACS-sorted placental trophoblast maturation (GSE159526, Claim V1)
+    kind: study
+    question: Does First-to-Third trimester maturation of FACS-sorted human placental trophoblasts produce large,
+      systematically dominated, reference-reversible departures (Claim V1)?
+    purpose: Prespecified developmental remodeling benchmark in FACS-sorted placental trophoblasts (strictly isolated from adult aging per Guardrail 8).
+    datasets: [GSE159526]
+    entrypoints: [src/itoa/developmental.py]
+    methods: ['stage-wise exact D = B + N and KL decomposition (itoa.statistics.developmental_v1)', 'bias-centered bootstrap CIs',
+              'held-out reference-split MSE', 'reference-direction reversal test']
+    input_summary: ['GSE159526 series matrix table (734,520 autosomal EPIC probes; Trophoblasts cs: 5 First vs 19 Third trimester placentas)', 'Zhou EPIC hg19 manifest', 'Roadmap E003 proxy']
+    locations: {code: [config/developmental/gse159526_trophoblast_v1.yaml], outputs: [results/developmental/gse159526_trophoblast_v1]}
+    claims: [V1]
+    depends_on: [A12]
+    research_status: Validated
+    status_basis: Exact identity checks pass and V1 replicated (D = 0.02356 = 16.4x MESA adult, systematic share Bc = 72.1%, KL = 73.9%); Layer 1 figure generated (2026-12-16).
+    data_availability: public
+    reproducibility: {level: reproduced, evidence: 'Executed via `itoa developmental run gse159526_trophoblast_v1` and `itoa study-figures gse159526_trophoblast_v1` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, declarative config, and aggregate reports shared.'}
+    documentation: [results/developmental/gse159526_trophoblast_v1/DEVELOPMENTAL_REPORT.md]
+    limitations: ['Normal gestational maturation, NOT deterioration (Guardrail #8); isolated from adult-aging tallies.',
+                  'Two-stage contrast (First vs Third trimester) with n = 5 First-trimester placentas.']
+    results:
+      status: established
+      primary: [results/developmental/gse159526_trophoblast_v1/DEVELOPMENTAL_REPORT.md, results/developmental/gse159526_trophoblast_v1]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  XC-concordance:
+    title: Cross-cohort reference-free matched-slope concordance vs. MESA women aged 55-80 (Claim XC)
+    kind: study
+    question: On identical autosomal CpGs and blood-draw ages 55-80 without using either cohort's reference, do fresh
+      replication cohorts show concordant directional rates and spread trends along MESA's split-half age directions?
+    purpose: Reference-free cross-cohort concordance benchmark against the locked 509 MESA women (55-80 y) baseline.
+    datasets: [GSE56046, GSE112179, GSE131989, GSE137593, GSE137594, GSE201752, GSE279509]
+    entrypoints: [src/itoa/xc_study.py]
+    methods: ['reference-free split-half matched age slopes (itoa.statistics.matched_slopes, xc_concordance)',
+              '509 MESA women aged 55-80 reference with MESA E029 chromatin map', '4-state classify_replication contrasts']
+    input_summary: ['MESA GSE56046 beta cache & series matrix (509 women ages 55-80; GSE56046 explicitly excluded from self-comparison)',
+                    '10 eligible target cohort populations aged 55-80 (GSE112179, GSE131989, GSE137593, GSE137594, GSE201752 CD14+ IDATs, GSE279509)',
+                    'Roadmap E029 and target ChromHMM maps']
+    locations: {outputs: [results/xc]}
+    claims: [G1, G2, C3]
+    depends_on: [A12, EXP-gse131989-mesa-cd14-comparison, REP-gse112179-neun, REP-gse131989-cd14, REP-gse131989-leukocytes,
+                 REP-gse137593-cd4, REP-gse137594-cd19, REP-gse201752-cd14, REP-gse279509-cortex]
+    research_status: Validated
+    status_basis: Synthetic unit tests (tests/test_wave3b_claims.py, including GSE56046 self-comparison guard), exact 509 MESA women 55-80 filtering check, and
+      automated CI/JSON validation checks pass across all 10 eligible populations (2026-12-16; ADR-0008, ADR-0010).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa xc --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Public GEO data, code, and aggregate concordance tables shared.'}
+    documentation: [results/xc/XC_REPORT.md, docs/adr/0008-wave3b-loyfer-lineage-c5-i4-c8-i5-xc.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Twenty-two additional study populations had insufficient 55-80 y donor coverage (n < 20 or span < 12 yr) or were MESA itself and are explicitly listed as skipped.',
+                  'Cross-sectional slopes are not molecular transition rates (Guardrail #6).']
+    results:
+      status: established
+      primary: [results/xc/XC_REPORT.md, results/xc/xc_concordance.csv, results/xc/xc_manifest.json]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  SYNTH-replication-ledger:
+    title: Cross-study ITOA Replication Ledger & publication synthesis figures (all 24 homogeneous datasets)
+    kind: study
+    question: Across all 34 completed Layer 1 array, paired, developmental, and sequencing studies (19 adult, 6 paired, 5 developmental V1, 4 sequencing), which Part I ITOA claims
+      replicate, attenuate, contradict, remain uninformative, or are blocked?
+    purpose: Master Layer 2 cross-study synthesis tallying prespecified_replication strictly separately from exploratory,
+      developmental (V1), and orthogonal sequencing studies, with table-driven publication figures fig1-fig7.
+    datasets: [GSE41826, GSE52112, GSE56046, GSE59065, GSE66351, GSE79237, GSE87640, GSE98203, GSE104405, GSE110728,
+               GSE112179, GSE131989, GSE137593, GSE137594, GSE158067, GSE159526, GSE201752, GSE222340, GSE222595,
+               GSE234520, GSE252045, GSE279509, GSE288076, GSE289184]
+    entrypoints: [src/itoa/synthesis.py, src/itoa/plotting/synthesis_figures.py]
+    methods: ['strict standing-stratified verdict aggregation (itoa synthesis)', 'TABLES.md eligibility gating (G3_share, E4)',
+              'table-driven 300-DPI PNG + SVG synthesis figures fig1-fig7 (itoa figures)']
+    input_summary: ['Saved study_manifest.json, replication_summary.csv, paired/developmental/sequencing/XC outputs across all 24 homogeneous datasets']
+    locations: {outputs: [results/studies/figures, results/studies/REPLICATION_LEDGER.md, results/studies/replication_ledger.json]}
+    claims: [G1, G2, G3, G4, C1, C2, C3, C3b, C4, C5, C6, C8, C9, D1, D2, D4, E1, E3, E4, E5, I1, I2, I3, I4, I5, S1, V1, R1, R2]
+    depends_on: [REP-gse131989-cd14, REP-gse131989-leukocytes, REP-gse279509-cortex, REP-gse59065-cd8, REP-gse59065-cd4,
+                 REP-gse98203-neun, REP-gse137593-cd4, REP-gse137594-cd19, REP-gse79237-cd4nv, REP-gse87640-leukocytes,
+                 REP-gse112179-neun, REP-gse56046-cd14-benchmark, REP-gse41826-cortex, REP-gse66351-cortex,
+                 REP-gse234520-cortex-exploratory, REP-gse222595-adipocyte, REP-gse52112-msc, REP-gse252045-cd8,
+                 REP-gse201752-cd14, PAIRED-gse279509-neun-sox10, PAIRED-gse137594-gse137593, PAIRED-gse87640-cd14-cd4,
+                 PAIRED-gse59065-cd8-cd4, PAIRED-gse41826-neuron-glia, PAIRED-gse66351-neuron-glia,
+                 DEV-gse289184-satb2, DEV-gse288076-cd4nv, DEV-gse159526-stromal, DEV-gse159526-endothelial,
+                 DEV-gse159526-trophoblast, SEQ-gse158067-scrrbs, SEQ-gse222340-sperm, SEQ-gse104405-hsc,
+                 SEQ-gse110728-neun, XC-concordance]
+    research_status: Validated
+    status_basis: Automated synthesis & figure unit tests (tests/test_synthesis.py, tests/test_phase4_claims_and_figures.py),
+      visual QA of fig1-fig7 across all 32 adult populations / 6 paired / 5 developmental V1 / 4 sequencing / 10 XC cohorts,
+      and strict JSON/registry validation checks pass (2026-12-16; ADR-0010).
+    data_availability: public-with-local-derivatives
+    reproducibility: {level: reproduced, evidence: 'Re-run via `itoa synthesis --overwrite` and `itoa figures --overwrite` (2026-12-16).'}
+    sharing: {suitable: shareable, notes: 'Ledger Markdown/JSON, figure legends, and provenance tracked; PNG/SVG figures regenerated from saved tables.'}
+    documentation: [results/studies/REPLICATION_LEDGER.md, results/studies/figures/FIGURE_LEGENDS.md,
+                    docs/adr/0010-post-review-remediation-and-registry-integration.md]
+    limitations: ['Prespecified adult array tallies strictly exclude exploratory cohorts (including MESA anchor GSE56046 and Sentrix-overlapping GSE234520), isolated V1 developmental benchmarks (Guardrail #8), and Wave 4 sequencing studies.',
+                  'G5 and R3 are honestly recorded as blocked; roadmap_e046_hg19 (NK) remains deferred (no sorted NK aging cohort on disk; GSE201752 CD14+ raw IDATs completed).']
+    results:
+      status: established
+      primary: [results/studies/REPLICATION_LEDGER.md, results/studies/figures]
+      sensitivity: []
+      replication: []
+      historical: []
+      staged: []
+      conflicts: []
+
+  # ---------------------------------------------------------------------------------------------------- tooling
+  package:
+    title: itoa package (non-mathematical modules), examples and dataset adapters
+    kind: tooling
+    locations: {code: [src/itoa, docs/examples, config]}
+  package-tests:
+    title: ITOA package test suite
+    kind: tooling
+    locations: {code: [tests]}
+    depends_on: [package-validation, EXP-gse131989-cd14-standalone, REP-gse56046-cd14-benchmark]
+    software:
+      python: ['numpy>=1.24', 'pandas>=2', 'scipy>=1.10', 'matplotlib>=3.7', 'statsmodels>=0.14', 'yaml[PyYAML]>=6', 'pytest>=8']
+    inputs: []
+  repository-tools:
+    title: Repository tooling (locks, inventory) and the historical 2026-12-06 migration
+    kind: tooling
+    locations: {code: [tools, archive/repository_migration_2026-12-06]}
+  survey-and-planning:
+    title: Public dataset homogeneity survey and draft replication-plan builders
+    kind: tooling
+    locations: {code: [docs/dataset_survey/source, docs/replication_plan/source]}
+    documentation: [docs/dataset_survey/README.md, docs/replication_plan/README.md]
+  example-portable-GSE56046:
+    title: Example of the portable convention (inputs resolved through the configured data root)
+    kind: tooling
+    locations: {}
+    software:
+      python: ['numpy>=1.24', 'pandas>=2']
+    inputs:
+      - {dataset: GSE56046, file: series_matrix}
+      - {dataset: GSE56046, file: normalized_matrix}
+      - {dataset: GSE56046, file: beta_cache_beta}
+
+# =================================================================================================== experiments
+# One-off, exploratory, abandoned or visualization work that is not a study. Code lives in experiments/ (or archive/
+# when historical); nothing has been deleted. Outputs of the research checkout move there only after its backup.
+experiments:
+  EXP-neuronal-domains:
+    title: Neuronal domain analysis on Experiment 1 windows
+    locations: {code: [experiments/gse309680_neuronal_domains/itoa_neuronal_domain_analysis.py, experiments/gse309680_neuronal_domains/neuronal_mapping.json],
+                outputs: [results/aging/GSE309680/exploratory/neuronal_domains_depth_matched]}
+    purpose: Domain-level analysis of cached 100-bp CG/CA window tables (depth matched).
+    purpose_certainty: recorded
+    datasets: [GSE309680]
+    studies: [A10]
+    inputs: ['A10 Experiment 1 window cache', 'neuronal_mapping.json (column mapping)']
+    outputs: [results/aging/GSE309680/exploratory/neuronal_domains_depth_matched]
+    depended_on_by: [EXP-neuronal-functional]
+    finding: unclear
+    finding_note: No summary report; outputs are figures and a manifest.
+    recommendation: merge-into-study
+    research_status: Exploratory
+    notes: The research checkout still holds these outputs in the root folder itoa_neuronal_domains_depth_matched/ (moved after its backup).
+  EXP-neuronal-functional:
+    title: Neuronal functional-region extension (E073 brain annotation)
+    locations: {code: [experiments/gse309680_neuronal_domains/itoa_neuronal_functional_analysis.py],
+                outputs: [results/aging/GSE309680/exploratory/neuronal_functional]}
+    purpose: Functional-region extension of the domain analysis with hg38 BEDs.
+    purpose_certainty: recorded
+    datasets: [GSE309680]
+    studies: [A10]
+    inputs: ['A10 Experiment 1 window cache', 'data/annotations/E073_hg38.bed.gz']
+    outputs: [results/aging/GSE309680/exploratory/neuronal_functional]
+    depended_on_by: []
+    finding: unclear
+    finding_note: No summary report.
+    recommendation: merge-into-study
+    research_status: Exploratory
+    notes: The research checkout still holds these outputs in the root folder itoa_neuronal_functional/ (moved after its backup).
+  EXP-neuronal-highlights:
+    title: GSE309680 highlight figures (plotting only)
+    locations: {code: [experiments/gse309680_neuronal_highlights]}
+    purpose: Two-panel MI and entropy highlight figures from A10 outputs.
+    purpose_certainty: recorded
+    datasets: [GSE309680]
+    studies: [A10]
+    inputs: ['A10 experiment outputs']
+    outputs: [results/aging/GSE309680/highlight_figures]
+    depended_on_by: []
+    finding: not-applicable
+    recommendation: merge-into-study
+    research_status: Exploratory
+  EXP-mesa-donor-distributions:
+    title: MESA donor mismatch distributions
+    locations: {code: [experiments/mesa_donor_distributions], outputs: [results/aging/GSE56046/donor_distributions]}
+    purpose: Plot per-donor mismatch distributions from the A1 follow-up export.
+    purpose_certainty: recorded
+    datasets: [GSE56046]
+    studies: [A1]
+    inputs: ['A1 follow-up export']
+    outputs: [results/aging/GSE56046/donor_distributions]
+    depended_on_by: []
+    finding: unclear
+    recommendation: merge-into-study
+    research_status: Exploratory
+    notes: The research checkout still holds these outputs in the root folder itoa_mesa_donor_distributions/ (moved after its backup).
+  EXP-loyfer-v4-slope-table:
+    title: Loyfer v4 five-CpG slope table, rebuilt from the review packet
+    locations: {code: [experiments/loyfer_v4_slope_table], outputs: [ITOA_Loyfer_v4_Five_CpG_Slopes.csv]}
+    purpose: Rebuild the A7 continuous-age slope table from the figure review packet.
+    purpose_certainty: recorded
+    datasets: [GSE186458]
+    studies: [A7, FW]
+    inputs: ['unpublished figure review packet']
+    outputs: [ITOA_Loyfer_v4_Five_CpG_Slopes.csv]
+    depended_on_by: [FW]
+    finding: useful
+    finding_note: FW Stage 4 reads the CSV from the repository root.
+    recommendation: merge-into-study
+    research_status: Exploratory
+  EXP-math-representation:
+    title: Mathematical representation figure library
+    locations: {code: [results/itoa_framework_final/mathematical_representation/scripts, results/itoa_framework_final/mathematical_representation/design],
+                outputs: [results/itoa_framework_final/mathematical_representation]}
+    purpose: Re-express existing MESA, Loyfer and theory results in the framework quantities (exploratory figure library).
+    purpose_certainty: recorded
+    datasets: [GSE56046, GSE186458]
+    studies: [FW, FW-figures, A2]
+    inputs: ['FW tables', 'A2 locked categories and cohorts', 'MESA beta cache (optional pass)']
+    outputs: [results/itoa_framework_final/mathematical_representation]
+    depended_on_by: [FW-figures, R]
+    finding: useful
+    finding_note: R (locked) reads its tables and donor-level cache; manuscript_final reads its tables (mf_common.py) and adapts six of its plots for supplementary figures.
+    recommendation: keep-exploratory
+    research_status: Exploratory
+    status_review: unreviewed
+  EXP-mesa-pooled-legacy:
+    title: Pre-regional pooled MESA analysis and notebook
+    locations: {code: [archive/legacy/analyses, archive/legacy/notebooks], outputs: [archive/legacy/results]}
+    purpose: Earlier pooled version of the MESA analysis (mesa_itoa_regional.py) and its notebook.
+    purpose_certainty: inferred
+    datasets: [GSE56046]
+    studies: [A1]
+    inputs: ['GSE56046 normalized matrix']
+    outputs: [archive/legacy/results/mesa_pooled]
+    depended_on_by: []
+    finding: none
+    finding_note: Replaced by A1; archived 2026-12-06 (repo_migration.json).
+    recommendation: archive
+    research_status: Superseded
+  EXP-review-notebook:
+    title: Review notebook reading colon single-cell files
+    locations: {code: [archive/review/notebooks]}
+    purpose: Unknown; the notebook only loads and prints a colon scTrioSeq2 single-cell file.
+    purpose_certainty: unknown
+    datasets: []
+    studies: []
+    inputs: ['colon scTrioSeq2 single-cell files (data/colon; on hold, author asked not to touch)']
+    outputs: []
+    depended_on_by: []
+    finding: none
+    recommendation: unresolved
+    research_status: Unresolved
+  EXP-rds-converter-variant:
+    title: Earlier variant of the RDS conversion script (formerly the Rscript/ folder)
+    locations: {code: [archive/review/rds_converter_variant]}
+    purpose: Unknown why a folder named Rscript holds a different version of analyses/shared/convert_methylation_rds.R.
+    purpose_certainty: unknown
+    datasets: [GSE247179]
+    studies: [RJ-GSE247179]
+    inputs: ['RDS file (argument)']
+    outputs: []
+    depended_on_by: []
+    finding: unclear
+    recommendation: unresolved
+    research_status: Unresolved
+  EXP-autoregressive-decay-animation:
+    title: Autoregressive decay animation (root GIF, untracked)
+    locations: {outputs: [autoregressive_decay.gif]}
+    purpose: Unknown; no code in the repository produces or reads it.
+    purpose_certainty: unknown
+    datasets: []
+    studies: []
+    inputs: []
+    outputs: [autoregressive_decay.gif]
+    depended_on_by: []
+    finding: unclear
+    recommendation: unresolved
+    research_status: Unresolved
+    notes: Exists only in the research checkout (git-ignored image).
+  EXP-gse131989-cd14-standalone:
+    title: GSE131989 CD14 monocytes, standalone ITOA
+    locations: {code: [experiments/gse131989_cd14_standalone, config/datasets/gse131989],
+                outputs: [results/aging/GSE131989/cd14_standalone]}
+    purpose: Reference departure with age in purified CD14 monocytes of a case-control series, judged on its own (no
+      comparison with MESA). Reference = controls aged under 45; controls-only primary model and an all-sample model
+      with rheumatoid arthritis as a covariate; E029 compartments; plate and ever-smoking adjusted.
+    purpose_certainty: recorded
+    datasets: [GSE131989]
+    studies: []
+    inputs: ['GSE131989 manifest files series_matrix and processed_cd14', 'GPL13534 450K manifest and Roadmap E029
+        ChromHMM (GSE56046 manifest entries)']
+    outputs: [results/aging/GSE131989/cd14_standalone]
+    depended_on_by: []
+    finding: unclear
+    recommendation: keep-exploratory
+    research_status: Exploratory
+    finding_note: "Run 2026-12-14 with settings agreed that day. Controls-only model (n = 24) detects no age effect;
+      the all-sample model with RA as a covariate (n = 83) shows distortion rising with age in every compartment, but
+      its young end is RA patients only. RA-only follow-up (n = 59) matches the all-sample slopes; patients aged 53+
+      (n = 38) show distortion rising with age in every compartment, unlike the controls. Age-by-disease interaction
+      at 53+ (n = 62): larger patient slopes for distortion in every compartment, nominal P 0.03-0.06 adjusted but q =
+      0.14 (q = 0.033 unadjusted); no difference in fixed-state mismatch. Dropping the all-patient SICCA plate
+      changes the distortion estimates by under 10%. Not reviewed by the author."
+  EXP-gse131989-mesa-cd14-comparison:
+    title: GSE131989 vs MESA CD14 monocytes, reference-free matched age slopes
+    locations: {code: [experiments/gse131989_mesa_cd14_comparison],
+                outputs: [results/comparison/GSE131989_vs_GSE56046_cd14]}
+    purpose: Compare age slopes of CD14 monocyte methylation between GSE131989 (controls and RA patients, each on
+      their own) and MESA women, on the same CpGs and the same age window at blood draw (55-80; MESA age = Exam 1 + 10
+      years), without either cohort's reference. Measures per E029 compartment - rate of change along MESA's age
+      direction (split-half signs) and the change in between-donor variance - with direct contrasts.
+    purpose_certainty: recorded
+    datasets: [GSE131989, GSE56046]
+    studies: []
+    inputs: ['GSE131989 manifest files series_matrix and processed_cd14 (via config/datasets/gse131989)', 'GSE56046
+        series matrix and derived beta cache beta_v1', 'GPL13534 450K manifest and Roadmap E029 ChromHMM']
+    outputs: [results/comparison/GSE131989_vs_GSE56046_cd14]
+    depended_on_by: []
+    finding: unclear
+    recommendation: keep-exploratory
+    research_status: Exploratory
+    finding_note: "Run 2026-12-14 with the design agreed that day (509 MESA women, 23 controls, 36 RA patients, ages
+      55-80, 404,542 CpGs). MESA women: both measures rise with age in every compartment. RA patients: both rise too
+      (directional rate 1.00 vs MESA 0.69 x 1e-3 beta per decade, all CpGs); controls: near zero with intervals that
+      include zero and (except Transcribed directional, borderline) MESA. No contrast with MESA is significant (28 contrasts, all q >= 0.41); the control
+      group is too small to tell. Not reviewed by the author."
+  EXP-osk-mouse-rrbs-polycomb:
+    title: Mouse OSK RRBS Polycomb and bivalent region contrasts (mm10, ENCODE4)
+    locations: {code: [experiments/osk_mouse_rrbs_polycomb],
+                outputs: [results/osk_mouse_rrbs_polycomb]}
+    purpose: Test whether aging and OSK change methylation differently in mouse-native (mm10) ENCODE4 Polycomb and
+      bivalent regions compared with 1:1 matched controls in the paired mouse OSK RRBS dataset (ITOA manuscript
+      Figure 6). Pre-registered in design.json before computing category outcomes; exploratory, animals as replicates.
+    purpose_certainty: recorded
+    datasets: []
+    studies: []
+    inputs: ['data/sun/RRBS_Bismark.zip and data/sun/sample_sheet.csv (unpublished, git-ignored)',
+             'data/annotations/mm10_encode4 ENCODE4 E14TG2a.4 & ES-Bruce4 replicated peaks, GENCODE vM25 GTF, UCSC mm10.2bit']
+    outputs: [results/osk_mouse_rrbs_polycomb]
+    depended_on_by: []
+    finding: unclear
+    recommendation: keep-exploratory
+    research_status: Exploratory
+    finding_note: "Run 2026-12-18 after passing Step 0 Figure 6 reproduction gate (1,861,550 CpGs) and Step 1 coverage
+      gate (E14TG2a.4: 52,428 Polycomb, 240,883 Bivalent; 100% 1:1 matched, 0 SMD flags > 0.1). Primary category-minus-control
+      signed shift: Polycomb age -0.38 pp (-0.61 to -0.16), old OSK +0.03 pp (-0.07 to +0.14); Bivalent age -0.35 pp
+      (-0.57 to -0.13), old OSK +0.13 pp (+0.10 to +0.16, 0/4 down). Secondary D_c: Polycomb age +4.98e-4 beta^2
+      (+0.31 dB), old OSK -2.20e-4 beta^2 (4/4 down); Bivalent D_c CIs include zero. All four age and old-OSK primary
+      directions agree in ES-Bruce4. Cell type, ages, sex, OSK regime and batches are unrecorded."

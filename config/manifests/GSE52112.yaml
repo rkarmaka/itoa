@@ -1,0 +1,109 @@
+# Dataset manifest (GSE52112). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE52112
+title: Cultured mesenchymal stem cells from 34 healthy donors aged 2 to 92 (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE52112
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52112
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: mesenchymal stem cell cultures; the source tissue is not given in the GEO characteristics
+  cell_type: mesenchymal stem cells (MSCs), per the GEO "cell type" field
+  preparation: cultured in human MSC media (GEO titles)
+  notes: Cultured cells; passage number is not in the GEO characteristics. Two GEO processing notes (SWAN normalization
+    for 20 samples, "R-bioconductor/minfi" for 14).
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE52112_methylated_unmethylated_signals.txt.gz: tab-separated; 103 columns; 485,512 lines after the header;
+      per-sample columns: 34 unmethylated signal, 34 methylated signal, 34 detection p-value; 1 identifier or annotation
+      column (ID_REF). Submitter processing (GEO data_processing, 2 variants): Subset-quantile Within Array Normalization
+      (SWAN) using the R-Bioconductor/minfi package. | R-bioconductor/minfi'
+    comparability: Array signals (processed file) and series-matrix betas of cultured MSCs; cultured cells are not comparable
+      with uncultured tissue.
+design:
+  type: cross-sectional
+  description: 'Healthy donors aged 2 to 92, one sample each. 34 samples. Source names are per-sample identifiers. Time
+    or stage variable: age. Donors counted from: the series design says 34 individuals.'
+  n_samples: 34
+  n_donors: 34
+  variables:
+  - age
+  - gender
+  - disease state
+  - cell type
+source:
+  provider: NCBI GEO
+  citation: GEO series "H3K4me1 marks DNA regions hypomethylated during aging in human stem and differentiated cells [MSCs]";
+    PubMed 25271306 (from the GEO series record); GEO contributors A Fernandez, G Bayón, R Urdinguio
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE52112
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE52112_series_matrix.txt.gz
+  kind: file
+  bytes: 86558526
+  sha256: 7f47d47269566f163966019776b9beaf871900bb7f1cf9e208ed3dfc280600a8
+  checksum_source: data/GSE52112/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52112/matrix/GSE52112_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 34 samples; also a value table of 485,512 rows x 34 sample columns'
+- id: processed_methylated_unmethylated_signals
+  role: processed
+  root: dataset
+  path: GSE52112_methylated_unmethylated_signals.txt.gz
+  kind: file
+  bytes: 121063401
+  sha256: 1487ade4e905ef3750eefea8fcdace1d8d010c2910f8371ce98bc5dacdc67097
+  checksum_source: data/GSE52112/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52112/suppl/GSE52112_methylated_unmethylated_signals.txt.gz
+  description: 'tab-separated; 103 columns; 485,512 lines after the header; per-sample columns: 34 unmethylated signal,
+    34 methylated signal, 34 detection p-value; 1 identifier or annotation column (ID_REF)'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - age
+  - gender
+  - disease state
+  - cell type
+  notes: 'cell type: mesenchymal stem cells (MSCs) 34; gender: female 21, male 13; age: 2 to 92 (34 values); disease state:
+    healthy 34'
+processing:
+  requirements:
+  - about 208 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse52112-msc
+  use: Layer 1 cultured adult (>=18 y) MSC study (results/studies/gse52112_msc_replication)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE52112/GSE52112_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE52112/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

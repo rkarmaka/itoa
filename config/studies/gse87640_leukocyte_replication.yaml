@@ -1,0 +1,78 @@
+# Study Config: GSE87640 sorted CD14+ monocytes, CD4+ T cells, and CD8+ T cells (Ventham et al. 2016, IBD + controls, 450K).
+# Fresh pre-specified Tier 1 & Tier 2 replication across three paired sorted leukocyte populations with Loyfer lineage panels (C5, I4).
+schema: itoa-study-config/1
+id: gse87640_leukocyte_replication
+title: GSE87640 sorted CD14+, CD4+, and CD8+ leukocyte pre-specified Tier 1 & Tier 2 replication
+standing: prespecified_replication
+standing_notes: Fresh sorted leukocyte cohort (Ventham et al. 2016, PubMed 27886173, lumi/methylumi/minfi normalized 450K betas,
+  ages 18.3-63.7 y) never previously analyzed for ITOA. Excludes unsorted whole blood and the 7 submitter-flagged QC arrays;
+  primary model adjusts for Sex and simplified_diagnosis (HC/UC/CD) with healthy-controls-only sensitivity and population-specific
+  Loyfer lineage-identity panels (C5, I4).
+dataset: GSE87640
+populations: [CD14, CD4, CD8]
+output: studies/gse87640_leukocyte_replication
+reference:
+  rule: youngest_fraction
+  fraction: 0.15
+  min_n: 8
+  max_age_guard: 30
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [Sex, simplified_diagnosis]
+    categorical: [Sex, simplified_diagnosis]
+  controls_only:
+    role: sensitivity
+    evaluate:
+      column: simplified_diagnosis
+      equals: HC
+    covariates: [Sex]
+    categorical: [Sex]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    cohort_band:
+      young: [25, 39]
+      old: [40, 65]
+paired_contrast:
+  population_a: CD14
+  population_b: CD4
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: cohort_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: cohort_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panels_by_population:
+    CD14:
+      asset: loyfer_monocyte_identity_320
+      lineage: Monocyte
+    CD4:
+      asset: loyfer_blood_lineage_panel
+      lineage: CD4_T
+    CD8:
+      asset: loyfer_blood_lineage_panel
+      lineage: CD8_T

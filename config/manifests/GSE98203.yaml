@@ -1,0 +1,120 @@
+# Dataset manifest (GSE98203). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE98203
+title: NeuN+ neuronal nuclei from prefrontal cortex of heroin users, suicides and controls, ages 15-65 (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE98203
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98203
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: post-mortem prefrontal cortex
+  cell_type: neurons (source name "genomic DNA from neurons")
+  preparation: neuronal nuclei per the source name; method in the cited paper
+  notes: Sample OF13 was excluded by the submitters (ambiguous sex), per the processing note.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE98203_normalized_average_beta.txt.gz: tab-separated; 175 columns; 456,513 lines after the header; per-sample
+      columns: 87 sample-named, 87 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in the
+      sample-named columns shown range 0.607 to 0.628. Submitter processing (GEO data_processing): Data processed with Minfi
+      R package (Aryee et al, Bioinformatics 2014). Note that sample OF13 was excluded from the analysis due to ambiguous
+      gender assignment. Normalized average Beta. The data were pre-processed with stratified quantile normalization using
+      the “minfi” R package. Detection P-values also provided, (as calculated with the detectionP() function.) Unmethylated
+      and methylated signal intensities (Raw ... (truncated; full text in the series matrix)'
+    comparability: Stratified-quantile-normalized betas of neuronal nuclei; not comparable with bulk cortex or glia.
+design:
+  type: case-control
+  description: 'Heroin-overdose, suicide and control groups with toxicology fields. 88 samples. Source names: genomic DNA
+    from neurons 88. Time or stage variable: age. Donors counted from: title code OF<n> identifies the individual.'
+  n_samples: 88
+  n_donors: 88
+  variables:
+  - cohort
+  - Cause of death
+  - gender
+  - age
+  - race
+  - pmi (hr)
+  - tissue_ph
+source:
+  provider: NCBI GEO
+  citation: GEO series "DNA methylation profiling of human prefrontal cortex neurons in heroin users shows significant difference
+    between genomic contexts of hyper- and hypomethylation and a younger epigenetic age"; PubMed 28556790 (from the GEO
+    series record); GEO contributors A Kozlenkov, S Dracheva
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE98203
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE98203_series_matrix.txt.gz
+  kind: file
+  bytes: 7927
+  sha256: 7ff28db77929aba2fef728ea207003ee41897d1ce14bc140a84c7dc9d0d39fb2
+  checksum_source: data/GSE98203/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE98nnn/GSE98203/matrix/GSE98203_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 88 samples'
+- id: processed_normalized_average_beta
+  role: processed
+  root: dataset
+  path: GSE98203_normalized_average_beta.txt.gz
+  kind: file
+  bytes: 339941800
+  sha256: 21cd4b8520c5bd3e254516212b79564c1785eeeb42032c667f9198bf3c466a05
+  checksum_source: data/GSE98203/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE98nnn/GSE98203/suppl/GSE98203_normalized_average_beta.txt.gz
+  description: 'tab-separated; 175 columns; 456,513 lines after the header; per-sample columns: 87 sample-named, 87 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.607
+    to 0.628'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - cohort
+  - Cause of death
+  - gender
+  - age
+  - race
+  - pmi (hr)
+  - tissue_ph
+  notes: 'cohort: HEROIN 37, CONTROL 29, SUICIDE 22; Cause of death: heroin overdose 37, suicide (hanging) 18, cardiac failure
+    11, sudden death, natural 8, suicide hanging 4, sudden death,heart 2, and 7 more; gender: M 70, F 17, M? 1; age: 15
+    to 65 (88 values); race: W 88; pmi (hr): 24 80, 4 2, 24.5 1, 21 1, < 6h 1, <12 1, and 2 more; tissue_ph: 6.1 to 7.03
+    (88 values)'
+processing:
+  requirements:
+  - about 340 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse98203-neun
+  use: NeuN+ cortical neurons prespecified replication (config/studies/gse98203_neun_replication.yaml)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE98203/GSE98203_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE98203/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

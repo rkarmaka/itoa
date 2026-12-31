@@ -1,0 +1,99 @@
+# Verified Dataset Recipe for GSE279509 (FANS-sorted post-mortem cortical nuclei, Infinium EPIC).
+# Retains the three marker-positive sorted populations (NeuNPos, Sox10Pos, IRF8Pos) with E073 DLPFC as an explicit
+# tissue-proxy chromatin segmentation; excludes unsorted Total nuclei and marker-negative DoubleNeg/TripleNeg fractions.
+schema: itoa-dataset-recipe/1
+dataset: GSE279509
+review:
+  status: verified
+  reviewed_by: phase1-grill-with-docs
+  reviewed_at: '2026-12-15'
+  notes: Confirmed 3 marker-positive populations (NeuNPos, Sox10Pos, IRF8Pos) and excluded bulk/mixed fractions
+    (Total, DoubleNeg, TripleNeg); dropped Individual 6 (age=NA); excluded Individual 236 (conflicting GEO ages
+    44/45/46/47 on Sentrix chip 205854150008); configured float64 aggregate_mean for clean technical replicates
+    (Individuals 212, 231, 232, 233, 234); mapped EPIC hg19 coordinates via Zhou InfiniumAnnotationV1 and Roadmap
+    E073 DLPFC tissue proxy.
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: basename
+  time:
+    column: age
+    type: numeric
+    drop_missing_time: true
+  replicate:
+    column: individual id
+    duplicate_policy: aggregate_mean
+    consistency_columns:
+    - time
+    - Sex
+    exclude_ids:
+    - id: '236'
+      reason: Conflicting GEO ages (44, 45, 46, 47) across Sentrix chip 205854150008; unresolved submitter metadata error.
+    notes: individual id identifies the post-mortem cortex donor; clean technical replicates (identical age/Sex) are
+      averaged in float64 per (individual id, population).
+  keep_columns:
+  - gsm
+  - title
+  - individual id
+  - age
+  - Sex
+  - cell type
+  - antibody combination
+  - basename
+matrix:
+  file: processed_normalisedbetamatrix
+  delimiter: ','
+  quotechar: '"'
+  probe_column: 0
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: NeuNPos
+populations:
+  NeuNPos:
+    description: FANS-sorted NeuN+ post-mortem cortical neuronal nuclei (dasen-normalized EPIC betas).
+    filter:
+      column: cell type
+      equals: NeuNPos
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted NeuN+ nuclei.
+  Sox10Pos:
+    description: FANS-sorted SOX10+ post-mortem cortical oligodendrocyte-lineage nuclei (dasen-normalized EPIC betas).
+    filter:
+      column: cell type
+      equals: Sox10Pos
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted SOX10+ nuclei.
+  IRF8Pos:
+    description: FANS-sorted IRF8+ post-mortem cortical microglial nuclei (dasen-normalized EPIC betas; small n=12).
+    filter:
+      column: cell type
+      equals: IRF8Pos
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk cortex tissue proxy for sorted IRF8+ microglia.
+excluded_populations:
+  Total:
+    filter:
+      column: cell type
+      equals: Total
+    reason: Unsorted total nuclei (bulk cortex); excluded to preserve homogeneous cell-type populations.
+  DoubleNeg:
+    filter:
+      column: cell type
+      equals: DoubleNeg
+    reason: NeuN-/SOX10- marker-negative fraction; contains mixed non-neuronal/non-oligodendrocyte cell types.
+  TripleNeg:
+    filter:
+      column: cell type
+      equals: TripleNeg
+    reason: NeuN-/SOX10-/IRF8- marker-negative fraction (n=7); mixed cell types defined by absent markers.

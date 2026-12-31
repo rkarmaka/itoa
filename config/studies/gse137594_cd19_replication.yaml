@@ -1,0 +1,85 @@
+# Study Config: GSE137594 sorted CD19+ B cells (Newcastle Early Arthritis Clinic, EPIC, ages 20-92).
+# Fresh pre-specified Tier 1 & Tier 2 replication aligned directly to MESA's <45 reference and 45-54 vs 65-74 bands.
+schema: itoa-study-config/1
+id: gse137594_cd19_replication
+title: GSE137594 sorted CD19+ B cells pre-specified Tier 1 & Tier 2 replication
+standing: prespecified_replication
+standing_notes: Fresh sorted CD19+ B-cell cohort (Newcastle Early Arthritis Clinic, PubMed 31945409, minfi functional-
+  normalized EPIC betas) never previously analyzed for ITOA. Fixed <45 y Reference Profile (n=20) aligns evaluation
+  donors (n=99, ages 45-92) directly to MESA's 45-54 (n=35) vs. 65-74 (n=22) and 75+ (n=8) bands; primary model
+  adjusts for gender and diagnosis_group (RA vs. disease_control) with disease-stratified sensitivities.
+dataset: GSE137594
+population: CD19
+output: studies/gse137594_cd19_replication
+reference:
+  rule: age_below
+  max_age_exclusive: 45
+  binary_threshold: 0.05
+  sd_max: 0.05
+  assign_binary: true
+reference_sensitivities:
+  youngest_15pct:
+    rule: youngest_fraction
+    fraction: 0.15
+    min_n: 8
+    max_age_guard: 55
+    binary_threshold: 0.05
+    sd_max: 0.05
+    assign_binary: true
+probe_filter: none
+probe_mask_sensitivity: exclude_mask_general_and_snp_common
+cohort_width: 10
+analysis:
+  group_by: region
+  epsilon: 0.000001
+  export_per_cpg: false
+models:
+  primary:
+    role: primary
+    covariates: [gender, diagnosis_group]
+    categorical: [gender, diagnosis_group]
+  disease_controls_only:
+    role: sensitivity
+    evaluate:
+      column: diagnosis_group
+      equals: disease_control
+    covariates: [gender]
+    categorical: [gender]
+  ra_only:
+    role: sensitivity
+    evaluate:
+      column: diagnosis_group
+      equals: RA
+    covariates: [gender]
+    categorical: [gender]
+band_contrasts:
+  min_band_n: 5
+  n_boot: 500
+  seed: 42
+  pairs:
+    mesa_band:
+      young: [45, 54]
+      old: [65, 74]
+    oldest_band:
+      young: [45, 54]
+      old: [75, 120]
+replication_benchmarks:
+  estimands_file: docs/replication_plan/estimands.csv
+  band_model: primary
+  regression_model: primary
+  band_contrast: mesa_band
+tier2:
+  enabled: true
+  model: primary
+  band_contrast: mesa_band
+  n_boot: 500
+  seed: 42
+  esc_chromatin: roadmap_e003_hg19
+  cpg_islands: ucsc_cpg_islands_hg19
+  clocks:
+    CLK_Hannum: biolearn_hannum_clock
+    CLK_Horvath1: biolearn_horvath1_clock
+    CLK_PhenoAge: biolearn_phenoage_clock
+  lineage_panel:
+    asset: loyfer_blood_lineage_panel
+    lineage: B

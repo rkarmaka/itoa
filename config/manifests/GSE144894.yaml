@@ -1,0 +1,117 @@
+# Dataset manifest (GSE144894). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE144894
+title: Intraclonal CLL fractions sorted from peripheral blood, with IGHV status and in vivo birth rate (Infinium 450K)
+accessions:
+- repository: GEO
+  id: GSE144894
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144894
+- repository: GEO platform
+  id: GPL13534
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CLL cells sorted into intraclonal fractions (Dim, Int, Br, DBr, Tot per the GEO "fraction" field)
+  preparation: sorted PBMC fractions per the source name "sorted CLL PBMCs"; the series summary defines the fractions by
+    CXCR4 and CD5 surface expression
+  notes: Fractions of one patient's clone are not independent samples. The processed file is named "Raw beta- and p-values"
+    while the GEO processing note describes BMIQ normalization and ComBat batch correction; check which values each file
+    holds before use. Tumour cells, not normal B cells.
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium HumanMethylation450 BeadChip
+  platform: GPL13534
+  measurement:
+    feature: CpG probe
+    values: 'GSE144894_Raw_beta-_and_p-values_GEO.txt.gz: tab-separated; 241 columns; 472,512 lines after the header; per-sample
+      columns: 120 sample-named, 120 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in
+      the sample-named columns shown range 0.826 to 0.877; 120 GEO samples matched by description. Submitter processing
+      (GEO data_processing): The intensities of the images were extracted using GenomeStudio Methylation module software
+      and processed in R/Bioconductor using the ‘ChAMP’ package and custom scripts. Briefly, we used default settings to
+      filter out probes by detection p < 0.01 using the minfi method, discarded probes with < 3 beads in at least 5% of
+      samples, performed BMIQ normalization to adjust for technical bias, followed by batch correction ... (truncated; full
+      text in the series matrix)'
+    comparability: Array betas with detection p-values of sorted CLL fractions; tumour fractions are not comparable with
+      normal B cells.
+design:
+  type: paired
+  description: 'Several fractions per CLL patient; IGHV mutation status and leukemic birth rate (deuterated-water labelling)
+    recorded per patient. 120 samples. Source names: sorted CLL PBMCs 120. Time or stage variable: none recorded (fraction;
+    birth rate in % cells per day).'
+  n_samples: 120
+  n_donors: 25
+  variables:
+  - patient
+  - fraction
+  - ighv
+  - Sex
+  - birthrate (% cells/day)
+source:
+  provider: NCBI GEO
+  citation: GEO series "CLL intraclonal fractions exhibit established and recently-acquired patterns of DNA methylation
+    [ME]"; PubMed 32150608 (from the GEO series record); GEO contributors B Bartholdy, X Wang, X Yan
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE144894
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE144894_series_matrix.txt.gz
+  kind: file
+  bytes: 467238121
+  sha256: 935c6cd0e16a91b50d61d68ff917159e8821d98999a07d9ddb0623e3e001f310
+  checksum_source: data/GSE144894/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144894/matrix/GSE144894_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 120 samples; also a value table of 472,512 rows x 120 sample columns'
+- id: processed_raw_beta_and_p_values_geo
+  role: processed
+  root: dataset
+  path: GSE144894_Raw_beta-_and_p-values_GEO.txt.gz
+  kind: file
+  bytes: 466217207
+  sha256: 9e63c56ed101a81a492888bc4cf1359b1f90d35d25725a4162149496dbf02b53
+  checksum_source: data/GSE144894/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144894/suppl/GSE144894_Raw_beta-_and_p-values_GEO.txt.gz
+  description: 'tab-separated; 241 columns; 472,512 lines after the header; per-sample columns: 120 sample-named, 120 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.826
+    to 0.877; 120 GEO samples matched by description'
+samples:
+  metadata_file: series_matrix
+  key: 'processed_raw_beta_and_p_values_geo: columns matched to 120 GEO samples by description'
+  fields:
+  - patient
+  - fraction
+  - ighv
+  - Sex
+  - birthrate (% cells/day)
+  notes: 'patient: CLL452 6, CLL584 6, CLL934 6, CLL1026 5, CLL1039 5, CLL1127 5, and 19 more; fraction: Tot 26, Dim 24,
+    Int 24, Br 24, DBr 22; ighv: M 76, U 44; Sex: M 81, F 39; birthrate (% cells/day): 0.12 to 0.8 (120 values)'
+processing:
+  requirements:
+  - about 933 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies: []
+unknowns:
+- field: design.time_variable
+  reason: donor age is not in the GEO characteristics
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE144894/GSE144894_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE144894/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

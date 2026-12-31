@@ -1,0 +1,16 @@
+{
+  "schema": "itoa-clinical-validation-design-lock/1",
+  "locked_utc": "2026-12-21T07:47:53.223959+00:00",
+  "note": "Frozen prior to opening any intervention methylation matrix or computing any clinical association.",
+  "seed": 20261221,
+  "files": {
+    "results/clinical_validation/DESIGN.md": {
+      "bytes": 31107,
+      "sha256": "c938323f7f49190c3ca7721344730c3cb8303aab3e968d3d83e979b1ced047a5"
+    },
+    "results/clinical_validation/DATASET_INVENTORY.tsv": {
+      "bytes": 60318,
+      "sha256": "0efbcdeb07043b0660f8f88f60e41de665b6df8670c1259ce994e0e37e04cbf9"
+    }
+  }
+}

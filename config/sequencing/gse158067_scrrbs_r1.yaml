@@ -1,0 +1,31 @@
+schema: itoa-sequencing-study/1
+id: gse158067_scrrbs_r1
+title: GSE158067 single-cell RRBS CD34+ HSPCs joint molecular organization (Claims R1 & R2 + DNMT3A R882 contrast)
+kind: single_cell_joint_r1
+standing: prespecified_replication
+standing_notes: >
+  Fresh single-cell RRBS cohort of 563 human CD34+ HSPCs (Nam/Dusaj et al. 2022, PubMed 36138229; 202 WT, 257 DNMT3A
+  R882 Mutant, 104 not_genotyped across CH02 and CH04; Bisulfite and TET2/APOBEC chemistries) never previously analyzed
+  for ITOA. Directly evaluates single-cell 5-CpG joint entropy H_joint and total correlation TC (Claims R1 & R2) at
+  fixed cell depth, unadjusted and marginal-beta matched (Guardrail #5), while strictly separating single-cell diploid
+  joint calls from bulk single-read WGBS haplotypes (Guardrail #15).
+dataset: GSE158067
+population: CD34_HSPC_scRRBS
+assembly: hg19
+output: sequencing/gse158067_scrrbs_r1
+chromatin_assets:
+  own: roadmap_e062_hg19
+  esc: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+parameters:
+  block_k: 5
+  max_span_bp: 250
+  target_depth_all: 15
+  target_depth_subgroup: 10
+  n_boot: 1000
+  n_perm_exemplar: 2000
+  seed: 42
+notes: >
+  Claim R3 (age slope of H_joint = Sigma H - TC on single DNA molecules) is not estimable here (2 patients without
+  longitudinal/multi-age span) and is blocked across all local archives after byte-level audit confirmed GSE222340,
+  GSE104405, and GSE110728 store per-CpG summary counts rather than single-read haplotypes.

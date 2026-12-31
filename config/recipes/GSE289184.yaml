@@ -1,0 +1,89 @@
+# Verified Dataset Recipe for GSE289184 (Franklin et al. 2025: FANS-sorted SATB2+ cortical neuronal nuclei,
+# 8 post-conception weeks to 8 postnatal years, Infinium EPIC, dasen-normalized betas).
+# Developmental remodeling benchmark (V1; note that developmental remodeling is NOT deterioration).
+# Retains marker-positive SATB2+ (GEO "Neuronal") nuclei; excludes marker-negative SATB2- ("Non-neuronal") nuclei.
+schema: itoa-dataset-recipe/1
+dataset: GSE289184
+review:
+  status: verified
+  reviewed_by: wave3a-onboarding
+  reviewed_at: '2026-12-16'
+  notes: Confirmed 87/87 basename matches in GSE289184_normalisedBetasMatrix.csv.gz, 44 unique SATB2+ (Neuronal)
+    donors spanning 8.0 to 457.143 post-conception weeks (-0.61 to 8.0 years) with 0 missing age.pcw values and
+    clean binary Sex (F/M), explicit exclusion of marker-negative SATB2- (Non-neuronal) nuclei, EPIC hg19 coordinates
+    via Zhou InfiniumAnnotationV1, and Roadmap E073 DLPFC tissue-proxy chromatin segmentation (matching GSE279509).
+unresolved: []
+metadata:
+  source: series_matrix
+  format: geo_series_matrix
+  sample_key:
+    column: basename
+  time:
+    column: age.pcw
+    type: numeric
+    drop_missing_time: false
+  replicate:
+    column: donor_id
+    duplicate_policy: error
+    consistency_columns:
+    - time
+    - Sex
+    notes: donor_id extracted from ID ("<donor>_<cell type>") uniquely identifies each donor within SATB2+ nuclei.
+  derived_fields:
+    donor_id:
+      op: regex_extract
+      from: ID
+      pattern: ^([^_]+)_
+  assertions:
+  - kind: values_in
+    column: antibody
+    allowed:
+    - SATB2+
+    reason: Confirm retained population exclusively holds marker-positive SATB2+ sorted neuronal nuclei.
+  - kind: values_in
+    column: Sex
+    allowed:
+    - F
+    - M
+    reason: Confirm clean binary Sex coding across all retained SATB2+ samples.
+  keep_columns:
+  - gsm
+  - title
+  - ID
+  - donor_id
+  - age.pcw
+  - age.years
+  - Sex
+  - cell type
+  - antibody
+  - basename
+matrix:
+  file: processed_normalisedbetasmatrix
+  delimiter: ','
+  quotechar: '"'
+  probe_column: 0
+  scale: beta
+  storage_dtype: float64
+  missingness: complete_case
+  autosomal_cg_only: true
+annotations:
+  probe_manifest: zhou_epic_hg19
+  probe_mask: zhou_epic_mask_hg38
+  compartment_preset: roadmap_15state_standard
+default_population: SATB2Pos
+populations:
+  SATB2Pos:
+    description: FANS-sorted SATB2+ (GEO "Neuronal") prefrontal cortex nuclei across prenatal and early postnatal development (8 pcw to 8 years; n=44).
+    filter:
+      column: cell type
+      equals: Neuronal
+    chromatin: roadmap_e073_hg19
+    chromatin_match: tissue_proxy
+    chromatin_notes: Roadmap E073 (dorsolateral prefrontal cortex) is a bulk adult cortex tissue proxy for sorted SATB2+ developing cortical nuclei (consistent with GSE279509 and GSE98203).
+excluded_populations:
+  SATB2Neg:
+    filter:
+      column: cell type
+      equals: Non-neuronal
+    reason: Marker-negative SATB2- ("Non-neuronal") fraction (n=43); defined by an absent marker and holds mixed glial/vascular cell types.
+notes: Developmental remodeling benchmark (V1). Specifically, changes across prenatal and postnatal cortical maturation must not be interpreted as molecular deterioration.

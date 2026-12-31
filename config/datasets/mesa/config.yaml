@@ -1,0 +1,28 @@
+adapter: mesa
+root: ../../..
+input:
+  matrix: data/mesa/GSE56046_methylome_normalized.txt.gz
+  metadata: data/mesa/GSE56046_series_matrix.txt.gz
+  annotation: data/GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz
+  intervals: data/E029_15_coreMarks_mnemonics.bed.gz
+  scale: m
+  assembly: hg19
+  interval_assembly: hg19
+accession: GSE56046
+minimum_age: 45
+regions:
+  Active_TSS: [1, 2]
+  Bivalent: [10, 11, 12]
+  PRC2_Strong: [13]
+  Transcribed: [3, 4, 5]
+  Het_Quies: [9, 15]
+reference:
+  baseline: [45, 49]
+  fraction: 0.5
+  binary_threshold: 0.05
+  sd_max: 0.05
+  seed: 42
+analysis:
+  group_by: region
+  cohort_by: age_group
+  epsilon: 0.000001

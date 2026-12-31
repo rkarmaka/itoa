@@ -1,0 +1,39 @@
+{
+  "n_mono_series": 1202,
+  "n_cd4_series": 214,
+  "n_mono_eligible": 1200,
+  "n_cd4_eligible": 214,
+  "n_pairs_claimed": 214,
+  "n_pairs_matched": 211,
+  "genotype": {
+    "n_rs": 65,
+    "median_r_claimed": 0.9978053162667332,
+    "min_r_claimed": 0.793906120002696,
+    "max_r_other": 0.7597179990105228,
+    "n_best_is_claimed": 214
+  },
+  "sex": {
+    "n_chrx_island_probes": 3997,
+    "threshold": 0.319629341075257,
+    "cluster_gap": 0.0017716970242520613,
+    "n_pairs_sex_discordant": 1
+  },
+  "chips_shared": 0,
+  "final_bands": [
+    "45-54",
+    "55-64",
+    "65-120"
+  ],
+  "grid": [
+    45.0,
+    75.0
+  ],
+  "matched_age_range": [
+    45.0,
+    79.0
+  ],
+  "matched_age_quantiles": {
+    "q025": 45.0,
+    "q975": 75.0
+  }
+}

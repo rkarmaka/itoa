@@ -1,0 +1,36 @@
+# Paired Cross-Lineage Study: GSE41826 adult frontal cortex Neuron (-N) vs. Glia (-G) nuclei.
+# Same-donor FANS-sorted frontal cortex nuclei (n=44 adult >=18 y paired donors; 8 ref 18-21 y, 36 eval 23-79 y).
+schema: itoa-paired-study/1
+id: gse41826_neuron_vs_glia
+title: GSE41826 same-donor frontal cortex Neuron vs. Glia nuclei (C3b, I1 & C8; adult >=18 y)
+standing: prespecified_replication
+standing_notes: Fresh independent frontal cortex cohort pairing FANS-sorted Neuron and Glia nuclei from the exact
+  same 44 adult (>=18 y) donors (450K). Directly tests paired Polycomb dispersion contrast (C3b), marginal
+  lineage-identity mutual information I(M; C) across ages 26-52 y (I1), and paired departure comparison (C8).
+dataset_a: GSE41826
+population_a: Neuron
+dataset_b: GSE41826
+population_b: Glia
+output: paired/gse41826_neuron_vs_glia
+sample_filter:
+  column: time
+  ge: 18
+reference:
+  rule: age_below
+  max_age_exclusive: 22
+band_contrast:
+  young: [23, 36]
+  old: [46, 79]
+age_grid: [26.0, 52.0]
+covariates: [diagnosis, Sex]
+categorical: [diagnosis, Sex]
+consistency_columns: [diagnosis, Sex]
+esc_chromatin: roadmap_e003_hg19
+cpg_islands: ucsc_cpg_islands_hg19
+clocks:
+  CLK_Hannum: biolearn_hannum_clock
+  CLK_Horvath1: biolearn_horvath1_clock
+  CLK_PhenoAge: biolearn_phenoage_clock
+panel_thresholds: [0.20, 0.30]
+n_boot: 500
+seed: 42

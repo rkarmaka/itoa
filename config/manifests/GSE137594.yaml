@@ -1,0 +1,120 @@
+# Dataset manifest (GSE137594). Facts come only from the records listed under provenance;
+# unknown values are declared in unknowns. Validate with: python -m itoa.cli manifests
+schema: itoa-dataset-manifest/1
+id: GSE137594
+title: CD19+ B cells from an early inflammatory arthritis clinic, ages 20-92 (Infinium EPIC)
+accessions:
+- repository: GEO
+  id: GSE137594
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137594
+- repository: GEO platform
+  id: GPL21145
+organism:
+  name: Homo sapiens
+  taxon_id: 9606
+biosample:
+  tissue: peripheral blood
+  cell_type: CD19+ B cells
+  preparation: isolated per the GEO "cell type" field; method in the cited paper
+  notes: none
+modality:
+  type: dna_methylation
+  assay: Illumina Infinium MethylationEPIC BeadChip
+  platform: GPL21145
+  measurement:
+    feature: CpG probe
+    values: 'GSE137594_norm_avg_beta_pval.txt.gz: tab-separated; 239 columns; 710,445 lines after the header; per-sample
+      columns: 119 sample-named, 119 detection p-value; 1 identifier or annotation column (ID_REF); first-row values in
+      the sample-named columns shown range 0.892 to 0.924. Submitter processing (GEO data_processing): Failed probes whose
+      detection p-values were >0.01 in >10% samples were excluded prior to functional normalisation as implemented in the
+      minfi R package, following which additional probes were removed due to; (i) cross-hybridization, (ii) mapping to sex
+      chromosomes, or (iii) presence of a SNP (MAF>0.05) at the interrogated CpG, probe sequence or single base extension
+      site. matrix processed value definition: ... (truncated; full text in the series matrix)'
+    comparability: Functional-normalized array betas of one sorted cell type; not comparable with whole blood or other cell
+      types.
+design:
+  type: case-control
+  description: 'Patients at first presentation to the Newcastle Early Arthritis Clinic; rheumatoid arthritis versus other
+    diagnoses ("Disease control") as recorded in first and working diagnosis. 119 samples. Source names: Disease control,
+    B cells 73, Rheumatoid Arthritis B cells 46. Time or stage variable: age. Donors counted from: one sample per clinic
+    number.'
+  n_samples: 119
+  n_donors: 119
+  variables:
+  - age
+  - gender
+  - first_diagnosis
+  - working_diagnosis
+source:
+  provider: NCBI GEO
+  citation: GEO series "Early arthritis B cell DNA methylation profiling"; PubMed 31945409 (from the GEO series record);
+    GEO contributors A Clark, N Nair, A Anderson
+  retrieved: 2026-12-14 (fetch_inventory.csv)
+  terms: public repository data
+access:
+  class: public
+  notes: Public repository data; participant characteristics as published by the submitters.
+local:
+  default_dir: GSE137594
+reference:
+  genome_build: not applicable (array probes)
+  annotations: []
+files:
+- id: series_matrix
+  role: metadata
+  root: dataset
+  path: GSE137594_series_matrix.txt.gz
+  kind: file
+  bytes: 8206
+  sha256: 285670d6a763ee54d5dde0b5f83f607ad51833f6d54436246c6b5f6dc6e13aae
+  checksum_source: data/GSE137594/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137594/matrix/GSE137594_series_matrix.txt.gz
+  description: 'GEO series matrix: metadata for 119 samples'
+- id: processed_norm_avg_beta_pval
+  role: processed
+  root: dataset
+  path: GSE137594_norm_avg_beta_pval.txt.gz
+  kind: file
+  bytes: 459940979
+  sha256: b1f847c7e175ba2708d0166491db1990154e03e0628e5909567ce8de27ff2b26
+  checksum_source: data/GSE137594/fetch_inventory.csv
+  source_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137594/suppl/GSE137594_norm_avg_beta_pval.txt.gz
+  description: 'tab-separated; 239 columns; 710,445 lines after the header; per-sample columns: 119 sample-named, 119 detection
+    p-value; 1 identifier or annotation column (ID_REF); first-row values in the sample-named columns shown range 0.892
+    to 0.924'
+samples:
+  metadata_file: series_matrix
+  key: see the file descriptions
+  fields:
+  - age
+  - gender
+  - first_diagnosis
+  - working_diagnosis
+  notes: 'gender: Female 86, Male 33; age: 20 to 92 (119 values); first_diagnosis: Undifferentiated Inflammatory Arthritis
+    46, Rheumatoid Arthritis 31, Psoriatic Arthritis 11, Crystal Arthritis 9, Reactive Arthritis 6, Other Inflammatory Arthritis
+    5, and 4 more; working_diagnosis: Rheumatoid Arthritis 46, Reactive Arthritis 18, Psoriatic Arthritis 14, Undifferentiated
+    Inflammatory Arthritis 9, Crystal Arthritis 8, Osteoarthritis 6, and 5 more'
+processing:
+  requirements:
+  - about 460 MB of disk for the files as downloaded
+  steps:
+  - none; the files are stored as downloaded (archives not extracted)
+studies:
+- id: REP-gse137594-cd19
+  use: CD19+ B cells prespecified EPIC replication (config/studies/gse137594_cd19_replication.yaml)
+- id: PAIRED-gse137594-gse137593
+  use: Same-patient CD19 vs CD4 cross-series paired C3b/I1/C8 contrasts (config/paired/gse137594_cd19_vs_gse137593_cd4.yaml)
+- id: XC-concordance
+  use: Cross-cohort reference-free matched-slope concordance vs MESA women aged 55-80 (results/xc/XC_REPORT.md)
+- id: SYNTH-replication-ledger
+  use: Cross-study Replication Ledger & synthesis figures fig1-fig7 (results/studies/REPLICATION_LEDGER.md)
+unknowns: []
+provenance:
+- fact: sample counts, source names, characteristics, donor identifiers, processing notes, PubMed id, contributors
+  source: data/GSE137594/GSE137594_series_matrix.txt.gz (read 2026-12-14)
+- fact: download URLs, sizes and SHA-256
+  source: data/GSE137594/fetch_inventory.csv
+- fact: processed-file layouts and sample matching
+  source: first lines of each processed file (read 2026-12-14)
+- fact: selection as a homogeneous-cell dataset
+  source: docs/dataset_survey/catalog.csv and README.md

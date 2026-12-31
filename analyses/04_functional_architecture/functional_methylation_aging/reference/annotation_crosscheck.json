@@ -1,0 +1,117 @@
+{
+  "density_vs_nflank_spearman": 0.8198962252571046,
+  "li_top5_threshold_bits": 0.0991879185658644,
+  "published_markers_in_universe": 42,
+  "remc_missing_probes": 8,
+  "E029_zhou_vs_local_bed_agreement": 0.9992561258590636,
+  "n_peak_H3K27me3_Monocyte": 72892,
+  "n_peak_H3K27me3_CD4": 46943,
+  "n_peak_H3K27me3_H1": 42721,
+  "n_peak_H3K4me3_Monocyte": 123556,
+  "n_peak_H3K4me3_CD4": 112706,
+  "n_peak_H3K4me3_H1": 93596,
+  "n_peak_EZH2_H1": 32460,
+  "n_peak_EZH2_GM12878": 1690,
+  "n_peak_EZH2_B_cell": 3452,
+  "n_peak_EZH2_DND-41": 3166,
+  "n_peak_SUZ12_H1": 31108,
+  "n_peak_SUZ12_H1_USC": 3159,
+  "n_peak_SUZ12_GM12878": 3715,
+  "n_peak_CTCF_Monocyte": 23866,
+  "n_peak_CTCF_CD4": 20147,
+  "horvath_biolearn_vs_original": {
+    "n_original": 353,
+    "n_biolearn": 353,
+    "same_set": true,
+    "max_abs_coef_diff": 0.0
+  },
+  "Hannum2013_biolearn_vs_kycg": {
+    "n_biolearn": 71,
+    "n_kycg": 71,
+    "n_common": 71,
+    "only_biolearn": [],
+    "only_kycg": []
+  },
+  "PhenoAge2018_biolearn_vs_kycg": {
+    "n_biolearn": 513,
+    "n_kycg": 513,
+    "n_common": 513,
+    "only_biolearn": [],
+    "only_kycg": []
+  },
+  "Horvath2013_biolearn_vs_kycg": {
+    "n_biolearn": 353,
+    "n_kycg": 353,
+    "n_common": 353,
+    "only_biolearn": [],
+    "only_kycg": []
+  },
+  "SkinBlood2018_biolearn_vs_kycg": {
+    "n_biolearn": 391,
+    "n_kycg": 391,
+    "n_common": 391,
+    "only_biolearn": [],
+    "only_kycg": []
+  },
+  "DunedinPACE2022_biolearn_vs_kycg": {
+    "n_biolearn": 173,
+    "n_kycg": 173,
+    "n_common": 173,
+    "only_biolearn": [],
+    "only_kycg": []
+  },
+  "EpiTOC2016_biolearn_vs_kycg": {
+    "n_biolearn": 385,
+    "n_kycg": 385,
+    "n_common": 385,
+    "only_biolearn": [],
+    "only_kycg": []
+  },
+  "kycg_duplicates": {
+    "nFlankCG.20220321.gz": {
+      "rows": 482236,
+      "duplicated_ids": 1,
+      "conflicting_values": 1
+    },
+    "PMD.20220911.gz": {
+      "rows": 300866,
+      "duplicated_ids": 1,
+      "conflicting_values": 1
+    },
+    "ABCompartment.20220911.gz": {
+      "rows": 461413,
+      "duplicated_ids": 1,
+      "conflicting_values": 1
+    },
+    "HM450_HannumClock.20230203.gz": {
+      "rows": 71,
+      "duplicated_ids": 0,
+      "conflicting_values": 0
+    },
+    "HM27_PhenoAge.20230203.gz": {
+      "rows": 513,
+      "duplicated_ids": 0,
+      "conflicting_values": 0
+    },
+    "HM27_Horvath1Clock.20230203.gz": {
+      "rows": 353,
+      "duplicated_ids": 0,
+      "conflicting_values": 0
+    },
+    "HM450_Horvath2Clock.20230203.gz": {
+      "rows": 391,
+      "duplicated_ids": 0,
+      "conflicting_values": 0
+    },
+    "HM450_DunedinPACEClock.20230203.gz": {
+      "rows": 173,
+      "duplicated_ids": 0,
+      "conflicting_values": 0
+    },
+    "HM450_EpiTOC.20230329.gz": {
+      "rows": 385,
+      "duplicated_ids": 0,
+      "conflicting_values": 0
+    }
+  }
+}
